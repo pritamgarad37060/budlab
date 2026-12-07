@@ -73,19 +73,12 @@ class SettingsActivity : Activity() {
             },
             link(R.drawable.ic_warning, R.string.settings_issues_title, R.string.settings_issues_sub) {
                 startActivity(Intent(this, KnownIssuesActivity::class.java))
-            },
-            link(R.drawable.ic_earbud, R.string.test_title, R.string.test_sub) {
-                startActivity(Intent(this, ModelTestActivity::class.java))
-            },
-            link(R.drawable.ic_chat, R.string.problem_title, R.string.problem_sub) {
-                startActivity(Intent(this, ReportActivity::class.java))
             })
 
         section(R.string.settings_app,
             link(R.drawable.ic_info, R.string.settings_about_title, R.string.settings_about_sub) {
                 startActivity(Intent(this, AboutActivity::class.java))
-            },
-            toggle(R.drawable.ic_dev_tools, R.string.settings_devtools_title, R.string.settings_devtools_sub, KEY_DEV_TOOLS_BUTTON, false))
+            })
 
         setContentView(ScrollView(this).apply {
             setBackgroundColor(ThemeRes.color(this@SettingsActivity, R.attr.appColorBg))
@@ -108,9 +101,9 @@ class SettingsActivity : Activity() {
     }
 
     companion object {
+        const val KEY_DEV_TOOLS_BUTTON = "devToolsButton" // legacy preference, no longer exposed
         const val KEY_HAPTICS = "haptics"
         /** On: the ANC segment waits for a strength pick. Off (default): it applies the last strength. */
         const val KEY_ANC_PICK_FIRST = "ancPickFirst"
-        const val KEY_DEV_TOOLS_BUTTON = "devToolsButton"
     }
 }

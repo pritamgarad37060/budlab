@@ -51,7 +51,7 @@ internal inline fun attemptStart(start: () -> Unit): SecurityException? =
  */
 class SetupActivity : Activity() {
 
-    private val total: Int get() = if (intent.getBooleanExtra(EXTRA_AGAIN, false)) 12 else 4
+    private val total: Int get() = if (intent.getBooleanExtra(EXTRA_AGAIN, false)) 11 else 4
     private var page = 0
     private lateinit var body: LinearLayout
     private lateinit var back: TextView
@@ -173,7 +173,6 @@ class SetupActivity : Activity() {
             NOTIFICATION -> notification()
             WIDGETS -> widgets()
             TILES -> tiles()
-            FEEDBACK -> feedback()
             ISSUES -> issues()
             PRIVACY -> privacy()
             else -> { icon(); heading(R.string.setup_ready_title, R.string.setup_ready_body) }
@@ -469,15 +468,6 @@ class SetupActivity : Activity() {
         TileRows.addTo(this, body)
     }
 
-    /** What the two feedback tools in Settings do. Nothing is sent from here. */
-    private fun feedback() {
-        heading(R.string.setup_feedback_title, R.string.setup_feedback_body)
-        body.addView(SettingRowFactory.card(this).apply {
-            addView(SettingRowFactory.build(this@SetupActivity, R.drawable.ic_dev_tools, R.string.problem_title, R.string.problem_sub, null))
-            addView(SettingRowFactory.build(this@SetupActivity, R.drawable.ic_earbud, R.string.test_title, R.string.test_sub, null))
-        })
-    }
-
     /** What Settings › Known issues holds. Nothing is sent from here. */
     private fun issues() {
         heading(R.string.settings_issues_title, R.string.setup_issues_body)
@@ -517,9 +507,8 @@ class SetupActivity : Activity() {
         private const val NOTIFICATION = 5
         private const val WIDGETS = 6
         private const val TILES = 7
-        private const val FEEDBACK = 8
-        private const val ISSUES = 9
-        private const val PRIVACY = 10
+        private const val ISSUES = 8
+        private const val PRIVACY = 9
         fun done(a: Activity) = a.getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE).getBoolean(KEY_DONE, false)
 
         /**

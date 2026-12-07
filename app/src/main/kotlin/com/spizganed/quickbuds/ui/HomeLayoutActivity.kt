@@ -37,7 +37,7 @@ class HomeLayoutActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeRes.select(this)
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        setContentView(R.layout.activity_home_layout)
         val p = ThemeRes.palette(this)
         order = MainActivity.rowOrder(prefs, ROWS.keys.toList()).toMutableList()
         hidden = prefs.getStringSet(MainActivity.KEY_ROW_HIDDEN, emptySet()).orEmpty().toMutableSet()
@@ -46,7 +46,6 @@ class HomeLayoutActivity : Activity() {
         ThemeRes.screenPadding(findViewById(R.id.mainLayout))
         findViewById<TextView>(R.id.headerTitle).setText(R.string.layout_title)
         findViewById<View>(R.id.connPill).visibility = View.GONE
-        findViewById<View>(R.id.budlabRoute).visibility = View.GONE
         findViewById<View>(R.id.budlabConnectionState).visibility = View.GONE
         findViewById<View>(R.id.btnModel).visibility = View.GONE
         fun headerButton(id: Int, icon: Int, desc: Int, onClick: () -> Unit) = findViewById<ImageButton>(id).apply {
@@ -174,7 +173,6 @@ class HomeLayoutActivity : Activity() {
             "game" to Triple(R.drawable.ic_bolt, R.string.row_game_title, R.string.row_game_sub),
             "hires" to Triple(R.drawable.ic_hires, R.string.row_hires_title, R.string.row_hires_sub),
             "spatial" to Triple(R.drawable.ic_spatial, R.string.row_spatial_title, R.string.row_spatial_sub),
-            "golden" to Triple(R.drawable.ic_hearing, R.string.row_golden_title, R.string.row_golden_sub),
             "eq" to Triple(R.drawable.ic_equalizer, R.string.row_eq_title, R.string.row_eq_sub),
             "dual" to Triple(R.drawable.ic_devices, R.string.row_dual_title, R.string.row_dual_sub),
             "earbuds" to Triple(R.drawable.ic_settings_cog, R.string.row_earbuds_title, R.string.row_earbuds_sub)

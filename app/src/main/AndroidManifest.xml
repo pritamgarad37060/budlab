@@ -113,22 +113,12 @@
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".ui.DevToolsActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-
-        <activity
             android:name=".ui.EqActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
 
         <activity
             android:name=".ui.GestureActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-
-        <activity
-            android:name=".ui.GoldenSoundActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
 
@@ -188,18 +178,7 @@
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".ui.ReportActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize"
-            android:screenOrientation="portrait" />
-
-        <activity
             android:name=".ui.KnownIssuesActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-
-        <activity
-            android:name=".ui.ModelTestActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
 

@@ -41,11 +41,7 @@ class EarbudSettingsActivity : Activity(), BudsConnectionManager.Listener {
     private var tapWarning: TextView? = null
     private var gameSoundText: TextView? = null
     private var headMotionText: TextView? = null
-    private var fitSheet: FitTestSheet? = null
     private var wearSheet: WearSheet? = null
-    private val personalNoise by lazy {
-        PersonalNoiseFlow(this, { manager?.personalNoise(it) }, { manager?.queryPersonalNoise() }, { manager?.requestFullStatus() })
-    }
     private val featureSwitches = HashMap<Int, android.widget.Switch>()
     /** The row and its default subtitle of each feature switch, for the "Applying…" state. */
     private val featureRows = HashMap<Int, LinearLayout>()
@@ -115,9 +111,6 @@ class EarbudSettingsActivity : Activity(), BudsConnectionManager.Listener {
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_OPEN_FIND, false)) {
             com.spizganed.quickbuds.bluetooth.FallAlert.cancel(this)
             if (RowRules.FIND in rows) openFind()
-        }
-        sheetRow(R.drawable.ic_earbud, R.string.fit_title, R.string.fit_sub, RowRules.FIT in rows) {
-            fitSheet = FitTestSheet(this) { on -> manager?.fitTest(on) }.also { it.show() }
         }
         if (card.childCount > 0) root.addView(card)
         if (RowRules.TAP_LEVEL in rows) tapSensitivity(root)
@@ -189,21 +182,6 @@ class EarbudSettingsActivity : Activity(), BudsConnectionManager.Listener {
                 }
             }
             addSwitch(id, icon, title, sub, sw)
-        }
-        // Personalized ANC: off is a plain switch write, on runs HeyMelody's test flow (OPPO-PROTOCOL.md §20).
-        if (RowRules.PERSONAL_ANC in rows) {
-            val id = Feature.PERSONAL_NOISE
-            val sw = SettingRowFactory.buildSwitch(this, manager?.featureStates?.get(id) == 1)
-            featureSwitches[id] = sw
-            sw.setOnCheckedChangeListener { _, on ->
-                if (syncing) return@setOnCheckedChangeListener
-                if (!on) return@setOnCheckedChangeListener manager?.setFeature(id, false) ?: Unit
-                quiet { sw.isChecked = false }   // the buds turn it on once a result applies
-                personalNoise.start()
-            }
-            card.addView(SettingRowFactory.build(this, R.drawable.ic_anc, R.string.pnc_title, R.string.pnc_sub, sw) {
-                sw.performClick()
-            })
         }
         syncSwitch(RowRules.VOICE_BOOST, Feature.VOCAL_ENHANCE, R.drawable.ic_equalizer,
             R.string.row_vocal_title, R.string.row_vocal_sub)
@@ -461,7 +439,6 @@ class EarbudSettingsActivity : Activity(), BudsConnectionManager.Listener {
     override fun onStop() {
         super.onStop()
         manager?.removeListener(this)
-        personalNoise.stop()
         if (bound) unbindService(connection)
         bound = false
         manager = null
@@ -473,10 +450,6 @@ class EarbudSettingsActivity : Activity(), BudsConnectionManager.Listener {
         paintSpeaker(level)
     }
 
-    override fun onFitResult(left: Int, right: Int) { fitSheet?.result(left, right) }
-    override fun onPersonalNoiseStored(stored: Boolean) = personalNoise.stored(stored)
-    override fun onPersonalNoiseResult(result: Int) = personalNoise.result(result)
-    override fun onPersonalNoiseAck(status: Int) = personalNoise.ack(status)
 
     override fun onConnected(connected: Boolean) {}
     /** A firmware reply that lands while this screen is open. */

@@ -2,23 +2,11 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/mainLayout" android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="?attr/appColorBg">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="center_vertical" android:paddingBottom="4dp">
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:orientation="vertical">
-            <TextView android:id="@+id/headerTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="@string/app_name" android:textSize="34sp" android:letterSpacing="-0.04"
-                android:fontFamily="sans-serif-medium" android:textColor="?attr/appColorTextPrimary" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="@string/budlab_home_subtitle" android:textSize="13sp"
-                android:textColor="?attr/appColorTextSecondary" />
-        </LinearLayout>
-        <ImageButton android:id="@+id/btnDevTools" android:layout_width="48dp" android:layout_height="48dp"
-            android:layout_marginStart="8dp" android:padding="12dp" android:scaleType="fitCenter"
-            android:src="@drawable/ic_dev_tools" android:contentDescription="@string/action_dev_tools" />
-    </LinearLayout>
+    <TextView android:id="@+id/headerTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/app_name" android:textSize="34sp" android:letterSpacing="-0.04"
+        android:fontFamily="sans-serif-medium" android:textColor="?attr/appColorTextPrimary" />
     <ScrollView android:id="@+id/mainScroll" android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="1" android:layout_marginTop="16dp" android:fillViewport="true" android:scrollbars="none">
+        android:layout_weight="1" android:layout_marginTop="14dp" android:fillViewport="true" android:scrollbars="none">
         <LinearLayout android:id="@+id/tiles" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:orientation="vertical">
             <include layout="@layout/tile_battery" />
@@ -27,23 +15,5 @@
         </LinearLayout>
     </ScrollView>
     <LinearLayout android:id="@+id/budlabActions" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center" android:orientation="horizontal" android:paddingTop="5dp" android:paddingBottom="5dp"
-        android:layout_marginTop="8dp">
-        <LinearLayout android:id="@+id/budlabDevicesAction" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-            android:orientation="vertical" android:gravity="center" android:focusable="true" android:clickable="true">
-            <ImageButton android:id="@+id/btnModel" android:layout_width="44dp" android:layout_height="44dp"
-                android:padding="10dp" android:scaleType="fitCenter" android:src="@drawable/ic_devices"
-                android:contentDescription="@string/budlab_devices" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/budlab_devices"
-                android:textSize="12sp" android:textColor="?attr/appColorTextPrimary" />
-        </LinearLayout>
-        <LinearLayout android:id="@+id/budlabSettingsAction" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-            android:orientation="vertical" android:gravity="center" android:focusable="true" android:clickable="true">
-            <ImageButton android:id="@+id/btnSettings" android:layout_width="44dp" android:layout_height="44dp"
-                android:padding="10dp" android:scaleType="fitCenter" android:src="@drawable/ic_settings_cog"
-                android:contentDescription="@string/action_settings" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/action_settings"
-                android:textSize="12sp" android:textColor="?attr/appColorTextPrimary" />
-        </LinearLayout>
-    </LinearLayout>
+        android:orientation="horizontal" android:gravity="center" android:padding="5dp" android:layout_marginTop="8dp"/>
 </LinearLayout>

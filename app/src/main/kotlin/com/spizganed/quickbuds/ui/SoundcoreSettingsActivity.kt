@@ -87,8 +87,6 @@ class SoundcoreSettingsActivity : SoundcoreScreen() {
     private lateinit var controlsLabel: View
     private lateinit var controlsCard: LinearLayout
     private lateinit var budsCard: LinearLayout
-    private lateinit var hearId: LinearLayout
-    private var hearSheet: SoundcoreHearIdSheet? = null
     private lateinit var volumeLabel: View
     private lateinit var volumeCard: LinearLayout
     /** The groups of the model (spatial audio, case, easy chat, lights, sleep): built when the list changes. */
@@ -97,11 +95,6 @@ class SoundcoreSettingsActivity : SoundcoreScreen() {
     private val groupRows = mutableMapOf<String, Pair<LinearLayout, View>>()
 
     /** A running test ends with the screen: its tone loops at the full media volume, and its writes need the link. */
-    override fun onStop() {
-        hearSheet?.close()
-        hearSheet = null
-        super.onStop()
-    }
 
     override fun build() {
         root.addView(SettingRowFactory.title(this, R.string.row_earbuds_title))
@@ -137,11 +130,6 @@ class SoundcoreSettingsActivity : SoundcoreScreen() {
         budsCard = card()
         SettingRowFactory.addRow(budsCard, SettingRowFactory.build(this, 0, R.string.row_find_title, R.string.sc_find_sub,
             SettingRowFactory.buildChevron(this)) { SoundcoreFindSheet(this).show() })
-        hearId = SettingRowFactory.build(this, 0, R.string.row_golden_title, R.string.golden_test_sub,
-            SettingRowFactory.buildChevron(this)) {
-            hearSheet = SoundcoreHearIdSheet(this, { connected }) { k, v -> set(k, v) }.also { it.show() }
-        }
-        SettingRowFactory.addRow(budsCard, hearId)
         for ((key, title, sub) in switchKeys) switches[key] = switchRow(budsCard, title, sub, key)
         for ((key, title) in choiceKeys) choices[key] = choiceRow(budsCard, title) { pickChoice(key, title) }
         autoOff = choiceRow(budsCard, R.string.sc_auto_off_title) { pickAutoOff() }
@@ -283,9 +271,7 @@ class SoundcoreSettingsActivity : SoundcoreScreen() {
             if (o != null) pair.second.text = choiceLabel(key, o.optInt("value"))
         }
         show(autoOff.first, s.has("autoOff"))
-        show(hearId, s.has("hearId"))
         // A test needs the link from start to end: its writes go to the buds.
-        if (!connected) hearSheet?.linkLost()
         autoOff.second.text = autoOffLabel(s)
         tidy(budsCard)
 

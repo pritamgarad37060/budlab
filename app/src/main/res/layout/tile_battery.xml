@@ -19,8 +19,4 @@
             android:layout_marginStart="8dp" android:textSize="16sp" android:fontFamily="sans-serif-medium"
             android:text="@string/conn_action_connect" android:textColor="?attr/appColorTextPrimary" />
     </LinearLayout>
-    <TextView android:id="@+id/budlabRoute" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:minHeight="48dp" android:gravity="center" android:paddingTop="8dp"
-        android:text="@string/budlab_check_output" android:textSize="14sp" android:clickable="true" android:focusable="true"
-        android:textColor="?attr/appColorAccent" />
 </LinearLayout>
