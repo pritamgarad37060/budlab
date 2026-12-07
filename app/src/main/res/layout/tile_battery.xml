@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/batteryCard" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="16dp">
+    <TextView android:id="@+id/deviceNameText" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:text="@string/default_device_name" android:textSize="23sp"
+        android:fontFamily="sans-serif-medium" android:textColor="?attr/appColorTextPrimary" />
+    <TextView android:id="@+id/budlabConnectionState" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:text="@string/conn_off" android:textSize="14sp"
+        android:layout_marginTop="4dp" android:textColor="?attr/appColorTextSecondary" />
+    <FrameLayout android:id="@+id/statusSlot" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" />
+    <LinearLayout android:id="@+id/connPill" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="52dp" android:orientation="horizontal" android:gravity="center"
+        android:clickable="true" android:focusable="true" android:padding="12dp" android:layout_marginTop="8dp">
+        <ImageView android:id="@+id/connDot" android:layout_width="16dp" android:layout_height="16dp"
+            android:src="@drawable/ic_status_dot_empty" android:importantForAccessibility="no"/>
+        <TextView android:id="@+id/connText" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="8dp" android:textSize="16sp" android:fontFamily="sans-serif-medium"
+            android:text="@string/conn_action_connect" android:textColor="?attr/appColorTextPrimary" />
+    </LinearLayout>
+    <TextView android:id="@+id/budlabRoute" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="48dp" android:gravity="center" android:paddingTop="8dp"
+        android:text="@string/budlab_check_output" android:textSize="14sp" android:clickable="true" android:focusable="true"
+        android:textColor="?attr/appColorAccent" />
+</LinearLayout>
