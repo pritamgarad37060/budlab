@@ -354,7 +354,7 @@
     <string name="disconnect_title">Disconnect %1$s?</string>
     <string name="disconnect_body">Audio will stop playing on this phone.</string>
     <string name="eq_done">Done</string>
-    <string name="theme_title">Themes, colors &amp; styles</string>
+    <string name="theme_title">Appearance</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_general">General</string>
     <string name="settings_language_sub">App language</string>
@@ -370,7 +370,7 @@
     <string name="about_privacy_reset_sub">The next daily count counts as a new install. Replies to your old reports no longer reach you</string>
     <string name="about_privacy_reset_done">A new install ID is set</string>
     <string name="widget_placed_sub">Buttons and look of this widget</string>
-    <string name="setup_theme_sub">Every style, color and theme</string>
+    <string name="setup_theme_sub">System, Light or Dark</string>
     <string name="setup_pair_sub">Pair new earbuds there, then come back</string>
     <string name="dual_add_sub">Pair another phone or computer with the earbuds</string>
     <string name="theme_accent_row_sub">The color of switches, rings and highlights</string>
@@ -689,7 +689,7 @@
     <string name="setup_bg_title">Stay connected</string>
     <string name="setup_bg_body">The background service keeps the widgets working and reconnects the earbuds. It sleeps while the phone is locked.</string>
     <string name="setup_look_title">Pick a look</string>
-    <string name="setup_look_body">Choose a style and a theme. You can change both in Settings.</string>
+    <string name="setup_look_body">Choose System, Light or Dark. You can change it in Settings.</string>
     <string name="setup_earbuds_title">Your earbuds</string>
     <string name="setup_earbuds_body">Pick your earbuds. If they show Not connected, connect them in Bluetooth settings.</string>
     <string name="setup_earbuds_none">No paired earbuds found.</string>
@@ -1031,3 +1031,4 @@
     <string name="budlab_bluetooth_permission" translatable="false">Allow Nearby devices access to scan and connect.</string>
     <string name="budlab_allow" translatable="false">Allow access</string>
 </resources>
+

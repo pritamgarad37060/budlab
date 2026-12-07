@@ -235,6 +235,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         tabBackCallback = null
     }
 
+    @SuppressLint("GestureBackNavigation") // Legacy Android; API 33+ uses OnBackInvokedDispatcher.
     @Deprecated("Platform back navigation")
     override fun onBackPressed() { webUi?.back() ?: super.onBackPressed() }
     @SuppressLint("MissingPermission")

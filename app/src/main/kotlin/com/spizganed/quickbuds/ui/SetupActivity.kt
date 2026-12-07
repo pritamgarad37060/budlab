@@ -248,54 +248,20 @@ class SetupActivity : Activity() {
         })
     }
 
-    /** Style, theme and wallpaper colours: the same controls as Settings > Theme, the first choices shown in one place. */
+    /** Only the shared BudLab appearance preference is offered during setup. */
     private fun look() {
         heading(R.string.setup_look_title, R.string.setup_look_body)
-        label(R.string.widget_style_title)
-        // Listed Material, QuickBuds, Pixel art; ORDER maps a segment to the stored style index (as Settings > Theme).
-        val order = intArrayOf(2, 0, 1, 3)
-        body.addView(AncSegmentedView(this, listOf(getString(R.string.widget_style_material), getString(R.string.widget_style_classic),
-            getString(R.string.widget_style_nothing), getString(R.string.widget_style_glass))).apply {
-            selected = order.indexOf(ThemeRes.style(this@SetupActivity))
-            contentDescription = getString(R.string.widget_style_title)
+        val modes = listOf("System", "Light", "Dark")
+        body.addView(AncSegmentedView(this, modes).apply {
+            selected = modes.indexOf(ThemeRes.appearance(this@SetupActivity))
+            contentDescription = getString(R.string.theme_title)
             onSegmentTapped = { i ->
-                if (i != selected) {
+                if (i != selected && i in modes.indices) {
                     selected = i
-                    ThemeRes.setStyle(this@SetupActivity, order[i])
+                    ThemeRes.setAppearance(this@SetupActivity, modes[i])
                     postDelayed({ ThemeRes.recreateFaded(this@SetupActivity) }, 260)
                 }
             }
-        })
-
-        label(R.string.theme_builtin)
-        // The same text picker as Settings > Themes; a theme picked by hand ends Match system.
-        val ids = PaletteStore.builtInIds()
-        body.addView(AncSegmentedView(this, ids.map { PaletteStore.builtIn(this, it).name }).apply {
-            selected = ids.indexOf(PaletteStore.activeId(this@SetupActivity))
-            contentDescription = getString(R.string.theme_builtin)
-            onSegmentTapped = { i ->
-                if (i != selected) {
-                    selected = i
-                    if (PaletteStore.auto(this@SetupActivity)) PaletteStore.setAuto(this@SetupActivity, false)
-                    PaletteStore.setActive(this@SetupActivity, ids[i])
-                    postDelayed({ ThemeRes.recreateFaded(this@SetupActivity) }, 260)
-                }
-            }
-        })
-
-        body.addView(SettingRowFactory.card(this).apply {
-            (layoutParams as LinearLayout.LayoutParams).topMargin = dp(18f)
-            // Wallpaper colours (Android 12+): the accent follows the phone's wallpaper.
-            if (PaletteStore.wallpaperSupported()) {
-                val sw = SettingRowFactory.buildSwitch(this@SetupActivity, PaletteStore.wallpaper(this@SetupActivity))
-                sw.setOnCheckedChangeListener { v, on -> PaletteStore.setWallpaper(this@SetupActivity, on); v.postDelayed({ ThemeRes.recreateFaded(this@SetupActivity) }, 260) }
-                val row = SettingRowFactory.build(this@SetupActivity, 0, R.string.theme_wallpaper, 0, sw) { sw.performClick() }
-                SettingRowFactory.subtitle(this@SetupActivity, row).setText(R.string.theme_wallpaper_sub)
-                SettingRowFactory.addRow(this, row)
-            }
-            // The full accent picker and the custom presets stay in Settings > Theme.
-            SettingRowFactory.addRow(this, SettingRowFactory.build(this@SetupActivity, R.drawable.ic_palette, R.string.theme_title, R.string.setup_theme_sub,
-                SettingRowFactory.buildChevron(this@SetupActivity)) { startActivity(Intent(this@SetupActivity, ThemeActivity::class.java)) })
         })
     }
 
@@ -527,3 +493,4 @@ class SetupActivity : Activity() {
         }
     }
 }
+

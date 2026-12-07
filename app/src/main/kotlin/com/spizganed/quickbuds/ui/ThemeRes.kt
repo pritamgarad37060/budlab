@@ -88,29 +88,15 @@ object ThemeRes {
         R.attr.appColorTextPrimary, R.attr.appColorTextSecondary, R.attr.appColorOutline
     )
 
-    fun styleFor(builtInId: String): Int = when (builtInId) {
-        PaletteStore.DARK -> R.style.Theme_App_Dark
-        PaletteStore.WHITE -> R.style.Theme_App_Light
-        else -> R.style.Theme_App_OLED
-    }
-
-    fun builtInName(context: Context, id: String): String = context.getString(
-        when (id) {
-            PaletteStore.DARK -> R.string.theme_classic_dark
-            PaletteStore.WHITE -> R.string.theme_white
-            else -> R.string.theme_oled_black
-        }
-    )
-
-    @Volatile private var cached: Palette? = null
-    @Volatile private var cachedWallpaper = 0
-
-    /** The active preset. Cached; [invalidate] after changing presets. Under Match system the
-     *  cache also drops when the system's light / dark setting no longer matches it. */
     const val APPEARANCE = "budlabApprovedTheme"
     fun appearance(context: Context): String {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        return prefs.getString(APPEARANCE, "System")?.takeIf { it in listOf("System", "Light", "Dark") } ?: "System"
+        val value = prefs.getString(APPEARANCE, "System")?.takeIf { it in listOf("System", "Light", "Dark") } ?: "System"
+        if (!prefs.getBoolean("budlabThemeMigrated", false)) {
+            val legacy = prefs.all.keys.filter { it.startsWith("palette") || it.startsWith("styleGlass") || it == "styleMaterial" || it == "styleNothing" }
+            prefs.edit().apply { legacy.forEach { remove(it) }; putBoolean("budlabThemeMigrated", true); putString(APPEARANCE, value) }.apply()
+        }
+        return value
     }
     fun setAppearance(context: Context, value: String) {
         if (value !in listOf("System", "Light", "Dark")) return
@@ -129,7 +115,7 @@ object ThemeRes {
             else -> context.applicationContext.resources.configuration.uiMode and
                 android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
         }
-        return if (dark) Palette("dark", "Dark", true, 0xff000000.toInt(), 0xff1c1c1e.toInt(),
+        return if (dark) Palette("oled", "Dark", true, 0xff000000.toInt(), 0xff1c1c1e.toInt(),
             0xff0a84ff.toInt(), Color.WHITE, 0xff9a9aa3.toInt(), 0xff333335.toInt())
         else Palette("white", "Light", true, 0xfff2f2f7.toInt(), Color.WHITE,
             0xff007aff.toInt(), 0xff0b0b0f.toInt(), 0xff6c6c74.toInt(), 0xffd9d9df.toInt())
@@ -152,15 +138,7 @@ object ThemeRes {
     private const val KEY_GLASS_BG = "styleGlassBg"
 
     /** The chosen glass background. The old on / off switch maps to Midnight / None. */
-    fun glassBg(context: Context): GlassBg {
-        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        if (!p.contains(KEY_GLASS_BG)) return if (p.getBoolean(KEY_GLASS_GRADIENT, true)) GlassBg.MIDNIGHT else GlassBg.NONE
-        return GlassBg.values().getOrElse(p.getInt(KEY_GLASS_BG, 0)) { GlassBg.MIDNIGHT }
-    }
-
-    fun setGlassBg(context: Context, bg: GlassBg) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_GLASS_BG, bg.ordinal).apply()
-    }
+    fun glassBg(context: Context) = GlassBg.NONE
 
     /** The window behind the glass: a base with soft colour blobs, dark or light, tinted by the accent in the Accent background. */
     fun glassBackground(context: Context, accent: Int): Drawable {
@@ -191,7 +169,7 @@ object ThemeRes {
         ))
     }
 
-    fun invalidate() { cached = null }
+    fun invalidate() {}
 
     /** What each live activity was themed with, so a preset change can rebuild it. */
     private val applied = WeakHashMap<Activity, String>()
@@ -232,10 +210,6 @@ object ThemeRes {
     fun glass(context: Context) = false
 
     /** The style picker's index: 0 Classic, 1 Dot matrix, 2 Material, 3 Glass. */
-    fun style(context: Context) = if (nothing(context)) 1 else if (glass(context)) 3 else if (material(context)) 2 else 0
-
-    fun setStyle(context: Context, index: Int) { /* Legacy callers cannot change the design. */ }
-
     /** The dot style's font: Doto (SIL OFL, bundled in res/font, weight 900 with round dots, license in assets). */
     fun dotFont(context: Context): Typeface = androidx.core.content.res.ResourcesCompat.getFont(context, R.font.doto) ?: Typeface.DEFAULT
 
