@@ -66,6 +66,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
     private lateinit var nav: LinearLayout
     private val navItems = mutableListOf<LinearLayout>()
     private var selectedTab = 0
+    private var tabBackCallback: android.window.OnBackInvokedCallback? = null
     private lateinit var deviceNameText: TextView
     private lateinit var connectionState: TextView
     private var connectionSheet: BudLabConnectionSheet? = null
@@ -551,6 +552,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         // Left in onCreate for the first-run setup: nothing was built.
         if (!::featureList.isInitialized) return super.onDestroy()
         mainLayout.removeCallbacks(popupTask)
+        if (Build.VERSION.SDK_INT >= 33) unregisterTabBack()
         connectionSheet?.close()
         if (::devicesPanel.isInitialized) devicesPanel.release()
         WidgetStateStore.removeListener(storeListener)
@@ -687,6 +689,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
     private fun selectTab(index: Int, animate: Boolean = true) {
         if (selectedTab == 1 && index != 1) devicesPanel.stop()
         selectedTab = index
+        if (Build.VERSION.SDK_INT >= 33) updateTabBack()
         findViewById<TextView>(R.id.headerTitle).setText(listOf(R.string.app_name, R.string.budlab_devices, R.string.budlab_tab_sound, R.string.settings_title)[index])
         val p = ThemeRes.palette(this)
         val icons = listOf(R.drawable.ic_budlab_home, R.drawable.ic_devices, R.drawable.ic_equalizer, R.drawable.ic_settings_cog)
@@ -747,9 +750,29 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         super.onSaveInstanceState(outState)
     }
 
-    @Deprecated("Platform back navigation")
+    // Predictive system back is registered only away from Home; on Home the
+    // system itself owns the back gesture, so exiting the app stays standard.
+    @androidx.annotation.RequiresApi(33)
+    private fun updateTabBack() {
+        if (selectedTab == 0) { unregisterTabBack(); return }
+        if (tabBackCallback != null) return
+        val cb = android.window.OnBackInvokedCallback { selectTab(0) }
+        tabBackCallback = cb
+        onBackInvokedDispatcher.registerOnBackInvokedCallback(
+            android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, cb)
+    }
+
+    @androidx.annotation.RequiresApi(33)
+    private fun unregisterTabBack() {
+        tabBackCallback?.let { onBackInvokedDispatcher.unregisterOnBackInvokedCallback(it) }
+        tabBackCallback = null
+    }
+
+    @SuppressLint("GestureBackNavigation") // Legacy Back only; API 33+ uses OnBackInvokedDispatcher.
+    @Deprecated("Platform back navigation on Android 12 and earlier")
     override fun onBackPressed() {
-        if (::nav.isInitialized && selectedTab != 0) selectTab(0) else super.onBackPressed()
+        if (Build.VERSION.SDK_INT < 33 && ::nav.isInitialized && selectedTab != 0) selectTab(0)
+        else super.onBackPressed()
     }
 
     // ==================== Theme ====================
