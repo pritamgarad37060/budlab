@@ -18,10 +18,11 @@ const rig=()=>`<div class="rig"><i class="sh"></i>${bud('l')}${bud('r')}<div cla
 const bats=()=>['Left','Case','Right'].map(l=>`<div class="bt"><div class="rw"><svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="v" cx="22" cy="22" r="18" pathLength="100"/></svg><b>–</b></div>${l}</div>`).join('');
 for(const x of ['#stage','#pStage'])$(x).innerHTML=rig();for(const x of ['#batts','#pBats'])$(x).innerHTML=bats();
 function fill(root){root.querySelectorAll('.bt').forEach((b,i)=>{let v=state.connected?state.battery[i]:-1;const known=Number.isFinite(v)&&v>=0;const r=b.querySelector('.v');r.style.strokeDashoffset=known?100-v:100;r.style.stroke=known&&v<=15?'var(--red)':'';b.querySelector('b').textContent=known?v+'%':'–'})}
-const stage=$('#stage');let drag=null,rx=-8,ry=0;
+const stage=$('#stage');let drag=null,rx=-8,ry=0,tx=-8,ty=0,vx=0,vy=0;
+function tilt(t){if(!state.reduce&&!document.hidden){let gx=drag?tx:-8+Math.sin(t/2300)*3,gy=drag?ty:Math.sin(t/1900)*8;vx=(vx+(gx-rx)*.07)*.84;vy=(vy+(gy-ry)*.07)*.84;rx+=vx;ry+=vy}else{rx=-8;ry=0;vx=vy=0}for(const el of [stage,$('#pStage')]){el.style.setProperty('--rx',rx.toFixed(2)+'deg');el.style.setProperty('--ry',ry.toFixed(2)+'deg')}requestAnimationFrame(tilt)}requestAnimationFrame(tilt);
 stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};stage.setPointerCapture(e.pointerId)});
-stage.addEventListener('pointermove',e=>{if(!drag||state.reduce)return;rx=Math.max(-30,Math.min(25,-8-(e.clientY-drag.y)*.3));ry=Math.max(-70,Math.min(70,(e.clientX-drag.x)*.6));stage.style.setProperty('--rx',rx+'deg');stage.style.setProperty('--ry',ry+'deg')});
-function release(){if(!drag)return;drag=null;stage.style.setProperty('--rx','-8deg');stage.style.setProperty('--ry','0deg')}
+stage.addEventListener('pointermove',e=>{if(!drag||state.reduce)return;tx=Math.max(-30,Math.min(25,-8-(e.clientY-drag.y)*.3));ty=Math.max(-70,Math.min(70,(e.clientX-drag.x)*.6))});
+function release(){if(!drag)return;drag=null;tx=-8;ty=0}
 stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);
 function tab(t,notify=true){if(!['home','devices','sound','settings'].includes(t))return;closeSheet(false);page=t;$$('.page').forEach(p=>{let on=p.id===t;p.classList.toggle('active',on);if(on)[...p.children].forEach((c,i)=>c.style.setProperty('--i',i))});$$('[data-tab]').forEach((b,i)=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','page');$('#navBg').style.transform=`translateX(${i*100}%)`}else b.removeAttribute('aria-current')});window.scrollTo(0,0);if(notify)call('tab',t);render()}
 const caps=k=>state.connected&&state.caps.includes(k), circle=m=>m.startsWith('ANC')||m==='Smart'?'ANC':m==='Adaptive'?'Adaptive':m;
