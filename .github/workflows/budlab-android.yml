@@ -45,12 +45,30 @@ jobs:
           rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
           cargo install cargo-ndk --version "^3" --locked
           cd core-jni
+          export RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384"
           cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o ../app/src/main/jniLibs build --release
       - name: Test and assemble
         run: ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
       - name: Validate packaged native libraries
         run: |
           unzip -l app/build/outputs/apk/debug/app-debug.apk | grep 'lib/arm64-v8a/.*\.so'
+          python3 - <<'PY'
+          import glob, struct
+          for path in glob.glob('app/src/main/jniLibs/*/*.so'):
+              data = open(path, 'rb').read()
+              if data[4] != 2:
+                  continue
+              endian = '<' if data[5] == 1 else '>'
+              phoff = struct.unpack_from(endian + 'Q', data, 32)[0]
+              entsize, count = struct.unpack_from(endian + 'HH', data, 54)
+              for i in range(count):
+                  off = phoff + i * entsize
+                  kind = struct.unpack_from(endian + 'I', data, off)[0]
+                  align = struct.unpack_from(endian + 'Q', data, off + 48)[0]
+                  if kind == 1 and align < 16384:
+                      raise RuntimeError(f'{path}: LOAD alignment {align} is below 16 KB')
+          PY
+          "$ANDROID_HOME/build-tools/37.0.0/zipalign" -c -P 16 4 app/build/outputs/apk/debug/app-debug.apk
           cp app/build/outputs/apk/debug/app-debug.apk BudLab-debug.apk
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
