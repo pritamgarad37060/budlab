@@ -109,6 +109,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
     }
     override fun onResume() {
         super.onResume()
+        BudLabEvents.foreground = true
         if (webUi == null) return
         if (ThemeRes.isStale(this)) { recreate(); return }
         startAndBindServiceIfPermitted()
@@ -120,6 +121,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(a2dpReceiver, filter, RECEIVER_EXPORTED) else registerReceiver(a2dpReceiver, filter)
     }
     override fun onPause() {
+        BudLabEvents.foreground = false
         webUi?.pause()
         if (::devicesPanel.isInitialized) devicesPanel.stop()
         try { unregisterReceiver(a2dpReceiver) } catch (_: IllegalArgumentException) {}
@@ -246,7 +248,17 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         val prefs = getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE)
         val data = devicesPanel.snapshot()
         val caps = if (state.connected && isBound) rowsOf(this) else emptySet()
-        val name = if (hasBluetoothPermissions()) runCatching { BudsDevice.find(this)?.name }.getOrNull() else null
+        val device = if (hasBluetoothPermissions()) runCatching { BudsDevice.find(this) }.getOrNull() else null
+        val name = device?.let { prefs.getString("budAlias:"+it.address, null) ?: it.name }
+        val eventPrefs = org.json.JSONObject()
+        BudLabEvents.defaults.forEach { (key, fallback) -> eventPrefs.put(key, prefs.getBoolean(key, fallback)) }
+        val eq = if (isBound && state.connected && "eq" in caps) manager.eq else null
+        val preset = eq?.custom?.firstOrNull { it.selected }
+        val eqData = org.json.JSONObject().put("name", preset?.name ?: eq?.current?.let { "Preset #"+it } ?: "")
+            .put("freqs", org.json.JSONArray(preset?.freqs.orEmpty())).put("gains", org.json.JSONArray(preset?.gains.orEmpty()))
+            .put("custom", org.json.JSONArray(eq?.custom?.map { org.json.JSONObject().put("id", it.id).put("name", it.name).put("selected", it.selected) }.orEmpty()))
+        val last = BudLabEvents.lastSeen(this, device?.address)
+        val route = runCatching { getSystemService(android.media.MediaRouter::class.java)?.getSelectedRoute(android.media.MediaRouter.ROUTE_TYPE_LIVE_AUDIO)?.name?.toString() }.getOrNull()
         val audio = getSystemService(android.media.AudioManager::class.java)
         val maxVolume = audio?.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC)?.coerceAtLeast(1) ?: 1
         val vol = (audio?.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) ?: 0) * 100 / maxVolume
@@ -261,6 +273,10 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         }
         data.put("connected", state.connected).put("name", name ?: if (state.connected) currentName() else "")
             .put("battery", org.json.JSONArray(listOf(state.leftBattery, state.caseBattery, state.rightBattery)))
+            .put("deviceId", device?.address ?: "").put("charging", org.json.JSONArray(listOf(state.leftCharging, state.caseCharging, state.rightCharging)))
+            .put("eventPrefs", eventPrefs).put("popupStyle", prefs.getString("budPopupStyle", "Full"))
+            .put("eq", eqData).put("route", route ?: "Android media routing").put("lastSeen", last)
+            .put("overlay", Settings.canDrawOverlays(this)).put("location", BudLabEvents.locationAllowed(this))
             .put("lidClosed", state.caseLidClosed).put("caseBatteryAt", state.caseBatteryAt)
             .put("caps", org.json.JSONArray(caps.toList())).put("modes", org.json.JSONArray(ancSegments.map { it.first }))
             .put("levels", org.json.JSONArray(ancModes.levels)).put("mode", state.ancMode)
@@ -279,6 +295,27 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         fun launch(cls: Class<*>) = startActivity(Intent(this, cls))
         fun support(key: String) = isBound && connected && key in rowsOf(this)
         when (action) {
+            "overlayPermission" -> startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+            "locationPermission" -> if (Build.VERSION.SDK_INT >= 23) requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1007)
+            "directions" -> {
+                val last = BudLabEvents.lastSeen(this, BudsDevice.savedAddress(this))
+                if (last.has("lat") && last.has("lon")) {
+                    val lat = last.getDouble("lat"); val lon = last.getDouble("lon")
+                    runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:$lat,$lon?q=$lat,$lon"))) }.onFailure { Toast.makeText(this, "No map app available", Toast.LENGTH_SHORT).show() }
+                }
+            }
+            "rename" -> BudsDevice.savedAddress(this)?.let { id -> prefs.edit().putString("budAlias:"+id, value.trim().take(40).ifBlank { null }).apply() }
+            "popupStyle" -> if (value in listOf("Full", "Subtle")) prefs.edit().putString("budPopupStyle",value).apply()
+            "eqPreset" -> if (support(RowRules.EQ)) manager.eq.custom.firstOrNull { it.id.toString() == value }?.let { manager.selectCustomEq(it) }
+            "gesture" -> if (support(RowRules.CONTROLS)) launch(if (soundcore()) SoundcoreSettingsActivity::class.java else GestureActivity::class.java)
+            "findTone" -> if (support(RowRules.FIND) && !soundcore()) manager.setFindTone(value == "on")
+            "rememberLocation" -> if (connected) BudLabEvents.record(this, BudsDevice.savedAddress(this))
+            "resetAll" -> {
+                val e = prefs.edit()
+                BudLabEvents.defaults.keys.forEach { e.remove(it) }
+                e.remove("budPopupStyle").remove("budlabApprovedReduceMotion").remove(SettingsActivity.KEY_HAPTICS).remove(BudLabConnectionSheet.KEY_ENABLED).apply()
+                ThemeRes.setAppearance(this, "System")
+            }
             "tab" -> {
                 val index = listOf("home", "devices", "sound", "settings").indexOf(value)
                 if (index >= 0) selectTab(index)
@@ -297,6 +334,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             }
             "level" -> if (support(RowRules.ANC) && value in ancModes.levels) selectAnc(value)
             "toggle" -> when (value) {
+                in BudLabEvents.defaults.keys -> prefs.edit().putBoolean(value, !prefs.getBoolean(value, BudLabEvents.defaults.getValue(value))).apply()
                 "popup" -> prefs.edit().putBoolean(BudLabConnectionSheet.KEY_ENABLED, !prefs.getBoolean(BudLabConnectionSheet.KEY_ENABLED, true)).apply()
                 "haptic" -> prefs.edit().putBoolean(SettingsActivity.KEY_HAPTICS, !prefs.getBoolean(SettingsActivity.KEY_HAPTICS, true)).apply()
                 "reduce" -> prefs.edit().putBoolean("budlabApprovedReduceMotion", !prefs.getBoolean("budlabApprovedReduceMotion", false)).apply()
@@ -528,6 +566,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             .cancel(getString(R.string.codec_dialog_deny)) { sheet.close() }
             .show()
     }
+    override fun onEqState() = pushWebState()
     override fun onFeatureStates(states: Map<Int, Int>) = pushWebState()
     override fun onSettingBusy(key: Int, on: Boolean) = pushWebState()
     override fun onCapabilities() = pushWebState()
@@ -567,6 +606,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             if (::devicesPanel.isInitialized && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) devicesPanel.scan()
             return
         }
+        if (requestCode == 1007) { if (WidgetStateStore.read(this).connected) BudLabEvents.record(this, BudsDevice.savedAddress(this)); pushWebState(); return }
         if (requestCode != REQUEST_PERMISSIONS) return
 
         if (hasBluetoothPermissions()) {
@@ -605,7 +645,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             return
         }
         // App open: an automatic connect, only with the live audio link.
-        manager.autoConnect(device, withAudio = true)
+        if (getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE).getBoolean("budAutoReconnect", true)) manager.autoConnect(device, withAudio = true)
     }
 
     /**
@@ -714,4 +754,5 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         }
     }
 }
+
 

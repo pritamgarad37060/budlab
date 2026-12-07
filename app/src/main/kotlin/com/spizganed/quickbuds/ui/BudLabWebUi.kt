@@ -63,7 +63,10 @@ internal class BudLabWebUi(
             if (action.length > 40 || value.length > 100 || action !in ACTIONS) return
             activity.runOnUiThread {
                 if (released || !ready || activity.isFinishing || activity.isDestroyed) return@runOnUiThread
-                if (action != "tab" && action != "exitBack") Haptics.commit(view)
+                if (action != "tab" && action != "exitBack") {
+                    Haptics.commit(view)
+                    if (activity.getSharedPreferences(ThemeRes.PREFS_NAME, android.content.Context.MODE_PRIVATE).getBoolean("budSounds", false)) view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+                }
                 runCatching { onAction(action, value) }.onFailure {
                     view.evaluateJavascript("window.BudLab.toast('Action unavailable. Try again.')", null)
                 }
@@ -103,7 +106,8 @@ internal class BudLabWebUi(
     companion object {
         private const val BASE = "file:///android_asset/budlab/"
         private val ALLOWED_ASSETS = setOf(BASE + "index.html", BASE + "app.js", BASE + "icons.js")
-        private val ACTIONS = setOf("tab", "scan", "pair", "select", "permission", "systemBluetooth", "appPermissions", "connect", "disconnect", "mode", "level", "toggle", "theme", "resetAppearance", "volume", "find", "equalizer", "codec", "spatialType", "dual", "earbuds", "nativeSettings", "notifications", "widgets", "language", "knownIssues", "about", "setup", "exitBack")
+        private val ACTIONS = setOf("tab", "scan", "pair", "select", "permission", "systemBluetooth", "appPermissions", "connect", "disconnect", "mode", "level", "toggle", "theme", "resetAppearance", "volume", "find", "equalizer", "codec", "spatialType", "dual", "earbuds", "nativeSettings", "notifications", "widgets", "language", "knownIssues", "about", "setup", "exitBack", "overlayPermission", "locationPermission", "directions", "rename", "popupStyle", "eqPreset", "gesture", "findTone", "rememberLocation", "resetAll")
     }
 }
+
 

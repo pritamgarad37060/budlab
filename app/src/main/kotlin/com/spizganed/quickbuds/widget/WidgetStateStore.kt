@@ -54,7 +54,10 @@ object WidgetStateStore {
 
         // timestamp of the last valid case battery report — a closed lid stops
         // these, so freshness == lid open
-        var caseBatteryAt: Long = 0L
+        var caseBatteryAt: Long = 0L,
+        var leftCharging: Boolean = false,
+        var caseCharging: Boolean = false,
+        var rightCharging: Boolean = false
     )
 
     fun addListener(l: (State) -> Unit) { listeners.add(l) }
@@ -88,6 +91,9 @@ object WidgetStateStore {
         s.rightDocked = p.getBoolean(KEY_RIGHT_DOCKED, false)
         s.connected = p.getBoolean(KEY_CONNECTED, false)
         s.caseBatteryAt = p.getLong(KEY_CASE_BATTERY_AT, 0L)
+        s.leftCharging = p.getBoolean("leftCharging", false)
+        s.caseCharging = p.getBoolean("caseCharging", false)
+        s.rightCharging = p.getBoolean("rightCharging", false)
         return s
     }
 
@@ -119,7 +125,11 @@ object WidgetStateStore {
             .putBoolean(KEY_RIGHT_DOCKED, state.rightDocked)
             .putBoolean(KEY_CONNECTED, state.connected)
             .putLong(KEY_CASE_BATTERY_AT, state.caseBatteryAt)
+            .putBoolean("leftCharging", state.leftCharging)
+            .putBoolean("caseCharging", state.caseCharging)
+            .putBoolean("rightCharging", state.rightCharging)
             .apply()
         notifyListeners(state)
     }
 }
+

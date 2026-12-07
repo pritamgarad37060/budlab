@@ -288,6 +288,7 @@ class BudsService : Service(), BudsConnectionManager.Listener {
     }
 
     private fun forceConnect(withAudio: Boolean, user: Boolean = false, fromLink: Boolean = false) {
+        if (!user && !getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE).getBoolean("budAutoReconnect", true)) return
         // A missed unlock broadcast must never leave the service asleep: check the real state.
         if (asleep && !shouldSleep()) { asleep = false; svcLog("[SVC] Wake (state check)") }
         if (asleep) {
@@ -513,7 +514,8 @@ class BudsService : Service(), BudsConnectionManager.Listener {
         getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE).getBoolean(PREF_FULL_NOTIFICATION, true)
 
     /** A noise mode or low latency change (a widget tap, the buds, the app) relabels the notification's buttons. */
-    private val stateListener: (WidgetStateStore.State) -> Unit = { handler.post { updateNotification() } }
+    private val popupController by lazy { com.spizganed.quickbuds.ui.BudLabEvents(this) }
+    private val stateListener: (WidgetStateStore.State) -> Unit = { state -> handler.post { updateNotification(); popupController.observe(state) } }
 
     /** Settings › Full notification: repost on the other channel at once. */
     private val prefListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -567,6 +569,7 @@ class BudsService : Service(), BudsConnectionManager.Listener {
         try { unregisterReceiver(bluetoothStateReceiver) } catch (_: Exception) {}
         getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(prefListener)
         WidgetStateStore.removeListener(stateListener)
+        popupController.close()
         super.onDestroy()
     }
 
@@ -590,6 +593,7 @@ class BudsService : Service(), BudsConnectionManager.Listener {
             st.leftBattery = -1
             st.caseBattery = -1
             st.rightBattery = -1
+            st.leftCharging = false; st.caseCharging = false; st.rightCharging = false
             // Socket died with a bud in the case (4 = docked, 0 = docked & asleep)
             // => lid closed. Freeze the docked set so those icons stay hidden.
             if (st.leftStatus == 4 || st.rightStatus == 4 ||
@@ -620,7 +624,9 @@ class BudsService : Service(), BudsConnectionManager.Listener {
                 "(chg: $chargingLeft/$chargingCase/$chargingRight)")
         val clear = clearMissingBattery(this)
         WidgetStateStore.update(this) { st ->
-            if (left != null || clear) st.leftBattery = left ?: -1
+            if (left != null || clear) { st.leftBattery = left ?: -1; st.leftCharging = left != null && chargingLeft }
+            if (case != null || clear) st.caseCharging = case != null && chargingCase
+            if (right != null || clear) st.rightCharging = right != null && chargingRight
             if (case != null || clear) st.caseBattery = case ?: -1
             // heartbeat: a closed lid stops these, so freshness == lid open
             if (case != null) st.caseBatteryAt = System.currentTimeMillis()
@@ -807,3 +813,4 @@ class BudsService : Service(), BudsConnectionManager.Listener {
         const val EXTRA_ON_CALL_ENABLED = "on_call_enabled"
     }
 }
+
