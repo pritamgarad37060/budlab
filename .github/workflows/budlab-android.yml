@@ -15,8 +15,27 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
-      - name: Android SDK
-        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
+      - name: Android SDK and NDK
+        run: |
+          set -eu
+          SDK_ROOT="${ANDROID_HOME:-$RUNNER_TEMP/android-sdk}"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            curl --fail --location --retry 3 https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip -o "$RUNNER_TEMP/android-cli.zip"
+            unzip -q "$RUNNER_TEMP/android-cli.zip" -d "$RUNNER_TEMP/android-cli"
+            mkdir -p "$SDK_ROOT/cmdline-tools/19.0"
+            cp -a "$RUNNER_TEMP/android-cli/cmdline-tools/." "$SDK_ROOT/cmdline-tools/19.0/"
+            SDKMANAGER="$SDK_ROOT/cmdline-tools/19.0/bin/sdkmanager"
+          fi
+          export ANDROID_HOME="$SDK_ROOT" ANDROID_SDK_ROOT="$SDK_ROOT"
+          set +o pipefail
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platforms;android-37.0" "build-tools;37.0.0" "platform-tools" "ndk;27.2.12479018"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$SDK_ROOT/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
       - name: Source checks
         run: |
           python3 scripts/check-locales.py
