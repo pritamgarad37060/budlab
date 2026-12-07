@@ -29,6 +29,7 @@ internal class BudLabDevicesPanel(
     private val select: (BluetoothDevice) -> Unit
 ) {
     val view = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
+    var onChange: (() -> Unit)? = null
     private val found = LinkedHashMap<String, BluetoothDevice>()
     private var scanning = false
     private var registered = false
@@ -91,6 +92,32 @@ internal class BudLabDevicesPanel(
         if (registered) { runCatching { activity.unregisterReceiver(receiver) }; registered = false }
     }
     fun release() = stop()
+    fun choose(address: String, nearby: Boolean) {
+        if (!allowed()) { requestNearby(); return }
+        val device = if (nearby) found[address] else adapter?.bondedDevices?.firstOrNull { it.address == address }
+        if (device == null) return
+        if (nearby) pair(device)
+        else if (BudsDevice.isBuds(activity, device)) select(device) else systemSettings()
+    }
+
+    fun snapshot(): org.json.JSONObject {
+        val permitted = allowed()
+        val enabled = permitted && runCatching { adapter?.isEnabled == true }.getOrDefault(false)
+        val saved = org.json.JSONArray()
+        val nearby = org.json.JSONArray()
+        if (enabled) runCatching {
+            fun item(d: BluetoothDevice): org.json.JSONObject = org.json.JSONObject()
+                .put("id", d.address).put("name", d.name ?: "Bluetooth device")
+                .put("supported", BudsDevice.isBuds(activity, d))
+                .put("connected", WidgetStateStore.read(activity).connected && BudsDevice.savedAddress(activity) == d.address)
+            adapter?.bondedDevices.orEmpty().sortedBy { it.name ?: it.address }.forEach { saved.put(item(it)) }
+            found.values.filter { it.bondState != BluetoothDevice.BOND_BONDED }.forEach { nearby.put(item(it)) }
+        }
+        return org.json.JSONObject().put("perm", permitted).put("bt", enabled)
+            .put("saved", saved).put("nearby", nearby)
+            .put("scan", when { scanning -> "scanning"; failure -> "failed"; finishedScan -> "finished"; else -> "idle" })
+    }
+
     private fun pair(device: BluetoothDevice) {
         if (!allowed()) { requestNearby(); return }
         if (scanning) { scanning = false; runCatching { adapter?.cancelDiscovery() } }
@@ -128,6 +155,7 @@ internal class BudLabDevicesPanel(
         }
     }
     fun refresh() {
+        onChange?.invoke()
         view.removeAllViews()
         if (!allowed()) {
             view.addView(BudLabTabSettings.note(activity, R.string.budlab_bluetooth_permission))

@@ -60,6 +60,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
     private lateinit var mainLayout: LinearLayout
     private lateinit var featureList: LinearLayout
 
+    private var webUi: BudLabWebUi? = null
     private lateinit var devicesPanel: BudLabDevicesPanel
     private lateinit var settingsPanel: LinearLayout
     private lateinit var homeActions: LinearLayout
@@ -88,6 +89,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
     }
 
     private fun updatePopup(state: WidgetStateStore.State) {
+        if (webUi != null) { pushWebState(); return }
         connectionSheet?.update(state)
         if (!state.connected) {
             popupPending = false
@@ -443,6 +445,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         popupConnected = initial.connected
         refreshTabVisibility()
         WidgetStateStore.addListener(storeListener)
+        attachApprovedDesign(savedInstanceState?.getInt("budlabTab") ?: 0)
 
         checkPermissions()
     }
@@ -553,6 +556,8 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         if (!::featureList.isInitialized) return super.onDestroy()
         mainLayout.removeCallbacks(popupTask)
         if (Build.VERSION.SDK_INT >= 33) unregisterTabBack()
+        webUi?.release()
+        webUi = null
         connectionSheet?.close()
         if (::devicesPanel.isInitialized) devicesPanel.release()
         WidgetStateStore.removeListener(storeListener)
@@ -612,6 +617,8 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         if (::settingsPanel.isInitialized && selectedTab == 3) { settingsPanel.removeAllViews(); settingsPanel.addView(BudLabTabSettings.build(this)) }
         refreshTabVisibility()
         refreshCodecRow()
+        webUi?.resume()
+        pushWebState()
         val filter = IntentFilter(android.bluetooth.BluetoothA2dp.ACTION_PLAYING_STATE_CHANGED)
         // The Bluetooth stack sends ACTION_PLAYING_STATE_CHANGED from its own process, so a not-exported receiver never gets it. The action is protected.
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(a2dpReceiver, filter, RECEIVER_EXPORTED) else registerReceiver(a2dpReceiver, filter)
@@ -623,6 +630,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
 
     override fun onPause() {
         super.onPause()
+        webUi?.pause()
         if (::mainLayout.isInitialized) mainLayout.removeCallbacks(popupTask)
         if (::devicesPanel.isInitialized) devicesPanel.stop()
         connectionSheet?.close()
@@ -754,9 +762,9 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
     // system itself owns the back gesture, so exiting the app stays standard.
     @androidx.annotation.RequiresApi(33)
     private fun updateTabBack() {
-        if (selectedTab == 0) { unregisterTabBack(); return }
+        if (selectedTab == 0 && webUi == null) { unregisterTabBack(); return }
         if (tabBackCallback != null) return
-        val cb = android.window.OnBackInvokedCallback { selectTab(0) }
+        val cb = android.window.OnBackInvokedCallback { webUi?.back() ?: selectTab(0) }
         tabBackCallback = cb
         onBackInvokedDispatcher.registerOnBackInvokedCallback(
             android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, cb)
@@ -771,8 +779,123 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
     @SuppressLint("GestureBackNavigation") // Legacy Back only; API 33+ uses OnBackInvokedDispatcher.
     @Deprecated("Platform back navigation on Android 12 and earlier")
     override fun onBackPressed() {
-        if (Build.VERSION.SDK_INT < 33 && ::nav.isInitialized && selectedTab != 0) selectTab(0)
+        if (Build.VERSION.SDK_INT < 33 && webUi != null) webUi?.back()
+        else if (Build.VERSION.SDK_INT < 33 && ::nav.isInitialized && selectedTab != 0) selectTab(0)
         else super.onBackPressed()
+    }
+
+
+    /** The approved HTML is the presentation only. All hardware actions remain native. */
+    private fun attachApprovedDesign(initialTab: Int) {
+        val ui = BudLabWebUi(this, ::webAction) {
+            pushWebState()
+        }
+        webUi = ui
+        devicesPanel.onChange = { pushWebState() }
+        (mainLayout.parent as? android.view.ViewGroup)?.removeView(mainLayout)
+        val frame = android.widget.FrameLayout(this)
+        frame.addView(mainLayout, android.widget.FrameLayout.LayoutParams(-1, -1))
+        mainLayout.visibility = View.GONE
+        frame.addView(ui.view, android.widget.FrameLayout.LayoutParams(-1, -1))
+        setContentView(frame)
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(frame) { v, insets ->
+            val bars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() or androidx.core.view.WindowInsetsCompat.Type.displayCutout())
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+        androidx.core.view.ViewCompat.requestApplyInsets(frame)
+        if (Build.VERSION.SDK_INT >= 33) updateTabBack()
+        ui.load(initialTab)
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun pushWebState() {
+        val ui = webUi ?: return
+        if (!::devicesPanel.isInitialized || !::ancModes.isInitialized) return
+        val state = WidgetStateStore.read(this)
+        val prefs = getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE)
+        val data = devicesPanel.snapshot()
+        val caps = if (state.connected) rowsOf(this) else emptySet()
+        val name = if (hasBluetoothPermissions()) runCatching { BudsDevice.find(this)?.name }.getOrNull() else null
+        val audio = getSystemService(android.media.AudioManager::class.java)
+        val maxVolume = audio?.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC)?.coerceAtLeast(1) ?: 1
+        val vol = (audio?.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) ?: 0) * 100 / maxVolume
+        val theme = prefs.getString("budlabApprovedTheme", "System") ?: "System"
+        val sysDark = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
+        val reduced = prefs.getBoolean("budlabApprovedReduceMotion", false) || animatorScale() == 0f
+        val features = org.json.JSONObject().put("game", state.gameMode)
+        if (::manager.isInitialized && state.connected) {
+            features.put("spatial", runCatching { spatialOn() }.getOrDefault(false))
+                .put("wind", featureOn(Feature.WIND_NOISE)).put("hires", featureOn(Feature.HIRES_CODEC))
+        }
+        data.put("connected", state.connected).put("name", name ?: if (state.connected) deviceNameText.text.toString() else "")
+            .put("battery", org.json.JSONArray(listOf(state.leftBattery, state.caseBattery, state.rightBattery)))
+            .put("lidClosed", state.caseLidClosed).put("caseBatteryAt", state.caseBatteryAt)
+            .put("caps", org.json.JSONArray(caps.toList())).put("modes", org.json.JSONArray(ancSegments.map { it.first }))
+            .put("levels", org.json.JSONArray(ancModes.levels)).put("mode", state.ancMode)
+            .put("theme", theme).put("dark", sysDark).put("reduce", reduced)
+            .put("haptic", prefs.getBoolean(SettingsActivity.KEY_HAPTICS, true))
+            .put("popup", prefs.getBoolean(BudLabConnectionSheet.KEY_ENABLED, true))
+            .put("volume", vol).put("feature", features)
+        ui.update(data, theme == "Dark" || theme == "System" && sysDark)
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun webAction(action: String, value: String) {
+        val prefs = getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE)
+        val connected = WidgetStateStore.read(this).connected
+        fun launch(cls: Class<*>) = startActivity(Intent(this, cls))
+        fun support(key: String) = connected && key in rowsOf(this)
+        when (action) {
+            "tab" -> {
+                val index = listOf("home", "devices", "sound", "settings").indexOf(value)
+                if (index >= 0) selectTab(index, false)
+            }
+            "scan" -> devicesPanel.scan()
+            "pair" -> devicesPanel.choose(value, true)
+            "select" -> devicesPanel.choose(value, false)
+            "permission" -> if (!hasBluetoothPermissions()) checkPermissions() else startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            "systemBluetooth" -> startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+            "appPermissions" -> startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            "connect" -> if (!hasBluetoothPermissions()) checkPermissions() else if (BudsDevice.candidates(this).isEmpty()) startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) else if (!isBound) startAndBindServiceIfPermitted() else toggleConnection(false)
+            "disconnect" -> if (connected) ConfirmDialog.show(this, getString(R.string.disconnect_title, deviceNameText.text), getString(R.string.disconnect_body), getString(R.string.conn_action_disconnect)) { toggleConnection(true) }
+            "mode" -> if (support(RowRules.ANC) && ancSegments.any { it.first == value }) {
+                if (value == "ANC") { if (activeAncMode !in ancModes.levels && lastAncLevel in ancModes.levels) selectAnc(lastAncLevel) }
+                else selectAnc(value)
+            }
+            "level" -> if (support(RowRules.ANC) && value in ancModes.levels) selectAnc(value)
+            "toggle" -> when (value) {
+                "popup" -> prefs.edit().putBoolean(BudLabConnectionSheet.KEY_ENABLED, !prefs.getBoolean(BudLabConnectionSheet.KEY_ENABLED, true)).apply()
+                "haptic" -> prefs.edit().putBoolean(SettingsActivity.KEY_HAPTICS, !prefs.getBoolean(SettingsActivity.KEY_HAPTICS, true)).apply()
+                "reduce" -> prefs.edit().putBoolean("budlabApprovedReduceMotion", !prefs.getBoolean("budlabApprovedReduceMotion", false)).apply()
+                "game" -> if (::manager.isInitialized && support(RowRules.GAME)) toggleGameMode(!WidgetStateStore.read(this).gameMode)
+                "spatial" -> if (::manager.isInitialized && support(RowRules.SPATIAL)) requestSpatial(!spatialOn())
+                "wind" -> if (::manager.isInitialized && support(RowRules.WIND)) requestWind(!featureOn(Feature.WIND_NOISE))
+                "hires" -> if (::manager.isInitialized && support(RowRules.HIRES)) requestHires(!featureOn(Feature.HIRES_CODEC))
+            }
+            "theme" -> if (value in listOf("System", "Light", "Dark")) prefs.edit().putString("budlabApprovedTheme", value).apply()
+            "resetAppearance" -> prefs.edit().remove("budlabApprovedTheme").remove("budlabApprovedReduceMotion").apply()
+            "volume" -> value.toIntOrNull()?.coerceIn(0, 100)?.let { v ->
+                val a = getSystemService(android.media.AudioManager::class.java)
+                if (a != null) runCatching { a.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, (v * a.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC) + 50) / 100, 0) }
+            }
+            "find" -> if (support(RowRules.FIND)) {
+                if (soundcore()) launch(SoundcoreSettingsActivity::class.java)
+                else startActivity(Intent(this, EarbudSettingsActivity::class.java).putExtra(EarbudSettingsActivity.EXTRA_OPEN_FIND, true))
+            }
+            "equalizer" -> if (support(RowRules.EQ)) launch(if (soundcore()) SoundcoreEqActivity::class.java else EqActivity::class.java)
+            "dual" -> if (support(RowRules.DUAL)) launch(if (soundcore()) SoundcoreDualActivity::class.java else DualDeviceActivity::class.java)
+            "earbuds" -> if (support(RowRules.EARBUDS) || support(RowRules.CONTROLS)) launch(if (soundcore()) SoundcoreSettingsActivity::class.java else EarbudSettingsActivity::class.java)
+            "nativeSettings" -> launch(SettingsActivity::class.java)
+            "notifications" -> launch(NotificationSettingsActivity::class.java)
+            "widgets" -> launch(WidgetPageActivity::class.java)
+            "language" -> launch(LanguageActivity::class.java)
+            "knownIssues" -> launch(KnownIssuesActivity::class.java)
+            "about" -> launch(AboutActivity::class.java)
+            "setup" -> startActivity(Intent(this, SetupActivity::class.java).putExtra(SetupActivity.EXTRA_AGAIN, true))
+            "exitBack" -> moveTaskToBack(true)
+        }
+        if (action != "exitBack") pushWebState()
     }
 
     // ==================== Theme ====================
@@ -1291,6 +1414,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
 
     override fun onFeatureStates(states: Map<Int, Int>) {
         relayoutIfSupportChanged()
+        pushWebState()
         // Disconnected, the switches stay neutral; setConnectedUi repaints on connect.
         if (connectedUi == false) return
         states[Feature.HIRES_CODEC]?.let { v ->
@@ -1351,7 +1475,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         if (key != Feature.HIRES_CODEC) sw?.isEnabled = connectedUi != false
     }
 
-    override fun onCapabilities() { showModelName(); relayoutIfSupportChanged(); refreshTabVisibility() }
+    override fun onCapabilities() { showModelName(); relayoutIfSupportChanged(); refreshTabVisibility(); pushWebState() }
 
     /** The model's name from the model list; its Bluetooth name if the list has no match. */
     private fun showModelName() {
@@ -1478,6 +1602,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         if (hasBluetoothPermissions()) {
             startAndBindServiceIfPermitted()
             if (::devicesPanel.isInitialized) devicesPanel.refresh()
+            pushWebState()
         } else {
             // Denied. Say so once, in plain language, and point at the fix rather
             // than leaving a screen where every control silently does nothing.

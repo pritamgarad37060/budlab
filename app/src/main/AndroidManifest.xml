@@ -37,6 +37,7 @@
     -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <!-- JobScheduler needs it for the update job's network constraint (UpdateChecker.scheduleBackground). -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
