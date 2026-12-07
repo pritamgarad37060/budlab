@@ -159,11 +159,6 @@
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".ui.HomeLayoutActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-
-        <activity
             android:name=".ui.NotificationSettingsActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
@@ -187,12 +182,6 @@
             android:name=".ui.ThemeActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-
-        <activity
-            android:name=".ui.PresetEditActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.AboutActivity"
@@ -436,3 +425,4 @@
     </application>
 
 </manifest>
+

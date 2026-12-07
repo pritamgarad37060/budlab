@@ -40,7 +40,7 @@ android {
         // THE ONLY PLACE the version is declared. It used to live on <application> in the manifest,
         // where Android ignores it: every PC build up to 2026-09-23 shipped with NO version, which
         // UpdateActivity (reads PackageManager) and bundletool ("Version code not found") both hit.
-        versionName = "6.6.1"
+        versionName = "6.7.0"
         versionCode = versionCodeOf(versionName!!)
     }
 
@@ -109,3 +109,4 @@ dependencies {
     // The Android stub of org.json throws in JVM tests.
     testImplementation("org.json:json:20240303")
 }
+

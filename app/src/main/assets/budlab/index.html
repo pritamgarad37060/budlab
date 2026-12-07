@@ -99,6 +99,16 @@ body.so #app{transform:scale(.94) translateY(8px);border-radius:34px;filter:brig
 #soundBody .ctanote{text-align:center;padding:30px 16px}
 @media(max-width:350px){#app{padding-left:14px;padding-right:14px}.hero{padding-left:8px;padding-right:8px}.hero .stage{--k:.95}}
 .pill{max-width:64%;min-width:0}.pill .dot{flex:none}#pillTxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stage .rig{will-change:transform}
+/* Android owns system-bar insets; the content viewport reserves the navigation rail. */
+html,body{height:100%;padding:0;overflow:hidden;overscroll-behavior:none}
+#app{height:calc(100% - 88px);overflow-y:auto;overflow-x:hidden;padding-bottom:24px;overscroll-behavior:contain;scrollbar-width:none}
+#app::-webkit-scrollbar{display:none}
+.nav{bottom:10px}
+.sheet,.prox{bottom:8px;max-height:calc(100% - 16px)}
+.prox{overflow:auto}
+.hero,.stage{overflow:hidden}
+.stage:before{width:min(160px,75%);height:auto;aspect-ratio:1}
+@keyframes pulse{0%{transform:scale(.65);opacity:.5}100%{transform:scale(1.15);opacity:0}}
 </style>
 </head>
 <body>

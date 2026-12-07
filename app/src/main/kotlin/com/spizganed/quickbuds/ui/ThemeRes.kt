@@ -107,27 +107,32 @@ object ThemeRes {
 
     /** The active preset. Cached; [invalidate] after changing presets. Under Match system the
      *  cache also drops when the system's light / dark setting no longer matches it. */
-    fun palette(context: Context): Palette = base(context).let { if (glass(context)) glassify(it) else it }
-
-    private fun base(context: Context): Palette {
-        val wallpaper = PaletteStore.wallpaperKey(context)
-        cached?.let { if (wallpaper == cachedWallpaper && (!PaletteStore.auto(context) || it.isLight == PaletteStore.systemLight(context))) return it }
-        cachedWallpaper = wallpaper
-        return PaletteStore.active(context.applicationContext).also { cached = it }
+    const val APPEARANCE = "budlabApprovedTheme"
+    fun appearance(context: Context): String {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return prefs.getString(APPEARANCE, "System")?.takeIf { it in listOf("System", "Light", "Dark") } ?: "System"
     }
-
-    /**
-     * Glass: always dark text on a deep gradient, so a light preset is not used; the surfaces are translucent whites
-     * ([Palette.container]); the accent stays the preset's (or the wallpaper's).
-     */
-    private fun glassify(p: Palette): Palette {
-        val light = p.isLight
-        return p.copy(
-            glass = true, glassLight = light, background = Color.TRANSPARENT, card = if (light) 0xD9FFFFFF.toInt() else 0x26FFFFFF.toInt(),
-            text = if (light) 0xFF16161A.toInt() else Color.WHITE,
-            textSecondary = if (light) 0xB316161A.toInt() else 0xB8FFFFFF.toInt(),
-            outline = if (light) 0x2914152B else 0x59FFFFFF
-        )
+    fun setAppearance(context: Context, value: String) {
+        if (value !in listOf("System", "Light", "Dark")) return
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit()
+            .putString(APPEARANCE, value).remove("styleNothing").remove("styleMaterial")
+            .remove("styleGlass").remove("styleGlassGradient").remove("styleGlassBg")
+            .remove("paletteAuto").remove("paletteActive").remove("paletteCustom")
+            .remove("paletteWallpaper").apply()
+        invalidate()
+        com.spizganed.quickbuds.widget.AncWidgetProvider.refreshAll(context)
+    }
+    fun palette(context: Context): Palette {
+        val dark = when (appearance(context)) {
+            "Dark" -> true
+            "Light" -> false
+            else -> context.applicationContext.resources.configuration.uiMode and
+                android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
+        }
+        return if (dark) Palette("dark", "Dark", true, 0xff000000.toInt(), 0xff1c1c1e.toInt(),
+            0xff0a84ff.toInt(), Color.WHITE, 0xff9a9aa3.toInt(), 0xff333335.toInt())
+        else Palette("white", "Light", true, 0xfff2f2f7.toInt(), Color.WHITE,
+            0xff007aff.toInt(), 0xff0b0b0f.toInt(), 0xff6c6c74.toInt(), 0xffd9d9df.toInt())
     }
 
     /** Glass fills are see-through: 70% of their alpha over the gradient, 45% over a pitch black window. */
@@ -193,7 +198,7 @@ object ThemeRes {
 
     // The language is part of it so a language change below Android 13 rebuilds open screens too.
     // The style too, so a Classic / Nothing change rebuilds open screens.
-    private fun signature(context: Context, p: Palette) = p.id + p.tokens.contentToString() + language(context) + nothing(context) + material(context) + glass(context) + glassBg(context)
+    private fun signature(context: Context, p: Palette) = p.id + p.tokens.contentToString() + language(context) + appearance(context)
 
     private const val KEY_NOTHING = "styleNothing"
 
@@ -201,7 +206,7 @@ object ThemeRes {
      * The app's style, shared with the widgets (one switch for both). True: Dot matrix (Doto
      * text, no cards, dot-matrix rings and mode icons). False: Classic or [material] (a new install's default).
      */
-    fun nothing(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_NOTHING, false)
+    fun nothing(context: Context) = false
 
     const val KEY_MATERIAL = "styleMaterial"
 
@@ -209,8 +214,7 @@ object ThemeRes {
      * Material style (M3): tonal cards without outlines, pill buttons, the M3 switch. The widgets keep
      * the Classic layouts with tonal colours. Never true together with [nothing].
      */
-    fun material(context: Context) = !nothing(context) &&
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).also { PaletteStore.defaults(it) }.getBoolean(KEY_MATERIAL, false)
+    fun material(context: Context) = true
 
     const val KEY_GLASS = "styleGlass"
     private const val KEY_GLASS_GRADIENT = "styleGlassGradient"
@@ -225,17 +229,12 @@ object ThemeRes {
 
 
     /** Glass style: Material's shapes on translucent surfaces over a gradient window. Implies [material]. */
-    fun glass(context: Context) = material(context) &&
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_GLASS, false)
+    fun glass(context: Context) = false
 
     /** The style picker's index: 0 Classic, 1 Dot matrix, 2 Material, 3 Glass. */
     fun style(context: Context) = if (nothing(context)) 1 else if (glass(context)) 3 else if (material(context)) 2 else 0
 
-    fun setStyle(context: Context, index: Int) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putBoolean(KEY_NOTHING, index == 1).putBoolean(KEY_MATERIAL, index == 2 || index == 3).putBoolean(KEY_GLASS, index == 3).apply()
-        com.spizganed.quickbuds.widget.AncWidgetProvider.refreshAll(context)
-    }
+    fun setStyle(context: Context, index: Int) { /* Legacy callers cannot change the design. */ }
 
     /** The dot style's font: Doto (SIL OFL, bundled in res/font, weight 900 with round dots, license in assets). */
     fun dotFont(context: Context): Typeface = androidx.core.content.res.ResourcesCompat.getFont(context, R.font.doto) ?: Typeface.DEFAULT
@@ -308,28 +307,17 @@ object ThemeRes {
     fun select(activity: Activity) {
         applyLanguageBelow33(activity)
         val p = palette(activity)
-        if (p.builtIn && PaletteStore.accentOverride(activity, p.id) == null && !PaletteStore.wallpaper(activity)) {
-            activity.setTheme(styleFor(p.id))
-        } else {
-            // Custom preset, or a built-in with the user's accent or wallpaper colours: its style, or the matching
-            // light/dark one, plus the preset's values at inflation time.
-            activity.setTheme(styleFor(if (p.builtIn) p.id else if (p.isLight) PaletteStore.WHITE else PaletteStore.OLED))
-            activity.layoutInflater.factory2 = PaletteFactory(p)
-            activity.window.setBackgroundDrawable(ColorDrawable(p.background))
-            @Suppress("DEPRECATION")
-            activity.window.statusBarColor = p.background
-            @Suppress("DEPRECATION")
-            activity.window.navigationBarColor = p.background
+        activity.setTheme(if (p.isLight) R.style.Theme_App_Light else R.style.Theme_App_OLED)
+        activity.layoutInflater.factory2 = PaletteFactory(p)
+        activity.window.setBackgroundDrawable(ColorDrawable(p.background))
+        @Suppress("DEPRECATION")
+        activity.window.statusBarColor = p.background
+        @Suppress("DEPRECATION")
+        activity.window.navigationBarColor = p.background
+        androidx.core.view.WindowInsetsControllerCompat(activity.window, activity.window.decorView).apply {
+            isAppearanceLightStatusBars = p.isLight
+            isAppearanceLightNavigationBars = p.isLight
         }
-        if (p.glass) {
-            activity.window.setBackgroundDrawable(glassBackground(activity, p.accent))
-            @Suppress("DEPRECATION")
-            activity.window.statusBarColor = Color.TRANSPARENT
-            @Suppress("DEPRECATION")
-            activity.window.navigationBarColor = Color.TRANSPARENT
-        }
-        // Dot matrix: Doto for every text the theme sets (XML and plain code-built TextViews).
-        if (nothing(activity)) activity.theme.applyStyle(R.style.ThemeOverlay_App_Nothing, true)
         applied[activity] = signature(activity, p)
     }
 
@@ -851,3 +839,4 @@ object ThemeRes {
         }
     }
 }
+

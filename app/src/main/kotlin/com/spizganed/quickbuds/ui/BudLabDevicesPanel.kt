@@ -28,7 +28,6 @@ internal class BudLabDevicesPanel(
     private val requestNearby: () -> Unit,
     private val select: (BluetoothDevice) -> Unit
 ) {
-    val view = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
     var onChange: (() -> Unit)? = null
     private val found = LinkedHashMap<String, BluetoothDevice>()
     private var scanning = false
@@ -127,68 +126,7 @@ internal class BudLabDevicesPanel(
         else systemSettings()
         refresh()
     }
-    private fun deviceRow(device: BluetoothDevice, bonded: Boolean): LinearLayout {
-        val supported = BudsDevice.isBuds(activity, device)
-        val selected = bonded && device.address == BudsDevice.savedAddress(activity) && WidgetStateStore.read(activity).connected
-        val title = device.name ?: activity.getString(R.string.default_device_name)
-        val subtitle = if (selected) activity.getString(R.string.budlab_control_connected) else activity.getString(
-            if (bonded && !supported) R.string.budlab_generic_device else if (supported) R.string.budlab_supported_device else R.string.budlab_nearby)
-        return LinearLayout(activity).apply {
-            gravity = Gravity.CENTER_VERTICAL
-            minimumHeight = ThemeRes.dp(activity, 68f)
-            setPadding(ThemeRes.dp(activity, 14f), ThemeRes.dp(activity, 8f), ThemeRes.dp(activity, 14f), ThemeRes.dp(activity, 8f))
-            addView(android.widget.ImageView(activity).apply {
-                setImageDrawable(ThemeRes.tint(activity, R.drawable.ic_earbud, ThemeRes.palette(activity).accent))
-            }, LinearLayout.LayoutParams(ThemeRes.dp(activity, 28f), ThemeRes.dp(activity, 28f)))
-            addView(LinearLayout(activity).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(ThemeRes.dp(activity, 12f), 0, 0, 0)
-                addView(TextView(activity).apply { text = title; textSize = 17f; setTextColor(ThemeRes.palette(activity).text); typeface = ThemeRes.medium(activity) })
-                addView(TextView(activity).apply { text = subtitle; textSize = 13f; setTextColor(ThemeRes.palette(activity).textSecondary) })
-            }, LinearLayout.LayoutParams(0, -2, 1f))
-            addView(SettingRowFactory.buildChevron(activity))
-            isClickable = true; isFocusable = true
-            setOnClickListener {
-                if (!bonded) pair(device)
-                else if (supported) select(device) else systemSettings()
-            }
-        }
-    }
-    fun refresh() {
-        onChange?.invoke()
-        view.removeAllViews()
-        if (!allowed()) {
-            view.addView(BudLabTabSettings.note(activity, R.string.budlab_bluetooth_permission))
-            view.addView(BudLabTabSettings.action(activity, R.string.budlab_allow, requestNearby))
-            return
-        }
-        if (adapter?.isEnabled != true) {
-            view.addView(BudLabTabSettings.note(activity, R.string.budlab_bluetooth_off))
-            view.addView(BudLabTabSettings.action(activity, R.string.budlab_system_bluetooth, ::systemSettings))
-            return
-        }
-        val bonded = runCatching { adapter?.bondedDevices.orEmpty().sortedBy { it.name ?: it.address } }.getOrDefault(emptyList())
-        view.addView(SettingRowFactory.sectionLabel(activity, R.string.budlab_saved))
-        val savedCard = SettingRowFactory.card(activity)
-        if (bonded.isEmpty()) savedCard.addView(BudLabTabSettings.note(activity, R.string.budlab_no_paired))
-        else bonded.forEach { SettingRowFactory.addRow(savedCard, deviceRow(it, true)) }
-        view.addView(savedCard)
-        view.addView(SettingRowFactory.sectionLabel(activity, R.string.budlab_nearby))
-        val nearCard = SettingRowFactory.card(activity)
-        if (found.isEmpty()) nearCard.addView(BudLabTabSettings.note(activity, when {
-            scanning -> R.string.budlab_scanning
-            failure -> R.string.budlab_scan_failed
-            finishedScan -> R.string.budlab_scan_empty
-            else -> R.string.budlab_scan_ready
-        }))
-        else found.values.filter { it.bondState != BluetoothDevice.BOND_BONDED }.forEach { SettingRowFactory.addRow(nearCard, deviceRow(it, false)) }
-        view.addView(nearCard)
-        view.addView(BudLabTabSettings.action(activity, if (scanning) R.string.budlab_scan_cancel else R.string.budlab_scan, ::scan).apply {
-            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = ThemeRes.dp(activity, 12f) }
-        })
-        view.addView(BudLabTabSettings.action(activity, R.string.budlab_system_bluetooth, ::systemSettings).apply {
-            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = ThemeRes.dp(activity, 8f) }
-        })
-    }
+    fun refresh() { onChange?.invoke() }
     companion object { const val LOCATION_REQUEST = 729 }
 }
+

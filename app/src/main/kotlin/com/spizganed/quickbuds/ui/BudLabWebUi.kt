@@ -103,6 +103,7 @@ internal class BudLabWebUi(
     companion object {
         private const val BASE = "file:///android_asset/budlab/"
         private val ALLOWED_ASSETS = setOf(BASE + "index.html", BASE + "app.js", BASE + "icons.js")
-        private val ACTIONS = setOf("tab", "scan", "pair", "select", "permission", "systemBluetooth", "appPermissions", "connect", "disconnect", "mode", "level", "toggle", "theme", "resetAppearance", "volume", "find", "equalizer", "dual", "earbuds", "nativeSettings", "notifications", "widgets", "language", "knownIssues", "about", "setup", "exitBack")
+        private val ACTIONS = setOf("tab", "scan", "pair", "select", "permission", "systemBluetooth", "appPermissions", "connect", "disconnect", "mode", "level", "toggle", "theme", "resetAppearance", "volume", "find", "equalizer", "codec", "spatialType", "dual", "earbuds", "nativeSettings", "notifications", "widgets", "language", "knownIssues", "about", "setup", "exitBack")
     }
 }
+

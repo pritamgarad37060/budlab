@@ -37,308 +37,120 @@ import com.spizganed.quickbuds.protocol.Feature
 import com.spizganed.quickbuds.widget.WidgetSettings
 import com.spizganed.quickbuds.widget.WidgetStateStore
 
-/**
- * Main screen — rebuilt from scratch against the reference design.
- *
- * WHAT CHANGED AND WHY, in order:
- *   1. The old "status panel" (a capped mirror of the home-screen widget, sitting
- *      in a row with a dead column beside it) is gone. The battery block is now a
- *      full-width card at the top of the scroll, with the L/C/R bars beside the
- *      icons instead of underneath them, and the letters moved into circles.
- *   2. ANC is four circular buttons. A tap on ANC opens the strength picker under them.
- *   3. The settings rows are a real card with themed switches and chevrons.
- *
- * THEMING
- * Colours come from resources (values/colors.xml + the two override folders)
- * and are swapped by ThemeRes.select() before super.onCreate(). Nothing here sets a
- * raw colour on a view; the only colour work done in code is tinting vector
- * drawables, which cannot be themed from XML.
- */
+/** Single BudLab presentation. Hardware and protocol operations stay in the native service. */
 class MainActivity : Activity(), BudsConnectionManager.Listener {
-
     private lateinit var manager: BudsConnectionManager
-    private lateinit var mainLayout: LinearLayout
-    private lateinit var featureList: LinearLayout
-
-    private var webUi: BudLabWebUi? = null
     private lateinit var devicesPanel: BudLabDevicesPanel
-    private lateinit var settingsPanel: LinearLayout
-    private lateinit var homeActions: LinearLayout
-    private lateinit var nav: LinearLayout
-    private val navItems = mutableListOf<LinearLayout>()
+    private var webUi: BudLabWebUi? = null
     private var selectedTab = 0
     private var tabBackCallback: android.window.OnBackInvokedCallback? = null
-    private lateinit var deviceNameText: TextView
-    private lateinit var connectionState: TextView
-    private var connectionSheet: BudLabConnectionSheet? = null
-    private var popupPending = false
-    private var popupConnected = false
-
-    private val popupTask = Runnable {
-        if (!popupPending || isFinishing || isDestroyed || !hasWindowFocus() || BottomSheetDialog.open > 0) return@Runnable
-        val state = WidgetStateStore.read(this)
-        if (!state.connected || !::manager.isInitialized || !manager.isConnected()) return@Runnable
-        if (!getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE).getBoolean(BudLabConnectionSheet.KEY_ENABLED, true)) {
-            popupPending = false
-            return@Runnable
-        }
-        popupPending = false
-        val sheet = BudLabConnectionSheet(this, deviceNameText.text.toString()) { connectionSheet = null }
-        connectionSheet = sheet
-        sheet.show(state)
-    }
-
-    private fun updatePopup(state: WidgetStateStore.State) {
-        if (webUi != null) { pushWebState(); return }
-        connectionSheet?.update(state)
-        if (!state.connected) {
-            popupPending = false
-            popupConnected = false
-            return
-        }
-        if (!popupConnected && ::manager.isInitialized && manager.isConnected()) {
-            popupConnected = true
-            popupPending = true
-        }
-        if (popupPending) {
-            mainLayout.removeCallbacks(popupTask)
-            mainLayout.postDelayed(popupTask, 350)
-        }
-    }
-
-    @SuppressLint("MissingPermission")
-    private fun showDevices() {
-        if (!hasBluetoothPermissions()) { checkPermissions(); return }
-        val sheet = BottomSheetDialog(this)
-        val devices = BudsDevice.candidates(this)
-        val adapter = getSystemService(BluetoothManager::class.java)?.adapter
-        val selected = BudsDevice.savedAddress(this)
-        sheet.title(getString(R.string.budlab_devices))
-        sheet.message(getString(if (adapter?.isEnabled != true) R.string.budlab_bluetooth_off else if (devices.isEmpty()) R.string.budlab_no_paired else R.string.budlab_choose_device))
-        sheet.items(devices.map { device ->
-            BottomSheetDialog.Item(device.name ?: getString(R.string.default_device_name), device.address == selected) {
-                // Android owns the media connection; do not silently switch a live control socket.
-                if (device.address != selected && (::manager.isInitialized && manager.isConnected())) {
-                    startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
-                } else {
-                    BudsDevice.remember(this, device)
-                    showModelName()
-                    if (::manager.isInitialized && manager.isConnected()) return@Item
-                    if (adapter?.isEnabled == true) toggleConnection(false)
-                    else startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
-                }
-            }
-        } + BottomSheetDialog.Item(getString(R.string.model_title), false) {
-            startActivity(Intent(this, ModelActivity::class.java))
-        })
-        sheet.confirm(getString(R.string.setup_earbuds_pair)) {
-            sheet.close()
-            startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
-        }
-        sheet.show()
-    }
-
-    // Header connection pill.
-    private lateinit var connPill: LinearLayout
-    private lateinit var connDot: ImageView
-    private lateinit var connText: TextView
-
-    /** Last connection state shown in the pill, so a redundant notify does nothing. */
-    private var lastConnShown: Boolean? = null
-    /** Whether the pill was drawn after the buds' first data arrived (connected, but still reading, shows Connecting). */
-    private var lastReadyShown = true
-    /** Set 8 s after the link came up, so buds that never report a battery level do not stay on Connecting. */
-    private var readyForced = false
-
-    // Status card + noise control, both custom-drawn: see BudsStatusView and
-    // AncSegmentedView.
-    private lateinit var statusView: BudsStatusView
-    private lateinit var ancView: AncSegmentedView
-    /** The ANC level chooser: under the modes while an ANC level is on ([openLevels]). */
-    private lateinit var levelView: AncSegmentedView
-    private lateinit var tiles: LinearLayout
-
-    // Settings rows that hold live state
-    private var gameSwitch: Switch? = null
-    private var gameSubtitle: TextView? = null
-    private var hiresSwitch: Switch? = null
-    private var hiresSubtitle: TextView? = null
-    private var spatialSwitch: Switch? = null
-    private var windSwitch: Switch? = null
-    private var spatialSubtitle: TextView? = null
-    private var goldenSwitch: Switch? = null
-    private var windSubtitle: TextView? = null
-    private var goldenSubtitle: TextView? = null
-
-    /** Last state from the store. */
-    private var lastRendered: WidgetStateStore.State? = null
-
     private val REQUEST_PERMISSIONS = 1001
-
-    /** Fade time for the connection change. */
-    private val CARD_ANIM_MS = 240L
-
-    /** Alpha for controls that cannot act without a connection. */
-    private val DISABLED_ALPHA = 0.35f
-
-    // The battery tile: never dimmed, so it is the one tile setConnectedUi() skips.
-    private lateinit var batteryCard: LinearLayout
-
-    /** The noise control tile. */
-    private lateinit var ancRow: LinearLayout
-
-    /**
-     * Renders the header connection pill: dot icon, dot colour, label text.
-     *
-     * THE TRANSITION IS A CROSS-FADE, and it is done by fading OUT, swapping, then
-     * fading IN — not by swapping and fading in. Text and a vector cannot tween into
-     * each other, so the only honest option is a dip: the pill dims, the new state is
-     * set at the bottom of the dip, and it comes back up. A straight "fade to new"
-     * would show the new word at full opacity for one frame before the fade started,
-     * which is a flicker, not a transition.
-     *
-     * The dot takes the accent when connected and the secondary text when not. Glass uses a
-     * mint dot. The pill's own background IS themed, so the container still matches the app.
-     */
-    private fun renderConnectionPill(connected: Boolean, ready: Boolean = true) {
-        // The link is up but the buds have told nothing yet: "Connecting" until the first level arrives or 8 s pass.
-        val reading = connected && !ready && !readyForced
-        if (!connected) readyForced = false
-        if (lastConnShown == connected && lastReadyShown == !reading) return
-        if (reading) connPill.postDelayed({
-            readyForced = true
-            renderConnectionPill(WidgetStateStore.read(this).connected, true)
-        }, 8_000)
-        connectionState.setText(if (reading) R.string.conn_connecting else if (connected) R.string.budlab_control_connected else R.string.conn_off)
-        val first = lastConnShown == null
-        lastConnShown = connected
-        lastReadyShown = !reading
-
-        fun apply() {
-            // Accent dot + text label when connected, grey ring + grey label when not.
-            val p = ThemeRes.palette(this)
-            val dotRes = if (connected && !reading) R.drawable.ic_status_dot_filled else R.drawable.ic_status_dot_empty
-            val dotColor = if (connected && !reading) p.accent else p.textSecondary
-            if (ThemeRes.glass(this) && !ThemeRes.nothing(this)) {
-                // Glass: a small state dot (mint connected, amber connecting, grey ring off); "Connect" is the lit, inviting pill.
-                val on = connected && !reading
-                val state = if (on) 0xFF5BE49B.toInt() else if (reading) 0xFFFFC857.toInt() else p.textSecondary
-                connDot.colorFilter = null
-                connDot.setImageDrawable(ThemeRes.tint(this, dotRes, state))
-                connDot.layoutParams = (connDot.layoutParams as LinearLayout.LayoutParams).apply { width = ThemeRes.dp(this@MainActivity, 12f); height = width }
-                connPill.minimumWidth = 0
-                connPill.setPadding(ThemeRes.dp(this, 16f), 0, ThemeRes.dp(this, 18f), 0)
-                connPill.background = ThemeRes.ripple(this, ThemeRes.GlassDrawable(this, ThemeRes.FULL, selected = !connected, flat = true))
-            } else if (ThemeRes.nothing(this)) {
-                connDot.colorFilter = null
-                connDot.setImageDrawable(ThemeRes.tint(this, dotRes, dotColor))
-            } else {
-                connDot.setImageResource(dotRes)
-                connDot.setColorFilter(dotColor)
-            }
-            // The word is the ACTION (the pill is a button); the dot and colour carry the state.
-            connText.setText(if (reading) R.string.conn_connecting else if (connected) R.string.conn_action_disconnect
-                else if (BudsDevice.candidates(this).isEmpty()) R.string.setup_earbuds_pair else R.string.conn_action_connect)
-            connPill.background = ThemeRes.ripple(this, ThemeRes.pill(this, if (connected) p.container else p.accent, 26f))
-            connText.setTextColor(if (connected) p.text else p.onAccent)
-            if (!connected) connDot.setColorFilter(p.onAccent)
-            connPill.contentDescription = getString(if (reading) R.string.conn_connecting else if (connected) R.string.conn_on else R.string.conn_off) +
-                ". " + connText.text
-        }
-
-        // First render: no animation. Opening the screen should not play a transition
-        // for a state nobody changed.
-        if (first || animatorScale() == 0f) {
-            apply()
-            connPill.alpha = 1f
-            return
-        }
-
-        val half = CARD_ANIM_MS / 2
-        connPill.animate()
-            .alpha(0f)
-            .setDuration(half)
-            .withEndAction {
-                apply()
-                connPill.animate().alpha(1f).setDuration(half).start()
-            }
-            .start()
-    }
-
-    /**
-     * The system animation scale (Developer options -> Animation). 0 means the user
-     * has switched animations off, in which case every animation here becomes an
-     * instant state change. Checked per call rather than cached: the setting can
-     * change while the app is running.
-     */
-    private fun animatorScale(): Float =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
-            android.provider.Settings.Global.getFloat(
-                contentResolver,
-                android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
-                1f
-            )
-        } else 1f
-
-    /** Connection state the screen was last drawn for; null before the first render. */
-    private var connectedUi: Boolean? = null
-
-    /**
-     * Disconnected, the battery tile keeps its exact size (track-only rings, "—") and
-     * every other tile is dimmed to 0.35 and made inert, recursively. Icons keep their accent
-     * (dimmed, not greyed); toggles and segments show a neutral state. Nothing collapses, so
-     * nothing jumps on connect.
-     */
-    private fun setConnectedUi(connected: Boolean) {
-        if (connectedUi == connected) return
-        val first = connectedUi == null
-        connectedUi = connected
-        statusView.connected = connected
-        // INVISIBLE, not GONE: the battery tile keeps its height, so nothing jumps on connect.
-        if (first || animatorScale() == 0f) {
-            deviceNameText.visibility = View.VISIBLE
-            deviceNameText.alpha = 1f
-        } else {
-            deviceNameText.visibility = View.VISIBLE
-            deviceNameText.animate().alpha(1f).setDuration(CARD_ANIM_MS).start()
-        }
-
-        val alpha = if (connected) 1f else DISABLED_ALPHA
-        for (i in 0 until tiles.childCount) {
-            val tile = tiles.getChildAt(i)
-            if (tile !== ancRow && tile !== featureList) continue
-            setEnabledDeep(tile, connected)
-            if (first || animatorScale() == 0f) tile.alpha = alpha
-            else tile.animate().alpha(alpha).setDuration(CARD_ANIM_MS).start()
-        }
-
-        // Neutral switches while disconnected, set quietly so no listener sends a write.
-        // The buds' real state is repainted on connect.
-        syncingFeatures = true
-        if (connected) gameSwitch?.setFromBuds(gameModeOn) else gameSwitch?.snapFromBuds(false)
-        if (!connected) { hiresSwitch?.snapFromBuds(false); spatialSwitch?.snapFromBuds(false); goldenSwitch?.snapFromBuds(false); windSwitch?.snapFromBuds(false) }
-        syncingFeatures = false
-        if (connected && ::manager.isInitialized) onFeatureStates(manager.featureStates)
-        renderAnc(activeAncMode)
-    }
-
-    private fun setEnabledDeep(v: View, enabled: Boolean) {
-        v.isEnabled = enabled
-        if (v is android.view.ViewGroup) for (i in 0 until v.childCount) setEnabledDeep(v.getChildAt(i), enabled)
-    }
-
-    private var activeAncMode: String = "Off"
-    private var gameModeOn = false
-
     private var isBound = false
     private var bindingRequested = false
+    private val ancModes get() = AncModes.of(this)
+    private val ancSegments get() = ANC_SEGMENTS.filter { if (it.first == "ANC") ancModes.levels.isNotEmpty() else ancModes.supports(it.first) }
+    private val activeAncMode get() = WidgetStateStore.read(this).ancMode
+    private val storeListener: (WidgetStateStore.State) -> Unit = { state ->
+        if (state.ancMode in ancModes.levels) lastAncLevel = state.ancMode
+        pushWebState()
+    }
+    private fun animatorScale() = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+    @SuppressLint("MissingPermission")
+    private fun currentName(): String = runCatching { BudsDevice.find(this)?.name }.getOrNull()
+        ?: ModelCatalog.current(this)?.name ?: getString(R.string.default_device_name)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        ThemeRes.select(this)
+        super.onCreate(savedInstanceState)
+        UpdateChecker.clearDownload(this)
+        if (!SetupActivity.done(this) && SetupActivity.start(this)) { finish(); return }
+        selectedTab = (savedInstanceState?.getInt("budlabTab") ?: 0).coerceIn(0, 3)
+        devicesPanel = BudLabDevicesPanel(this, { checkPermissions() }) { device ->
+            val saved = BudsDevice.savedAddress(this)
+            if (device.address != saved && ::manager.isInitialized && manager.isConnected()) {
+                startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+            } else {
+                BudsDevice.remember(this, device)
+                if (::manager.isInitialized && !manager.isConnected()) toggleConnection(false)
+                else if (!isBound) startAndBindServiceIfPermitted()
+                pushWebState()
+            }
+        }
+        val ui = BudLabWebUi(this, ::webAction) { pushWebState() }
+        webUi = ui
+        devicesPanel.onChange = { pushWebState() }
+        val frame = android.widget.FrameLayout(this)
+        frame.addView(ui.view, android.widget.FrameLayout.LayoutParams(-1, -1))
+        setContentView(frame)
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(frame) { v, insets ->
+            val bars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() or androidx.core.view.WindowInsetsCompat.Type.displayCutout())
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+        androidx.core.view.ViewCompat.requestApplyInsets(frame)
+        WidgetStateStore.addListener(storeListener)
+        if (Build.VERSION.SDK_INT >= 33) updateTabBack()
+        ui.load(selectedTab)
+        checkPermissions()
+    }
+    private fun selectTab(index: Int) {
+        if (selectedTab == 1 && index != 1) devicesPanel.stop()
+        selectedTab = index
+        if (index == 1) devicesPanel.refresh()
+    }
+    override fun onDestroy() {
+        if (Build.VERSION.SDK_INT >= 33) unregisterTabBack()
+        webUi?.release()
+        webUi = null
+        if (::devicesPanel.isInitialized) devicesPanel.release()
+        WidgetStateStore.removeListener(storeListener)
+        unbind()
+        super.onDestroy()
+    }
+    override fun onResume() {
+        super.onResume()
+        if (webUi == null) return
+        if (ThemeRes.isStale(this)) { recreate(); return }
+        startAndBindServiceIfPermitted()
+        devicesPanel.refresh()
+        refreshCodecRow()
+        webUi?.resume()
+        pushWebState()
+        val filter = IntentFilter(android.bluetooth.BluetoothA2dp.ACTION_PLAYING_STATE_CHANGED)
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(a2dpReceiver, filter, RECEIVER_EXPORTED) else registerReceiver(a2dpReceiver, filter)
+    }
+    override fun onPause() {
+        webUi?.pause()
+        if (::devicesPanel.isInitialized) devicesPanel.stop()
+        try { unregisterReceiver(a2dpReceiver) } catch (_: IllegalArgumentException) {}
+        super.onPause()
+    }
+    private val a2dpReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            window.decorView.postDelayed({ refreshCodecRow() }, 500)
+        }
+    }
+    private fun refreshCodecRow() {
+        if (!::manager.isInitialized || !WidgetStateStore.read(this).connected || !rowSupported(this, "hires")) return
+        manager.refreshCodec()
+        window.decorView.postDelayed({ pushWebState() }, 400)
+    }
+    private fun toggleConnection(connected: Boolean) {
+        if (!hasBluetoothPermissions()) { checkPermissions(); return }
+        if (!connected && getSystemService(BluetoothManager::class.java)?.adapter?.isEnabled != true) {
+            startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)); return
+        }
+        startService(Intent(this, BudsService::class.java).setAction(
+            if (connected) BudsService.ACTION_FORCE_DISCONNECT else BudsService.ACTION_FORCE_CONNECT
+        ).putExtra(BudsService.EXTRA_WITH_AUDIO, true).putExtra(BudsService.EXTRA_USER_CONNECT, true))
+    }
     private val serviceConnection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
             val binder = service as BudsService.LocalBinder
             manager = binder.getService().manager!!
             manager.addListener(this@MainActivity)
-            onFeatureStates(manager.featureStates)
             isBound = true
+            onFeatureStates(manager.featureStates)
             connectDirectly()
         }
 
@@ -346,189 +158,6 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             isBound = false
         }
     }
-
-    /**
-     * Single source of truth for ANC + game mode, fed by the widget store.
-     *
-     * The store is what the buds' own push events write into (see
-     * BudsConnectionManager.onGameModeState), so updating from it — rather than
-     * from what we last sent — is what makes the buttons follow a gesture made on
-     * the earbuds. That was already true before this redesign and must stay true:
-     * do not "simplify" this into updating state at the call site of a command.
-     */
-    private val storeListener: (WidgetStateStore.State) -> Unit = { state ->
-        activeAncMode = state.ancMode
-        gameModeOn = state.gameMode
-        lastRendered = state
-        renderBattery(state)
-        renderAnc(state.ancMode)
-        renderWear(state)
-        updatePopup(state)
-        gameSwitch?.let { sw ->
-            if (state.connected && sw.isChecked != state.gameMode) {
-                sw.setFromBuds(state.gameMode)
-            }
-        }
-    }
-
-    private fun renderWear(state: WidgetStateStore.State) {
-        setConnectedUi(state.connected)
-        // The header pill shows the same state, with its own transition.
-        renderConnectionPill(state.connected, state.leftBattery >= 0 || state.caseBattery >= 0 || state.rightBattery >= 0)
-        if (::nav.isInitialized) refreshTabVisibility()
-    }
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        // Theme selection FIRST, before super.onCreate. setTheme() is a style-id
-        // lookup and cannot fail; this replaced a runtime configuration override
-        // that crashed on launch five times (see ThemeRes).
-        ThemeRes.select(this)
-
-        super.onCreate(savedInstanceState)
-        UpdateChecker.clearDownload(this)
-
-        // First start: the setup runs first and opens this screen when it ends.
-        // A refused start (report 67: display 6) keeps this screen instead of crashing.
-        if (!SetupActivity.done(this) && SetupActivity.start(this)) {
-            finish()
-            return
-        }
-
-        setContentView(R.layout.activity_main)
-        
-        mainLayout = findViewById<LinearLayout>(R.id.mainLayout)
-        featureList = findViewById<LinearLayout>(R.id.featureList)
-        deviceNameText = findViewById<TextView>(R.id.deviceNameText)
-        connectionState = findViewById(R.id.budlabConnectionState)
-        showModelName()
-        statusView = BudsStatusView(this)
-        findViewById<android.widget.FrameLayout>(R.id.statusSlot).addView(statusView)
-        buildAnc()
-
-        tiles = findViewById<LinearLayout>(R.id.tiles)
-        batteryCard = findViewById<LinearLayout>(R.id.batteryCard)
-        ancRow = findViewById<LinearLayout>(R.id.ancRow)
-
-        connPill = findViewById<LinearLayout>(R.id.connPill)
-        // No ripple: the pill sinks a little under the finger and springs back, like a real button.
-        ThemeRes.sinkOnPress(connPill)
-        connDot = findViewById<ImageView>(R.id.connDot)
-        connText = findViewById<TextView>(R.id.connText)
-
-        // The pill is also THE connect/disconnect button (as HeyMelody has
-        // one): the dot shows the state, the word is the action. Same service actions as Dev Tools.
-        connPill.setOnClickListener {
-            val connected = lastConnShown == true
-            // Disconnecting asks first; connecting does not.
-            if (connected) {
-                ConfirmDialog.show(
-                    this, getString(R.string.disconnect_title, deviceNameText.text),
-                    getString(R.string.disconnect_body), getString(R.string.conn_action_disconnect)
-                ) { toggleConnection(true) }
-            } else if (!hasBluetoothPermissions()) checkPermissions()
-            else if (BudsDevice.candidates(this).isEmpty() ||
-                getSystemService(BluetoothManager::class.java)?.adapter?.isEnabled != true) showDevices()
-            else if (!isBound) startAndBindServiceIfPermitted()
-            else toggleConnection(false)
-        }
-
-        applyThemeTints()
-        buildFeatureRows()
-
-        setupTabs(savedInstanceState?.getInt("budlabTab") ?: 0)
-        val initial = WidgetStateStore.read(this)
-        activeAncMode = initial.ancMode
-        gameModeOn = initial.gameMode
-        renderBattery(initial)
-        renderAnc(initial.ancMode)
-        renderWear(initial)
-        popupConnected = initial.connected
-        refreshTabVisibility()
-        WidgetStateStore.addListener(storeListener)
-        attachApprovedDesign(savedInstanceState?.getInt("budlabTab") ?: 0)
-
-        checkPermissions()
-    }
-
-    /**
-     * At most one launch prompt per screen start, in this order: crash report, permissions, update, model test, known issues, the phone-link hint.
-     * A prompt shows only when no sheet is open and this screen has the focus (no permission request on top).
-     */
-    private var promptShown = false
-
-    /** True, and taken, when a launch prompt may show now. */
-    private fun claimPrompt(): Boolean {
-        if (promptShown || BottomSheetDialog.open > 0 || !hasWindowFocus() || isFinishing) return false
-        promptShown = true
-        return true
-    }
-
-    /** Once per model: connected buds whose model has known issues ([KnownIssues]). */
-    private fun maybeAnnounceIssues() {
-        if (!WidgetStateStore.read(this).connected || !KnownIssues.shouldAnnounce(this) || !claimPrompt()) return
-        KnownIssues.markAnnounced(this)
-        ConfirmDialog.show(
-            this, getString(R.string.settings_issues_title), getString(R.string.issues_dialog_body),
-            getString(R.string.issues_dialog_action), R.string.test_ask_later
-        ) { startActivity(Intent(this, KnownIssuesActivity::class.java)) }
-    }
-
-    /** Once per install: the phone's earbud settings can hold the link ([KnownIssues.shouldAnnounceLink]). */
-    private fun maybeAnnounceLink() {
-        if (!KnownIssues.shouldAnnounceLink(Build.MANUFACTURER, KnownIssues.linkAnnounced(this)) || !claimPrompt()) return
-        KnownIssues.markLinkAnnounced(this)
-        ConfirmDialog.show(
-            this, getString(R.string.issue_oneplus_title), getString(R.string.oneplus_hint),
-            getString(R.string.welcome_done), cancelRes = null
-        )
-    }
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        // A sheet or the permission request closed: the model test may ask now.
-        if (hasFocus && popupPending && ::mainLayout.isInitialized) mainLayout.post(popupTask)
-    }
-
-    /** Sends the Connect / Disconnect service action for the header chip. */
-    @SuppressLint("MissingPermission")
-    private fun toggleConnection(connected: Boolean) {
-        if (!hasBluetoothPermissions()) { checkPermissions(); return }
-        if (!connected && getSystemService(BluetoothManager::class.java)?.adapter?.isEnabled != true) { showDevices(); return }
-        connText.setText(if (connected) R.string.conn_disconnecting else R.string.conn_connecting)
-        startService(
-            Intent(this, BudsService::class.java).setAction(
-                if (connected) BudsService.ACTION_FORCE_DISCONNECT else BudsService.ACTION_FORCE_CONNECT
-            ).putExtra(BudsService.EXTRA_WITH_AUDIO, true)
-                .putExtra(BudsService.EXTRA_USER_CONNECT, true)
-        )
-        // A failed connect may not change the stored state, so nothing would repaint the
-        // pill. ponytail: fixed timeout; a real "connecting" state in the store if it matters.
-        lastConnShown = null
-        connPill.postDelayed({
-            if (lastConnShown == null) renderConnectionPill(WidgetStateStore.read(this).connected)
-        }, 25_000)
-    }
-
-    /**
-     * Starts and binds the foreground service.
-     *
-     * ONLY call this once the Bluetooth permissions are granted. A foreground
-     * service of type connectedDevice must hold FOREGROUND_SERVICE_CONNECTED_DEVICE
-     * plus at least one of BLUETOOTH_CONNECT / SCAN / ADVERTISE, and Android
-     * enforces that at startForeground() time, not at install time. Starting the
-     * service before the user grants them threw
-     *
-     *   SecurityException: Starting FGS with type connectedDevice ... requires
-     *   permissions: allOf=[FOREGROUND_SERVICE_CONNECTED_DEVICE] anyOf=[...]
-     *
-     * which killed the app on first launch, and then stopped happening after the
-     * permission was granted — so it looked intermittent. It was not: it was
-     * purely an ordering bug, and the fix is this gate.
-     *
-     * Binding is gated the same way for a simpler reason: the service's whole job
-     * is the RFCOMM link, so binding without permission only produces a manager
-     * that cannot connect.
-     */
     private fun startAndBindServiceIfPermitted() {
         if (!hasBluetoothPermissions()) return
         if (isBound || bindingRequested) return
@@ -551,21 +180,6 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED
     }
 
-    override fun onDestroy() {
-        // Left in onCreate for the first-run setup: nothing was built.
-        if (!::featureList.isInitialized) return super.onDestroy()
-        mainLayout.removeCallbacks(popupTask)
-        if (Build.VERSION.SDK_INT >= 33) unregisterTabBack()
-        webUi?.release()
-        webUi = null
-        connectionSheet?.close()
-        if (::devicesPanel.isInitialized) devicesPanel.release()
-        WidgetStateStore.removeListener(storeListener)
-        unbind()
-        super.onDestroy()
-    }
-
-    /** Set when onStop let go of the service, so onStart binds again (not on the first start). */
     private var unboundOnStop = false
 
     override fun onStart() {
@@ -598,161 +212,6 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         isBound = false
         bindingRequested = false
     }
-
-    override fun onResume() {
-        super.onResume()
-        // Settings › Home layout may have changed the row order.
-        if (!::featureList.isInitialized) return
-        if (hasBluetoothPermissions()) {
-            if (!isBound) startAndBindServiceIfPermitted()
-        }
-        if (featureRows.isNotEmpty()) layoutFeatureRows()
-        // The model list may have changed the model, and with it the noise modes.
-        showModelName()
-        relayoutIfSupportChanged()
-        // ...and the Hi-Res row between the plain switch and the codec picker.
-        if (::manager.isInitialized) onFeatureStates(manager.featureStates)
-        // The phone may have changed its codec while the app was away, or does so when a stream starts.
-        if (::devicesPanel.isInitialized && selectedTab == 1) devicesPanel.refresh()
-        if (::settingsPanel.isInitialized && selectedTab == 3) { settingsPanel.removeAllViews(); settingsPanel.addView(BudLabTabSettings.build(this)) }
-        refreshTabVisibility()
-        refreshCodecRow()
-        webUi?.resume()
-        pushWebState()
-        val filter = IntentFilter(android.bluetooth.BluetoothA2dp.ACTION_PLAYING_STATE_CHANGED)
-        // The Bluetooth stack sends ACTION_PLAYING_STATE_CHANGED from its own process, so a not-exported receiver never gets it. The action is protected.
-        if (Build.VERSION.SDK_INT >= 33) registerReceiver(a2dpReceiver, filter, RECEIVER_EXPORTED) else registerReceiver(a2dpReceiver, filter)
-        // The process stays alive in the background service, so onCreate runs only on a cold start.
-        // A check on each resume is what the user gets after 6 h, or when an earlier prompt postponed it.
-        // Its own gate: the shared once-per-start flag would hold an update back for the life of this screen.
-        // Fork releases are managed separately from upstream QuickBuds.
-    }
-
-    override fun onPause() {
-        super.onPause()
-        webUi?.pause()
-        if (::mainLayout.isInitialized) mainLayout.removeCallbacks(popupTask)
-        if (::devicesPanel.isInitialized) devicesPanel.stop()
-        connectionSheet?.close()
-        try { unregisterReceiver(a2dpReceiver) } catch (_: IllegalArgumentException) {}
-    }
-
-    /** A stream starting or stopping is when the phone settles on a codec: read it again, 0.5 s later. */
-    private val a2dpReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            window.decorView.postDelayed({ refreshCodecRow() }, 500)
-        }
-    }
-
-    /** Reads the phone link's codec again, then repaints the Hi-Res row from it. The reply sets the codec within 0.4 s. */
-    private fun refreshCodecRow() {
-        if (!::manager.isInitialized || connectedUi != true || !rowSupported("hires")) return
-        manager.refreshCodec()
-        window.decorView.postDelayed({ if (connectedUi == true) onFeatureStates(manager.featureStates) }, 400)
-    }
-
-    private fun setupTabs(initial: Int) {
-        devicesPanel = BudLabDevicesPanel(this, { checkPermissions() }, { device ->
-            val saved = BudsDevice.savedAddress(this)
-            if (device.address != saved && ::manager.isInitialized && manager.isConnected()) {
-                startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
-            } else {
-                BudsDevice.remember(this, device)
-                showModelName()
-                if (::manager.isInitialized && !manager.isConnected()) toggleConnection(false)
-                else if (!isBound) startAndBindServiceIfPermitted()
-            }
-        })
-        settingsPanel = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        homeActions = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, ThemeRes.dp(this@MainActivity, 12f), 0, 0) }
-        tiles.addView(homeActions)
-        tiles.addView(devicesPanel.view)
-        tiles.addView(settingsPanel)
-        nav = findViewById(R.id.budlabActions)
-        nav.background = ThemeRes.card(this, 30f)
-        val labels = listOf(R.string.budlab_tab_home, R.string.budlab_devices, R.string.budlab_tab_sound, R.string.settings_title)
-        val icons = listOf(R.drawable.ic_budlab_home, R.drawable.ic_devices, R.drawable.ic_equalizer, R.drawable.ic_settings_cog)
-        labels.forEachIndexed { index, label ->
-            val cell = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                gravity = android.view.Gravity.CENTER
-                minimumHeight = ThemeRes.dp(this@MainActivity, 60f)
-                isClickable = true
-                isFocusable = true
-                contentDescription = getString(label)
-                addView(ImageView(this@MainActivity).apply {
-                    setImageDrawable(ThemeRes.tint(this@MainActivity, icons[index], ThemeRes.palette(this@MainActivity).textSecondary))
-                }, LinearLayout.LayoutParams(ThemeRes.dp(this@MainActivity, 24f), ThemeRes.dp(this@MainActivity, 24f)))
-                addView(TextView(this@MainActivity).apply {
-                    text = getString(label); textSize = 12f; gravity = android.view.Gravity.CENTER
-                })
-                setOnClickListener { if (selectedTab != index) { Haptics.commit(this); selectTab(index) } }
-            }
-            navItems.add(cell)
-            nav.addView(cell, LinearLayout.LayoutParams(0, -2, 1f))
-        }
-        selectTab(initial.coerceIn(0, 3), false)
-    }
-
-    private fun selectTab(index: Int, animate: Boolean = true) {
-        if (selectedTab == 1 && index != 1) devicesPanel.stop()
-        selectedTab = index
-        if (Build.VERSION.SDK_INT >= 33) updateTabBack()
-        findViewById<TextView>(R.id.headerTitle).setText(listOf(R.string.app_name, R.string.budlab_devices, R.string.budlab_tab_sound, R.string.settings_title)[index])
-        val p = ThemeRes.palette(this)
-        val icons = listOf(R.drawable.ic_budlab_home, R.drawable.ic_devices, R.drawable.ic_equalizer, R.drawable.ic_settings_cog)
-        navItems.forEachIndexed { i, item ->
-            val selected = i == index
-            item.isSelected = selected
-            item.background = ThemeRes.pill(this, if (selected) (p.accent and 0x00ffffff) or 0x22000000 else android.graphics.Color.TRANSPARENT, 24f)
-            (item.getChildAt(0) as ImageView).setImageDrawable(ThemeRes.tint(this, icons[i], if (selected) p.accent else p.textSecondary))
-            (item.getChildAt(1) as TextView).setTextColor(if (selected) p.accent else p.textSecondary)
-        }
-        refreshTabVisibility()
-        if (index == 1) devicesPanel.refresh()
-        if (index == 3) { settingsPanel.removeAllViews(); settingsPanel.addView(BudLabTabSettings.build(this)) }
-        val scroll = findViewById<android.widget.ScrollView>(R.id.mainScroll)
-        scroll.scrollTo(0, 0)
-        if (animate && animatorScale() != 0f) {
-            tiles.alpha = 0.65f
-            tiles.translationY = ThemeRes.dp(this, 8f).toFloat()
-            tiles.animate().alpha(1f).translationY(0f).setDuration(220).setInterpolator(DecelerateInterpolator()).start()
-        }
-    }
-
-    private var homeActionSignature = ""
-    private fun refreshTabVisibility() {
-        if (!::nav.isInitialized) return
-        val connected = WidgetStateStore.read(this).connected
-        batteryCard.visibility = if (selectedTab == 0) View.VISIBLE else View.GONE
-        ancRow.visibility = if ((selectedTab == 0 || selectedTab == 2) && connected && RowRules.ANC in rowsOf(this)) View.VISIBLE else View.GONE
-        featureList.visibility = if (selectedTab == 2 && connected && featureList.childCount > 0) View.VISIBLE else View.GONE
-        devicesPanel.view.visibility = if (selectedTab == 1) View.VISIBLE else View.GONE
-        settingsPanel.visibility = if (selectedTab == 3) View.VISIBLE else View.GONE
-        homeActions.visibility = if (selectedTab == 0 || selectedTab == 2) View.VISIBLE else View.GONE
-        val supportsFind = connected && RowRules.FIND in rowsOf(this)
-        val signature = "$selectedTab/$connected/$supportsFind"
-        if (homeActionSignature == signature) return
-        homeActionSignature = signature
-        if (selectedTab == 1) devicesPanel.refresh()
-        homeActions.removeAllViews()
-        if (selectedTab == 2 && !connected) {
-            homeActions.addView(BudLabTabSettings.note(this, R.string.budlab_sound_disconnected))
-            homeActions.addView(BudLabTabSettings.action(this, R.string.budlab_devices) { selectTab(1) })
-        } else if (selectedTab == 0) {
-            val card = SettingRowFactory.card(this)
-            SettingRowFactory.addRow(card, SettingRowFactory.build(this, R.drawable.ic_devices, R.string.budlab_devices, R.string.budlab_devices_subtitle, SettingRowFactory.buildChevron(this)) { selectTab(1) })
-            if (connected) {
-                SettingRowFactory.addRow(card, SettingRowFactory.build(this, R.drawable.ic_equalizer, R.string.budlab_tab_sound, 0, SettingRowFactory.buildChevron(this)) { selectTab(2) })
-                if (supportsFind) SettingRowFactory.addRow(card, SettingRowFactory.build(this, R.drawable.ic_find_buds, R.string.row_find_title, R.string.row_find_sub, SettingRowFactory.buildChevron(this)) {
-                    if (soundcore()) startActivity(Intent(this, SoundcoreSettingsActivity::class.java))
-                    else startActivity(Intent(this, EarbudSettingsActivity::class.java).putExtra(EarbudSettingsActivity.EXTRA_OPEN_FIND, true))
-                })
-            }
-            homeActions.addView(card)
-        }
-    }
-
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putInt("budlabTab", selectedTab)
         super.onSaveInstanceState(outState)
@@ -776,59 +235,30 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         tabBackCallback = null
     }
 
-    @SuppressLint("GestureBackNavigation") // Legacy Back only; API 33+ uses OnBackInvokedDispatcher.
-    @Deprecated("Platform back navigation on Android 12 and earlier")
-    override fun onBackPressed() {
-        if (Build.VERSION.SDK_INT < 33 && webUi != null) webUi?.back()
-        else if (Build.VERSION.SDK_INT < 33 && ::nav.isInitialized && selectedTab != 0) selectTab(0)
-        else super.onBackPressed()
-    }
-
-
-    /** The approved HTML is the presentation only. All hardware actions remain native. */
-    private fun attachApprovedDesign(initialTab: Int) {
-        val ui = BudLabWebUi(this, ::webAction) {
-            pushWebState()
-        }
-        webUi = ui
-        devicesPanel.onChange = { pushWebState() }
-        (mainLayout.parent as? android.view.ViewGroup)?.removeView(mainLayout)
-        val frame = android.widget.FrameLayout(this)
-        frame.addView(mainLayout, android.widget.FrameLayout.LayoutParams(-1, -1))
-        mainLayout.visibility = View.GONE
-        frame.addView(ui.view, android.widget.FrameLayout.LayoutParams(-1, -1))
-        setContentView(frame)
-        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(frame) { v, insets ->
-            val bars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() or androidx.core.view.WindowInsetsCompat.Type.displayCutout())
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
-            insets
-        }
-        androidx.core.view.ViewCompat.requestApplyInsets(frame)
-        if (Build.VERSION.SDK_INT >= 33) updateTabBack()
-        ui.load(initialTab)
-    }
-
+    @Deprecated("Platform back navigation")
+    override fun onBackPressed() { webUi?.back() ?: super.onBackPressed() }
     @SuppressLint("MissingPermission")
     private fun pushWebState() {
         val ui = webUi ?: return
-        if (!::devicesPanel.isInitialized || !::ancModes.isInitialized) return
+        if (!::devicesPanel.isInitialized) return
         val state = WidgetStateStore.read(this)
         val prefs = getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE)
         val data = devicesPanel.snapshot()
-        val caps = if (state.connected) rowsOf(this) else emptySet()
+        val caps = if (state.connected && isBound) rowsOf(this) else emptySet()
         val name = if (hasBluetoothPermissions()) runCatching { BudsDevice.find(this)?.name }.getOrNull() else null
         val audio = getSystemService(android.media.AudioManager::class.java)
         val maxVolume = audio?.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC)?.coerceAtLeast(1) ?: 1
         val vol = (audio?.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) ?: 0) * 100 / maxVolume
-        val theme = prefs.getString("budlabApprovedTheme", "System") ?: "System"
+        val theme = ThemeRes.appearance(this)
         val sysDark = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
         val reduced = prefs.getBoolean("budlabApprovedReduceMotion", false) || animatorScale() == 0f
         val features = org.json.JSONObject().put("game", state.gameMode)
-        if (::manager.isInitialized && state.connected) {
+        if (isBound && ::manager.isInitialized && state.connected) {
             features.put("spatial", runCatching { spatialOn() }.getOrDefault(false))
-                .put("wind", featureOn(Feature.WIND_NOISE)).put("hires", featureOn(Feature.HIRES_CODEC))
+                .put("wind", featureOn(Feature.WIND_NOISE)).put("hires", featureOn(Feature.HIRES_CODEC)).put("golden", featureOn(Feature.GOLDEN_SOUND))
+                .put("codecPicker", codecPicker()).put("spatialType", spatialHeadTracking())
         }
-        data.put("connected", state.connected).put("name", name ?: if (state.connected) deviceNameText.text.toString() else "")
+        data.put("connected", state.connected).put("name", name ?: if (state.connected) currentName() else "")
             .put("battery", org.json.JSONArray(listOf(state.leftBattery, state.caseBattery, state.rightBattery)))
             .put("lidClosed", state.caseLidClosed).put("caseBatteryAt", state.caseBatteryAt)
             .put("caps", org.json.JSONArray(caps.toList())).put("modes", org.json.JSONArray(ancSegments.map { it.first }))
@@ -836,6 +266,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             .put("theme", theme).put("dark", sysDark).put("reduce", reduced)
             .put("haptic", prefs.getBoolean(SettingsActivity.KEY_HAPTICS, true))
             .put("popup", prefs.getBoolean(BudLabConnectionSheet.KEY_ENABLED, true))
+            .put("ancPick", prefs.getBoolean(SettingsActivity.KEY_ANC_PICK_FIRST, false))
             .put("volume", vol).put("feature", features)
         ui.update(data, theme == "Dark" || theme == "System" && sysDark)
     }
@@ -845,11 +276,11 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         val prefs = getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE)
         val connected = WidgetStateStore.read(this).connected
         fun launch(cls: Class<*>) = startActivity(Intent(this, cls))
-        fun support(key: String) = connected && key in rowsOf(this)
+        fun support(key: String) = isBound && connected && key in rowsOf(this)
         when (action) {
             "tab" -> {
                 val index = listOf("home", "devices", "sound", "settings").indexOf(value)
-                if (index >= 0) selectTab(index, false)
+                if (index >= 0) selectTab(index)
             }
             "scan" -> devicesPanel.scan()
             "pair" -> devicesPanel.choose(value, true)
@@ -858,9 +289,9 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             "systemBluetooth" -> startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
             "appPermissions" -> startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
             "connect" -> if (!hasBluetoothPermissions()) checkPermissions() else if (BudsDevice.candidates(this).isEmpty()) startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) else if (!isBound) startAndBindServiceIfPermitted() else toggleConnection(false)
-            "disconnect" -> if (connected) ConfirmDialog.show(this, getString(R.string.disconnect_title, deviceNameText.text), getString(R.string.disconnect_body), getString(R.string.conn_action_disconnect)) { toggleConnection(true) }
+            "disconnect" -> if (connected) ConfirmDialog.show(this, getString(R.string.disconnect_title, currentName()), getString(R.string.disconnect_body), getString(R.string.conn_action_disconnect)) { toggleConnection(true) }
             "mode" -> if (support(RowRules.ANC) && ancSegments.any { it.first == value }) {
-                if (value == "ANC") { if (activeAncMode !in ancModes.levels && lastAncLevel in ancModes.levels) selectAnc(lastAncLevel) }
+                if (value == "ANC") { if (activeAncMode !in ancModes.levels && lastAncLevel in ancModes.levels && !prefs.getBoolean(SettingsActivity.KEY_ANC_PICK_FIRST, false)) selectAnc(lastAncLevel) }
                 else selectAnc(value)
             }
             "level" -> if (support(RowRules.ANC) && value in ancModes.levels) selectAnc(value)
@@ -871,10 +302,11 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
                 "game" -> if (::manager.isInitialized && support(RowRules.GAME)) toggleGameMode(!WidgetStateStore.read(this).gameMode)
                 "spatial" -> if (::manager.isInitialized && support(RowRules.SPATIAL)) requestSpatial(!spatialOn())
                 "wind" -> if (::manager.isInitialized && support(RowRules.WIND)) requestWind(!featureOn(Feature.WIND_NOISE))
+                "golden" -> if (isBound && support(RowRules.GOLDEN)) requestGolden(!featureOn(Feature.GOLDEN_SOUND))
                 "hires" -> if (::manager.isInitialized && support(RowRules.HIRES)) requestHires(!featureOn(Feature.HIRES_CODEC))
             }
-            "theme" -> if (value in listOf("System", "Light", "Dark")) prefs.edit().putString("budlabApprovedTheme", value).apply()
-            "resetAppearance" -> prefs.edit().remove("budlabApprovedTheme").remove("budlabApprovedReduceMotion").apply()
+            "theme" -> if (value in listOf("System", "Light", "Dark")) ThemeRes.setAppearance(this, value)
+            "resetAppearance" -> { ThemeRes.setAppearance(this, "System"); prefs.edit().remove("budlabApprovedReduceMotion").apply() }
             "volume" -> value.toIntOrNull()?.coerceIn(0, 100)?.let { v ->
                 val a = getSystemService(android.media.AudioManager::class.java)
                 if (a != null) runCatching { a.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, (v * a.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC) + 50) / 100, 0) }
@@ -886,6 +318,8 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             "equalizer" -> if (support(RowRules.EQ)) launch(if (soundcore()) SoundcoreEqActivity::class.java else EqActivity::class.java)
             "dual" -> if (support(RowRules.DUAL)) launch(if (soundcore()) SoundcoreDualActivity::class.java else DualDeviceActivity::class.java)
             "earbuds" -> if (support(RowRules.EARBUDS) || support(RowRules.CONTROLS)) launch(if (soundcore()) SoundcoreSettingsActivity::class.java else EarbudSettingsActivity::class.java)
+            "codec" -> if (isBound && support(RowRules.HIRES)) codecSheet()
+            "spatialType" -> if (isBound && support(RowRules.SPATIAL)) spatialSheet()
             "nativeSettings" -> launch(SettingsActivity::class.java)
             "notifications" -> launch(NotificationSettingsActivity::class.java)
             "widgets" -> launch(WidgetPageActivity::class.java)
@@ -898,199 +332,18 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         if (action != "exitBack") pushWebState()
     }
 
-    // ==================== Theme ====================
+    
 
-    /**
-     * Tints the ICON BUTTONS in the header, and nothing else.
-     *
-     * IT MUST NOT TOUCH THE BATTERY-CARD ICONS. It used to, and that was a real bug:
-     * this method runs before renderWear(), so the two fought over the same three
-     * ImageViews — this one setting a themed tint, renderWear overwriting with the
-     * widget's white/grey. Whichever ran last won, so the case appeared to change
-     * size and colour depending on when a packet happened to arrive, and the buds
-     * sometimes showed a stale drawable. All three card icons are owned solely by
-     * BudsStatusView.
-     *
-     * The header frames use ThemeRes.iconButton in EVERY theme, so their glyphs take
-     * the accent, like the EQ and row-chevron buttons.
-     */
-    private fun applyThemeTints() {
-        ThemeRes.screenPadding(mainLayout)
-        // The bottom padding belongs to the scrolling content, not to the screen: a card scrolls under the edge instead of being
-        // cut off above a gap, and the last card clears the system bar.
-        val scroll = findViewById<android.widget.ScrollView>(R.id.mainScroll)
-        scroll.clipToPadding = false
-        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mainLayout) { v, insets ->
-            val bars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars())
-            val side = ThemeRes.dp(this, 16f)
-            v.setPadding(side + bars.left, ThemeRes.dp(this, 16f) + bars.top, side + bars.right, ThemeRes.dp(this, 8f) + bars.bottom)
-            scroll.setPadding(0, 0, 0, ThemeRes.dp(this, 12f))
-            insets
-        }
-        connPill.background = ThemeRes.ripple(this, ThemeRes.iconButton(this, 16f))
-        batteryCard.background = ThemeRes.card(this, 32f)
-        featureList.background = ThemeRes.group(this)
-        featureList.clipToOutline = true
-        SettingRowFactory.noiseCard(ancRow)
-        connText.typeface = ThemeRes.medium(this)
-        deviceNameText.typeface = ThemeRes.medium(this)
-        // Material: header icons in on-surface-variant, as Google's icon buttons.
-    }
-
-    // ==================== Battery block ====================
-
-    private fun renderBattery(state: WidgetStateStore.State) {
-        statusView.setState(
-            if (state.connected) state.leftBattery else -1, if (state.connected) state.caseBattery else -1, if (state.connected) state.rightBattery else -1,
-            state.leftStatus, state.rightStatus
-        )
-    }
-
-    // ==================== ANC ====================
-
-    /**
-     * Moves the noise-control highlight to the mode the BUDS report, and spells the mode out in the
-     * caption under it — including the ANC strength, which the old circle showed as "ANC-M".
-     */
-    private fun renderAnc(mode: String) {
-        if (connectedUi == false) {
-            ancView.selected = -1
-            closeLevels(animate = false)
-            return
-        }
-        val level = ancModes.levels.indexOf(mode)
-        // ANC tapped, no strength picked yet: ANC stays lit and the chooser stays up with nothing lit; nothing was sent.
-        val waiting = ancAwaitingPick && level < 0
-        if (!waiting) ancAwaitingPick = false
-        ancView.selected = if (waiting) ancSegments.indexOfFirst { it.first == "ANC" } else ancSegments.indexOfFirst { it.first == circleFor(mode) }
-        levelView.selected = level
-        // The chooser is up while ANC is lit, and gone for Off, Transparency and Adaptive.
-        if ((level >= 0 || waiting) && ancModes.levels.size > 1) openLevels(animate = ancView.width > 0) else closeLevels(animate = ancView.width > 0)
-        if (level >= 0) lastAncLevel = mode
-    }
-
-    override fun onSmartLevel() = renderAnc(activeAncMode)
-
-    /** The ANC strength the ANC segment applies; the last one seen, else the buds' middle one. */
     private var lastAncLevel: String
         get() = getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE).getString(KEY_ANC_LEVEL, null)
             ?.takeIf { it in ancModes.levels } ?: ancModes.levels.filter { it != AncModes.SMART }.let { it.getOrElse(it.size / 2) { AncModes.LEVELS[1] } }
         set(v) { getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE).edit().putString(KEY_ANC_LEVEL, v).apply() }
 
-    /** The connected model's noise modes ([AncModes]); the segments and pills show only these. */
-    private lateinit var ancModes: AncModes
-    private var ancSegments = ANC_SEGMENTS
-
-    /**
-     * The segments and the level picker, for the modes these buds have. Rebuilt when the model changes.
-     * The picker is the widget's (it replaced the Low / Medium / High pills): the ANC
-     * segment slides it in, a pick applies that level and slides back, the lit level turns ANC off.
-     */
-    private fun buildAnc() {
-        ancModes = AncModes.of(this)
-        ancSegments = ANC_SEGMENTS.filter { if (it.first == "ANC") ancModes.levels.isNotEmpty() else ancModes.supports(it.first) }
-        ancView = AncSegmentedView(this, ancSegments.map { getString(it.second) }, ancSegments.map { it.third }).apply {
-            onSegmentTapped = { onAncCircleTapped(ancSegments[it].first) }
-        }
-        val levels = ancModes.levels.map { m -> WidgetSettings.MODES.first { it.store == m } }
-        levelView = AncSegmentedView(this, levels.map { getString(it.short) }, levels.map { it.icon }).apply {
-            visibility = View.GONE
-            onSegmentTapped = { i -> selectAnc(ancModes.levels[i]) }
-        }
-        // The mode control with the level chooser under it: the chooser drops down when ANC is tapped, and folds away when not needed.
-        findViewById<android.widget.FrameLayout>(R.id.ancSlot).apply {
-            removeAllViews()
-            addView(LinearLayout(this@MainActivity).apply {
-                orientation = LinearLayout.VERTICAL
-                addView(ancView, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-                addView(levelView, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-                    .apply { topMargin = ThemeRes.dp(this@MainActivity, 8f) })
-            })
-        }
-    }
-
-    private var levelsOpen = false
-
-    /** ANC was tapped and no strength is picked yet. */
-    private var ancAwaitingPick = false
-
-    /** The level chooser drops down under the modes. */
-    private fun openLevels(animate: Boolean) {
-        if (levelsOpen) return
-        levelsOpen = true
-        if (animate) Motion.slide(levelView, true, LEVELS_OPEN_MS) else levelView.visibility = View.VISIBLE
-    }
-
-    /** The chooser folds up. */
-    private fun closeLevels(animate: Boolean) {
-        if (!::levelView.isInitialized || !levelsOpen) return
-        levelsOpen = false
-        if (animate) Motion.slide(levelView, false, LEVELS_CLOSE_MS) else levelView.visibility = View.GONE
-    }
-
-    /**
-     * Which circle a stored mode lights.
-     *
-     * "Adaptive" gets its own arm. Before the circle existed this fell through to
-     * the `else` and lit OFF — so a bud-side Adaptive switch showed "no noise
-     * control is on" AND "cancelling is off" at the same time, both wrong. The
-     * fall-through to "Off" is kept for a genuinely unknown string, but Adaptive
-     * must never reach it.
-     */
-    private fun circleFor(mode: String): String = when (mode) {
-        "Transparency" -> "Transparency"
-        "Adaptive" -> "Adaptive"
-        "ANC-Light", "ANC-Medium", "ANC-Deep", AncModes.SMART -> "ANC"
-        else -> "Off"
-    }
-
-    private fun onAncCircleTapped(circle: String) {
-        // Logged unconditionally: the Transparency button was reported as doing
-        // nothing and not reacting. There are two possible causes and the log
-        // separates them — either the tap never reaches this handler (layout /
-        // touch problem), or it does and the buds reject the frame (protocol
-        // problem). Without this line those look identical from the outside.
-        PacketLogger.log("ANC TAP: circle=$circle current=$activeAncMode")
-
-        when (circle) {
-            // ANC applies the last strength; the chooser drops down under it. With the "pick first" setting
-            // and more than one level, ANC lights up and nothing is sent until a strength is picked.
-            "ANC" -> if (activeAncMode in ancModes.levels) Unit
-            else if (ancModes.levels.size > 1 && getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE)
-                    .getBoolean(SettingsActivity.KEY_ANC_PICK_FIRST, false)) {
-                ancAwaitingPick = true; renderAnc(activeAncMode)
-            } else selectAnc(lastAncLevel)
-            "Off" -> selectAnc("Off")
-            // Adaptive is a plain state, not a chooser: unlike ANC it has no
-            // strengths to pick between, so the tap applies it directly.
-            "Adapt", "Adaptive" -> selectAnc("Adaptive")
-            // The BUTTON passes "Transparency"; the display label and circleFor()
-            // use "Trans". Accepting only "Trans" here meant every Transparency tap
-            // fell through the when with NO else, so no command was sent and nothing
-            // was rendered — which is exactly the "Trans does nothing" report, and
-            // the log line reads circle=Transparency. Accept both spellings; do not
-            // "tidy" this back to one of them.
-            "Trans", "Transparency" -> selectAnc("Transparency")
-            else -> PacketLogger.log("ANC TAP: unhandled circle='$circle' (no command sent)")
-        }
-    }
-
-    /**
-     * Applies an ANC mode: sends the command, updates state, repaints everything.
-     *
-     * Smart is an ANC level (its pill after High: near-full HeyMelody parity).
-     * Adaptive is a different mode, not another name for it: the buds set them with
-     * different bits (0x0800 vs 0x0080) and report them differently too.
-     */
     private fun selectAnc(mode: String) {
-        if (!::manager.isInitialized) return
-        ancAwaitingPick = false
+        if (!isBound || !::manager.isInitialized) return
         manager.sendAnc(mode)
-        activeAncMode = mode
-        syncWidgetState()
-        renderAnc(mode)
+        WidgetStateStore.update(this) { it.ancMode = mode }
     }
-
     private fun toggleGameMode(next: Boolean) {
         if (!::manager.isInitialized) return
         manager.setFeature(Capabilities.gameModeId(this), next)
@@ -1139,9 +392,9 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         val phone = com.spizganed.quickbuds.bluetooth.PhoneSpatial
         if (!phone.writable()) { phone.openSettings(this); return }
         phone.set(this, wantOn)
-        spatialSwitch?.postDelayed({
+        window.decorView.postDelayed({
             if (phone.isOn(this) != wantOn) phone.openSettings(this)
-            paintSpatial()
+            pushWebState()
         }, 600)
     }
 
@@ -1152,11 +405,11 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
      */
     private fun requestHires(wantOn: Boolean) {
         if (!::manager.isInitialized) return
-        val hires = hiresSwitch ?: return
+        
         if (codecPicker()) {
             val codec = manager.codec ?: return
             confirmReconnect(R.string.codec_msg_reconnect) {
-                setSwitchQuiet(hires, wantOn)
+                
                 manager.setCodec(codec, wantOn)
             }
             return
@@ -1176,8 +429,8 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             ) {
                 if (dropSpatial && spatialByType()) {
                     manager.setSpatialType(0)
-                    paintSpatial()
-                    hires.postDelayed({ manager.setFeature(Feature.HIRES_CODEC, true) }, 300)
+                    pushWebState()
+                    window.decorView.postDelayed({ manager.setFeature(Feature.HIRES_CODEC, true) }, 300)
                 } else if (dropSpatial && MainActivity.phoneSpatial(this)) {
                     // Phone-made 3D audio: the phone's spatializer goes off, then Hi-Res goes on.
                     requestPhoneSpatial(false)
@@ -1191,135 +444,11 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         // The phone can switch codec after the connect: read it again before the guard looks at it.
         if (wantOn && manager.codecs.isNotEmpty()) {
             manager.refreshCodec()
-            hires.postDelayed(apply, 400)
+            window.decorView.postDelayed(apply, 400)
         } else apply()
     }
 
-    /** Pushes our optimistic state to the widgets ([WidgetStateStore.update] saves and repaints). */
-    private fun syncWidgetState() {
-        WidgetStateStore.update(this) { it.ancMode = activeAncMode; it.gameMode = gameModeOn }
-    }
-
-    // ==================== Settings rows ====================
-
-    /**
-     * Builds the settings card.
-     *
-     * Rows build in this order: wind, game, Hi-Res, spatial, Golden Sound, equalizer,
-     * dual connection, earbud settings.
-     *
-     * Every row through here must be honest about what it does.
-     */
-    private fun buildFeatureRows() {
-        featureRows.clear()
-        gameSwitch = null
-        gameSubtitle = null
-        hiresSwitch = null
-        hiresSubtitle = null
-        spatialSwitch = null
-        goldenSwitch = null
-        windSwitch = null
-        windSubtitle = null
-        goldenSubtitle = null
-
-        // --- Wind noise reduction, feature 0x1A (realme Link data, OPPO-PROTOCOL.md §16), under noise control ---
-        val wind = SettingRowFactory.buildSwitch(this, false)
-        windSwitch = wind
-        // A tap asks for the opposite value; the switch moves only when the buds report one.
-        (wind as RequestSwitch).onRequest = { wantOn -> requestWind(wantOn) }
-        addRow("wind",
-            SettingRowFactory.build(
-                this, R.drawable.ic_anc, R.string.row_wind_noise_title, R.string.row_wind_noise_sub, wind
-            ) { wind.performClick() }.also { windSubtitle = it.findViewWithTag(SettingRowFactory.SUBTITLE_TAG) }
-        )
-
-        // --- 1. Game mode / low latency ---
-        val game = SettingRowFactory.buildSwitch(this, gameModeOn)
-        gameSwitch = game
-        // A tap asks for the opposite value; the switch moves only when the buds report one.
-        (game as RequestSwitch).onRequest = { wantOn ->
-            if (wantOn != gameModeOn) toggleGameMode(wantOn)
-        }
-        addRow("game", 
-            SettingRowFactory.build(
-                this, R.drawable.ic_bolt, R.string.row_game_title, R.string.row_game_sub, game
-            ) { game.performClick() }.also { gameSubtitle = it.findViewWithTag(SettingRowFactory.SUBTITLE_TAG) }
-        )
-
-        // --- 2. Hi-Res codec + 3. Spatial / 3D audio ---
-        // Both are 0x0403 feature switches (0x18 / 0x1B), [CAPTURE] 2026-09-23, OPPO-PROTOCOL.md §16.
-        // They are mutually exclusive: turning one on while the other is on also turns the
-        // other off, in the order HeyMelody sends them. Any codec change makes the buds drop
-        // and reconnect, so those writes go through a warning first — as HeyMelody does.
-        // The switches show the BUDS' state: onFeatureStates() repaints them from 0x810D.
-        val hires = SettingRowFactory.buildSwitch(this, false)
-        hiresSwitch = hires
-        // A tap asks for the opposite value; the switch moves only when the buds report one.
-        (hires as RequestSwitch).onRequest = { wantOn -> requestHires(wantOn) }
-        val hiresRow = SettingRowFactory.build(
-            this, R.drawable.ic_hires, R.string.row_hires_title, R.string.row_hires_sub_off, hires
-        ) { if (codecPicker()) codecSheet() else hires.performClick() }
-        hiresSubtitle = hiresRow.findViewWithTag<TextView>(SettingRowFactory.SUBTITLE_TAG)
-        addRow("hires", hiresRow)
-
-        val spatial = SettingRowFactory.buildSwitch(this, false)
-        spatialSwitch = spatial
-        // A tap asks for the opposite value; the switch moves only when the buds report one.
-        (spatial as RequestSwitch).onRequest = { wantOn -> requestSpatial(wantOn) }
-        val spatialRow = SettingRowFactory.build(
-            this, R.drawable.ic_spatial, R.string.row_spatial_title, R.string.row_spatial_sub, spatial
-        ) { if (spatialHeadTracking()) spatialSheet() else spatial.performClick() }
-        spatialSubtitle = spatialRow.findViewWithTag<TextView>(SettingRowFactory.SUBTITLE_TAG)
-        addRow("spatial", spatialRow)
-
-        // --- 4. Equalizer ---
-        addRow("eq", 
-            SettingRowFactory.build(
-                this, R.drawable.ic_equalizer, R.string.row_eq_title, R.string.row_eq_sub,
-                SettingRowFactory.buildChevron(this)
-            ) { startActivity(Intent(this, if (soundcore()) SoundcoreEqActivity::class.java else EqActivity::class.java)) }
-        )
-
-        // --- 5. Dual connection, on the home screen too ---
-        addRow(
-            "dual",
-            SettingRowFactory.build(
-                this, R.drawable.ic_devices, R.string.row_dual_title, R.string.row_dual_sub,
-                SettingRowFactory.buildChevron(this)
-            ) { startActivity(Intent(this, if (soundcore()) SoundcoreDualActivity::class.java else DualDeviceActivity::class.java)) }
-        )
-
-        // --- 6. Earbud settings: gestures, wear detection, find, alert volume (option A) ---
-        // Keeps this card to what changes the sound. App update moved to the cog.
-        addRow("earbuds", 
-            SettingRowFactory.build(
-                this, R.drawable.ic_settings_cog, R.string.row_earbuds_title, R.string.row_earbuds_sub,
-                SettingRowFactory.buildChevron(this)
-            ) { startActivity(Intent(this, if (soundcore()) SoundcoreSettingsActivity::class.java else EarbudSettingsActivity::class.java)) }
-        )
-
-        if (::manager.isInitialized) onFeatureStates(manager.featureStates)
-        layoutFeatureRows()
-    }
-
-    /** The current or last link is Soundcore: the rows open the Soundcore screens. */
     private fun soundcore() = com.spizganed.quickbuds.protocol.Soundcore.active(this)
-
-    /** True while a switch is being set from code, so its listener does not send a write. */
-    private var syncingFeatures = false
-
-    private fun setSwitchQuiet(s: Switch, on: Boolean) {
-        syncingFeatures = true
-        s.isChecked = on
-        syncingFeatures = false
-    }
-
-    /** A state from the earbuds: the first paint snaps, a later real change slides, an equal value does nothing. */
-    private fun setSwitchFromBuds(s: Switch, on: Boolean) {
-        syncingFeatures = true
-        s.setFromBuds(on)
-        syncingFeatures = false
-    }
 
     private fun featureOn(id: Int) = manager.featureStates[id] == 1
 
@@ -1337,16 +466,14 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
     private fun setSpatial(type: Int) {
         val dropHires = type != 0 && featureOn(Feature.HIRES_CODEC) && !spatialSwitchOnly()
         val write = {
-            spatialSwitch?.let { setSwitchQuiet(it, type != 0) }
             if (spatialByType()) {
                 manager.setSpatialType(type)
-                paintSpatial()
+                pushWebState()
                 // Spatial first, then the codec, as HeyMelody sends them.
-                if (dropHires) spatialSwitch?.postDelayed({ manager.setFeature(Feature.HIRES_CODEC, false) }, 300)
+                if (dropHires) window.decorView.postDelayed({ manager.setFeature(Feature.HIRES_CODEC, false) }, 300)
             } else manager.setFeature(Feature.SPATIAL_SOUND, type != 0)
         }
         if (!dropHires) return write()
-        spatialSwitch?.let { setSwitchQuiet(it, spatialOn()) }
         confirmReconnect(R.string.codec_msg_spatial_drops_hires, write)
     }
 
@@ -1391,17 +518,6 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             })
             .show()
     }
-
-    /** Switch and (head-tracking models) subtitle from the buds' last state. */
-    private fun paintSpatial() {
-        if (connectedUi == false) return
-        spatialSwitch?.let { setSwitchFromBuds(it, spatialOn()) }
-        if (spatialHeadTracking()) spatialSubtitle?.text = spatialLabel(manager.spatialType ?: 0)
-        else spatialSubtitle?.setText(
-            if (MainActivity.phoneSpatial(this) && !com.spizganed.quickbuds.bluetooth.PhoneSpatial.writable()) R.string.row_spatial_sub_phone
-            else R.string.row_spatial_sub)
-    }
-
     /** HeyMelody-style warning before any write that makes the buds reconnect. Dismiss = decline. */
     private fun confirmReconnect(messageRes: Int, onAccept: () -> Unit) {
         val sheet = BottomSheetDialog(this)
@@ -1411,156 +527,10 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             .cancel(getString(R.string.codec_dialog_deny)) { sheet.close() }
             .show()
     }
-
-    override fun onFeatureStates(states: Map<Int, Int>) {
-        relayoutIfSupportChanged()
-        pushWebState()
-        // Disconnected, the switches stay neutral; setConnectedUi repaints on connect.
-        if (connectedUi == false) return
-        states[Feature.HIRES_CODEC]?.let { v ->
-            hiresSwitch?.let { setSwitchFromBuds(it, v == 1) }
-            hiresSubtitle?.setText(if (v == 1) R.string.row_hires_sub else R.string.row_hires_sub_off)
-        }
-        val codec = manager.codec.takeIf { codecPicker() }
-        if (codec != null) hiresSubtitle?.text = codecName(codec)
-        // Quality switch on, but the phone plays another codec than LHDC: name the model's best codec
-        // (report #17). Without a known best codec the hint stays off. The `0x0114` codec counts only from buds
-        // that answer the codec list (`0x0123`): the realme Buds T200 answer SBC while the phone plays LDAC (report #205).
-        val played = manager.codec?.takeIf { manager.codecs.isNotEmpty() }
-        val best = hiresBestCodec()
-        if (codec == null && best != null && played != null && played != 7 && played != 8 && states[Feature.HIRES_CODEC] == 1)
-            hiresSubtitle?.text = getString(R.string.row_hires_sub_codec, codecName(played), best)
-        hiresSwitch?.isEnabled = codec == null || codec == 3 || codec == 8
-        paintSpatial()
-        states[Feature.GOLDEN_SOUND]?.let { v ->
-            goldenSwitch?.let { setSwitchFromBuds(it, v == 1) }
-        }
-        states[Feature.WIND_NOISE]?.let { v ->
-            windSwitch?.let { setSwitchFromBuds(it, v == 1) }
-        }
-    }
-
-    /**
-     * The engine says a tapped setting is being applied: a slow write shows "Applying…" and the switch
-     * cannot be tapped again. On the way back, [onFeatureStates] repaints from the buds' own values.
-     */
-    override fun onSettingBusy(key: Int, on: Boolean) {
-        val gameId = Capabilities.gameModeId(this)
-        val sw: Switch?
-        val sub: TextView?
-        when (key) {
-            Feature.HIRES_CODEC -> { sw = hiresSwitch; sub = hiresSubtitle }
-            gameId -> { sw = gameSwitch; sub = gameSubtitle }
-            Feature.SPATIAL_SOUND -> { sw = spatialSwitch; sub = spatialSubtitle }
-            Feature.GOLDEN_SOUND -> { sw = goldenSwitch; sub = goldenSubtitle }
-            Feature.WIND_NOISE -> { sw = windSwitch; sub = windSubtitle }
-            else -> return
-        }
-        if (on) {
-            sw?.isEnabled = false
-            sub?.let { SettingRowFactory.applying(it, true) }
-            return
-        }
-        sub?.let { SettingRowFactory.applying(it, false) }
-        onFeatureStates(manager.featureStates)
-        // onFeatureStates returns early while disconnected: take "Applying…" away by hand.
-        when (key) {
-            Feature.HIRES_CODEC -> if (connectedUi == false) sub?.setText(R.string.row_hires_sub_off)
-            gameId -> sub?.setText(R.string.row_game_sub)
-            Feature.SPATIAL_SOUND -> if (connectedUi == false) sub?.setText(R.string.row_spatial_sub)
-            Feature.GOLDEN_SOUND -> sub?.setText(R.string.row_golden_sub)
-            Feature.WIND_NOISE -> sub?.setText(R.string.row_wind_noise_sub)
-        }
-        // onFeatureStates leaves the Hi-Res switch disabled for a codec it cannot run with.
-        if (key != Feature.HIRES_CODEC) sw?.isEnabled = connectedUi != false
-    }
-
-    override fun onCapabilities() { showModelName(); relayoutIfSupportChanged(); refreshTabVisibility(); pushWebState() }
-
-    /** The model's name from the model list; its Bluetooth name if the list has no match. */
-    private fun showModelName() {
-        val actual = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-            checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
-            null
-        } else {
-            try {
-                BudsDevice.find(this)?.name
-            } catch (_: SecurityException) {
-                null
-            }
-        }
-        deviceNameText.text = actual ?: if (WidgetStateStore.read(this).connected) ModelCatalog.current(this)?.name ?: com.spizganed.quickbuds.protocol.Soundcore.name(this)
-            ?: getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE).getString(ModelCatalog.KEY_DEVICE_NAME, null)
-            ?: getString(R.string.default_device_name) else getString(R.string.default_device_name)
-    }
-
-    private fun rowSupported(key: String) = MainActivity.rowSupported(this, key)
-
-    private var supportSignature: String? = null
-
-    /** Relays the rows only when what the buds support changed, not on every status poll. */
-    private fun relayoutIfSupportChanged() {
-        val rows = rowsOf(this)
-        val sig = rows.joinToString()
-        if (sig == supportSignature) return
-        supportSignature = sig
-        if (AncModes.of(this) !== ancModes) { buildAnc(); renderAnc(activeAncMode) }
-        layoutFeatureRows(rows)
-    }
-
-    /** The sound-settings rows by key, in build (default) order; laid out by [layoutFeatureRows]. */
-    private val featureRows = LinkedHashMap<String, View>()
-
-    private fun addRow(key: String, row: View) {
-        featureRows[key] = row
-    }
-
-    /**
-     * Places the rows in the order and visibility set in Settings › Home layout
-     * ([KEY_ROW_ORDER] / [KEY_ROW_HIDDEN]); unknown or new keys fall back to build order.
-     * The tile disappears when every row is hidden.
-     */
-    private fun layoutFeatureRows(rows: Set<String> = rowsOf(this)) {
-        val prefs = getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE)
-        val hidden = prefs.getStringSet(KEY_ROW_HIDDEN, emptySet()).orEmpty()
-        featureList.removeAllViews()
-        for (key in rowOrder(prefs, featureRows.keys.toList())) {
-            val row = featureRows[key] ?: continue
-            (row.parent as? android.view.ViewGroup)?.removeView(row)
-            if (key !in hidden && key in rows) SettingRowFactory.addRow(featureList, row)
-        }
-        featureList.visibility = if (selectedTab == 2 && connectedUi == true && featureList.childCount > 0) View.VISIBLE else View.GONE
-        val triple = ModelCatalog.tripleDevice(this)
-        featureRows["dual"]?.let {
-            it.findViewWithTag<TextView>(SettingRowFactory.TITLE_TAG)?.setText(if (triple) R.string.row_triple_title else R.string.row_dual_title)
-            it.findViewWithTag<TextView>(SettingRowFactory.SUBTITLE_TAG)?.setText(if (triple) R.string.row_triple_sub else R.string.row_dual_sub)
-        }
-        ancRow.visibility = if ((selectedTab == 0 || selectedTab == 2) && RowRules.ANC in rows && connectedUi == true) View.VISIBLE else View.GONE
-        setEnabledDeep(featureList, connectedUi != false)
-    }
-
-    // ==================== Permissions / connection ====================
-
-    /**
-     * Requests anything missing, and starts the service only once it is granted.
-     *
-     * The service start MUST NOT happen in onCreate unconditionally: the
-     * connectedDevice foreground type requires BLUETOOTH_CONNECT at
-     * startForeground() time and throws SecurityException without it, killing the
-     * app on first launch. So the startup order is now:
-     *
-     *   onCreate -> request permissions (nothing started)
-     *        |
-     *   onRequestPermissionsResult -> if granted, start+bind the service
-     *
-     * and the already-granted case short-circuits straight to the service, so a
-     * normal launch reconnects as before.
-     *
-     * POST_NOTIFICATIONS is requested but NOT required to start the service: it
-     * only affects whether the (IMPORTANCE_MIN, swipeable) notification is shown.
-     * A user who denies it should still get a working connection, so it is
-     * deliberately excluded from hasBluetoothPermissions().
-     */
+    override fun onFeatureStates(states: Map<Int, Int>) = pushWebState()
+    override fun onSettingBusy(key: Int, on: Boolean) = pushWebState()
+    override fun onCapabilities() = pushWebState()
+    override fun onSmartLevel() = pushWebState()
     private fun checkPermissions() {
         val needed = mutableListOf<String>()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -1574,7 +544,6 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             // Nothing to ask for — normal launch path.
             startAndBindServiceIfPermitted()
         } else {
-            promptShown = true
             requestPermissions(needed.toTypedArray(), REQUEST_PERMISSIONS)
         }
     }
@@ -1744,3 +713,4 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         }
     }
 }
+
