@@ -1009,25 +1009,25 @@
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
     <string name="budlab_home_subtitle" translatable="false">Your personal audio space</string>
 
-    <string name="budlab_tab_home">Home</string>
-    <string name="budlab_tab_sound">Sound</string>
-    <string name="budlab_devices_subtitle">Find and manage Bluetooth devices</string>
-    <string name="budlab_sound_disconnected">Connect your earbuds to access sound controls.</string>
-    <string name="budlab_nearby">Nearby devices</string>
-    <string name="budlab_saved">Saved devices</string>
-    <string name="budlab_scan">Scan for devices</string>
-    <string name="budlab_scan_cancel">Cancel scan</string>
-    <string name="budlab_scan_empty">No nearby devices found. Put your earbuds in pairing mode and try again.</string>
-    <string name="budlab_scanning">Looking nearby…</string>
-    <string name="budlab_scan_ready">Open the charging case or enable pairing mode to find devices.</string>
-    <string name="budlab_scan_failed">Scanning unavailable. Open Bluetooth settings to pair.</string>
-    <string name="budlab_system_bluetooth">Bluetooth settings</string>
-    <string name="budlab_generic_device">Manage audio connection in Android</string>
-    <string name="budlab_supported_device">Supported earbud controls</string>
-    <string name="budlab_pairing">Pairing… Confirm the system request if prompted.</string>
-    <string name="budlab_permissions">Permissions</string>
-    <string name="budlab_permissions_sub">Manage system app permissions</string>
-    <string name="budlab_setup_help">Setup and help</string>
-    <string name="budlab_bluetooth_permission">Allow Nearby devices access to scan and connect.</string>
-    <string name="budlab_allow">Allow access</string>
+    <string name="budlab_tab_home" translatable="false">Home</string>
+    <string name="budlab_tab_sound" translatable="false">Sound</string>
+    <string name="budlab_devices_subtitle" translatable="false">Find and manage Bluetooth devices</string>
+    <string name="budlab_sound_disconnected" translatable="false">Connect your earbuds to access sound controls.</string>
+    <string name="budlab_nearby" translatable="false">Nearby devices</string>
+    <string name="budlab_saved" translatable="false">Saved devices</string>
+    <string name="budlab_scan" translatable="false">Scan for devices</string>
+    <string name="budlab_scan_cancel" translatable="false">Cancel scan</string>
+    <string name="budlab_scan_empty" translatable="false">No nearby devices found. Put your earbuds in pairing mode and try again.</string>
+    <string name="budlab_scanning" translatable="false">Looking nearby…</string>
+    <string name="budlab_scan_ready" translatable="false">Open the charging case or enable pairing mode to find devices.</string>
+    <string name="budlab_scan_failed" translatable="false">Scanning unavailable. Open Bluetooth settings to pair.</string>
+    <string name="budlab_system_bluetooth" translatable="false">Bluetooth settings</string>
+    <string name="budlab_generic_device" translatable="false">Manage audio connection in Android</string>
+    <string name="budlab_supported_device" translatable="false">Supported earbud controls</string>
+    <string name="budlab_pairing" translatable="false">Pairing… Confirm the system request if prompted.</string>
+    <string name="budlab_permissions" translatable="false">Permissions</string>
+    <string name="budlab_permissions_sub" translatable="false">Manage system app permissions</string>
+    <string name="budlab_setup_help" translatable="false">Setup and help</string>
+    <string name="budlab_bluetooth_permission" translatable="false">Allow Nearby devices access to scan and connect.</string>
+    <string name="budlab_allow" translatable="false">Allow access</string>
 </resources>

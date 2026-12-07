@@ -723,6 +723,7 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         val signature = "$selectedTab/$connected/$supportsFind"
         if (homeActionSignature == signature) return
         homeActionSignature = signature
+        if (selectedTab == 1) devicesPanel.refresh()
         homeActions.removeAllViews()
         if (selectedTab == 2 && !connected) {
             homeActions.addView(BudLabTabSettings.note(this, R.string.budlab_sound_disconnected))
