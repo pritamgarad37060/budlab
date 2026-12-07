@@ -402,8 +402,8 @@
     <string name="widget_mode_anc_high">ANC hög</string>
     <string name="widget_mode_anc_smart">ANC smart</string>
     <string name="widget_low_latency">Låg latens</string>
-    <string name="widget_battery_name">QuickBuds batteri</string>
-    <string name="widget_strip_name">QuickBuds batteriremsa</string>
+    <string name="widget_battery_name">BudLab batteri</string>
+    <string name="widget_strip_name">BudLab batteriremsa</string>
     <string name="settings_language_title">Språk</string>
     <string name="language_system">Systemstandard</string>
 
@@ -412,7 +412,7 @@
     <string name="model_auto">Automatiskt</string>
     <string name="model_detected">Identifierad: %1$s</string>
     <string name="model_not_detected">Inte identifierad än</string>
-    <string name="model_soundcore_auto">QuickBuds känner själv igen Soundcore-modellen.</string>
+    <string name="model_soundcore_auto">BudLab känner själv igen Soundcore-modellen.</string>
     <string name="no_buds_paired">Inga parkopplade OPPO-, OnePlus-, realme- eller Soundcore-lurar hittades. Parkoppla dem först i Bluetooth-inställningarna.</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">Hörselprofil</string>
@@ -491,8 +491,8 @@
     <string name="dual_preferred">Föredragen enhet</string>
     <string name="dual_preferred_auto">Automatiskt</string>
     <string name="dual_preferred_sub">När den är inom räckhåll ansluter hörlurarna till den först.</string>
-    <string name="widget_pages_name">QuickBuds batteri och kontroller</string>
-    <string name="widget_controls_name">QuickBuds kontroller</string>
+    <string name="widget_pages_name">BudLab batteri och kontroller</string>
+    <string name="widget_controls_name">BudLab kontroller</string>
     <string name="widget_settings_title">Widgetinställningar</string>
     <string name="widget_setup_title">Widgetknappar</string>
     <string name="widget_setup_hint">Välj upp till 4 knappar. Widgeten visar dem i den här ordningen.</string>
@@ -516,7 +516,7 @@
     <string name="problem_sending">Skickar…</string>
     <string name="problem_sent">Feedback skickad. Tack!</string>
     <string name="problem_failed">Det gick inte att skicka feedbacken. Kontrollera internetanslutningen och försök igen.</string>
-    <string name="problem_unsupported">QuickBuds stöder bara hörlurar från OnePlus, OPPO, realme och Soundcore. Välj din modell i listan.</string>
+    <string name="problem_unsupported">BudLab stöder bara hörlurar från OnePlus, OPPO, realme och Soundcore. Välj din modell i listan.</string>
     <string name="problem_supported_list">Se alla hörlurar som stöds</string>
     <string name="problem_log_empty">Loggen är tom: dina hörlurar har inte anslutit än. Anslut dem först och skicka sedan din feedback.</string>
     <string name="problem_capture_hint">Fungerar en funktion inte eller saknas den? Appens logg räcker inte. Öppna ett GitHub-issue med en Bluetooth-snooplogg från HeyMelody eller realme Link och en skärminspelning.</string>
@@ -526,9 +526,9 @@
     <string name="capture_ask_open">Öppna ett GitHub-issue</string>
     <string name="test_title">Testa mina hörlurar</string>
     <string name="test_sub">Prova varje funktion och skicka resultatet</string>
-    <string name="test_ask_body">QuickBuds är inte bekräftat på de här hörlurarna än. Ett kort test visar vad som fungerar. Inget skickas förrän du trycker på Skicka.</string>
+    <string name="test_ask_body">BudLab är inte bekräftat på de här hörlurarna än. Ett kort test visar vad som fungerar. Inget skickas förrän du trycker på Skicka.</string>
     <string name="test_ask_later">Inte nu</string>
-    <string name="test_intro">Start ansluter hörlurarna igen och rensar loggen. Öppna sedan varje funktion med Prova nu, prova den, kom tillbaka hit och markera den. Det här testet kontrollerar bara det som QuickBuds redan gör. Skicka en Bluetooth-snooplogg från HeyMelody eller realme Link för att lägga till eller laga en funktion.</string>
+    <string name="test_intro">Start ansluter hörlurarna igen och rensar loggen. Öppna sedan varje funktion med Prova nu, prova den, kom tillbaka hit och markera den. Det här testet kontrollerar bara det som BudLab redan gör. Skicka en Bluetooth-snooplogg från HeyMelody eller realme Link för att lägga till eller laga en funktion.</string>
     <string name="test_start">Starta</string>
     <string name="test_restart">Börja om</string>
     <string name="test_reconnecting">Ansluter igen…</string>
@@ -565,10 +565,9 @@
     <string name="test_broken_hint">Vad hände? En rad räcker.</string>
     <string name="test_mark_all">Markera varje funktion för att skicka resultatet.</string>
     <string name="about_privacy_title">Integritet</string>
-    <string name="about_privacy_body">En gång om dagen skickar QuickBuds sin plattform, versionsnummer (till exempel ”Android 5.2.1”) och ett slumpmässigt installations-ID för att räkna aktiva användare. ID:t är inte kopplat till någon enhet, något konto eller någon adress, och appen skickar inga hörlursdata. Rapporter bär samma ID och skickas bara när du skickar dem.</string>
     <string name="about_privacy_reset">Återställ installations-ID</string>
     <string name="welcome_title">Välkommen till BudLab</string>
-    <string name="welcome_body">Några steg ställer in QuickBuds. Du kan ändra varje val senare i Inställningar.</string>
+    <string name="welcome_body">Några steg ställer in BudLab. Du kan ändra varje val senare i Inställningar.</string>
     <string name="welcome_done">Klar</string>
     <string name="setup_perm_title">Behörigheter</string>
     <string name="setup_perm_body">BudLab behöver Bluetooth för att prata med dina hörlurar. Android kräver en avisering för bakgrundstjänsten, så tillåt även Aviseringar.</string>
@@ -594,7 +593,7 @@
     <string name="setup_battery_title">Batterioptimering</string>
     <string name="setup_battery_sub">Låter bakgrundstjänsten fortsätta köra</string>
     <string name="setup_widgets_title">Widgetar</string>
-    <string name="setup_widgets_body">Lägg QuickBuds på startskärmen. Om en knapp inte gör något, håll in startskärmen och öppna Widgetar.</string>
+    <string name="setup_widgets_body">Lägg BudLab på startskärmen. Om en knapp inte gör något, håll in startskärmen och öppna Widgetar.</string>
     <string name="setup_widgets_add">Lägg till</string>
     <string name="widget_placed_section">På hemskärmen</string>
     <string name="setup_feedback_title">Feedback och tester</string>
@@ -604,7 +603,7 @@
     <string name="setup_earbuds_connected">Ansluten</string>
     <string name="setup_earbuds_disconnected">Inte ansluten</string>
     <string name="setup_ready_title">Klart</string>
-    <string name="setup_ready_body">Anslut hörlurarna och öppna QuickBuds. Varje val finns kvar i Inställningar.</string>
+    <string name="setup_ready_body">Anslut hörlurarna och öppna BudLab. Varje val finns kvar i Inställningar.</string>
     <string name="settings_issues_title">Kända problem</string>
     <string name="settings_issues_sub">Begränsningar för dina hörlurar och din telefon</string>
     <string name="issues_none">Inga kända problem för dina hörlurar och din telefon.</string>
@@ -623,16 +622,16 @@
     <string name="issue_samsung_codec_body">Samsung-telefoner visar inte kodekvalet i Bluetooth-inställningarna. Högkvalitativt ljud kanske inte gör något.</string>
     <string name="issue_hires_spatial_title">Högkvalitativt ljud och 3D-ljud</string>
     <string name="issue_hires_spatial_body">Hörlurarna kör bara ett av dem. Slår du på det ena stängs det andra av.</string>
-    <string name="setup_issues_body">Inställningar listar begränsningarna för dina hörlurar och din telefon. QuickBuds säger också till en gång om din modell har några.</string>
+    <string name="setup_issues_body">Inställningar listar begränsningarna för dina hörlurar och din telefon. BudLab säger också till en gång om din modell har några.</string>
     <string name="reply_title">Svar från utvecklaren</string>
     <string name="about_discord_desc">Chatta med utvecklaren på Discord</string>
     <string name="about_privacy_reply">ID:t låter också utvecklaren svara på en rapport du skickat. Svaret kommer med den dagliga räkningen.</string>
     <string name="issue_oneplus_title">Systemet kan blockera anslutningen</string>
-    <string name="oneplus_hint">På OnePlus-, OPPO- och realme-telefoner kan systemets öronsnäckeinställningar hålla öronsnäckornas länk och blockera QuickBuds. Om QuickBuds inte ansluter, använd öronsnäckeinställningarna i Inställningar › Bluetooth › dina öronsnäckor.</string>
+    <string name="oneplus_hint">På OnePlus-, OPPO- och realme-telefoner kan systemets öronsnäckeinställningar hålla öronsnäckornas länk och blockera BudLab. Om BudLab inte ansluter, använd öronsnäckeinställningarna i Inställningar › Bluetooth › dina öronsnäckor.</string>
     <string name="connect_try_failed">Det gick inte att ansluta (försök %1$d av %2$d)</string>
     <string name="connect_gave_up">Det gick inte att ansluta efter %1$d försök. Tryck på Anslut för att försöka igen.</string>
     <string name="connect_held_by_other">En annan enhet eller app använder hörlurarna. Koppla från dem där eller stäng appen och tryck sedan på Anslut.</string>
-    <string name="tray_open">Öppna QuickBuds</string>
+    <string name="tray_open">Öppna BudLab</string>
     <string name="tray_quit">Avsluta</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">Ljus</string>
@@ -661,10 +660,10 @@
     <string name="notif_buttons_sub">Upp till 3 knappar i aviseringen</string>
     <string name="notif_buttons_hint">Välj upp till 3 knappar. Aviseringen visar dem i den här ordningen.</string>
     <string name="setup_notif_title">Aviseringen</string>
-    <string name="setup_notif_body">Android kräver den här aviseringen medan QuickBuds håller anslutningen. Den kan visa batteriet, ett chip i statusfältet och upp till 3 knappar.</string>
+    <string name="setup_notif_body">Android kräver den här aviseringen medan BudLab håller anslutningen. Den kan visa batteriet, ett chip i statusfältet och upp till 3 knappar.</string>
     <string name="setup_tiles_title">Rutor i Snabbinställningar</string>
-    <string name="setup_tiles_body">Lägg till QuickBuds-rutor i snabbpanelen. Ett tryck växlar inställningen. Håll ned Brusreglering för att välja ett läge.</string>
-    <string name="setup_tiles_old">Svep nedåt två gånger, tryck på pennan och dra QuickBuds-rutorna till panelen.</string>
+    <string name="setup_tiles_body">Lägg till BudLab-rutor i snabbpanelen. Ett tryck växlar inställningen. Håll ned Brusreglering för att välja ett läge.</string>
+    <string name="setup_tiles_old">Svep nedåt två gånger, tryck på pennan och dra BudLab-rutorna till panelen.</string>
     <string name="setup_tiles_added">Tillagd</string>
     <string name="setup_tiles_remove">Ta bort en ruta: svep nedåt två gånger, tryck på pennan och dra rutan ut ur panelen.</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -909,4 +908,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>

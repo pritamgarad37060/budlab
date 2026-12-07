@@ -35,7 +35,7 @@ data class Palette(
     val isLight get() = if (glass) glassLight else luminance(background) > 0.5
 
     /** Glass: the ink the surfaces, tracks and rims are drawn in: white on dark, deep blue-black on light. */
-    val ink: Int get() = if (glassLight) 0xFF14152B.toInt() else Color.WHITE
+    val ink: Int get() = if (glassLight) 0xFF17171A.toInt() else Color.WHITE
 
     /** The six tokens in display order, for swatches and the colour editor. */
     val tokens get() = intArrayOf(background, card, accent, text, textSecondary, outline)
@@ -67,7 +67,7 @@ data class Palette(
      * light theme the outline is too faint to hold a white thumb, so it is darkened toward text.
      */
     /** Glass: the label on an accent fill: white when it reads (3:1), else the deep ink. */
-    private fun glassOnAccent(a: Int) = if (contrast(Color.WHITE, a) >= 3.0) Color.WHITE else 0xFF14152B.toInt()
+    private fun glassOnAccent(a: Int) = if (contrast(Color.WHITE, a) >= 3.0) Color.WHITE else 0xFF17171A.toInt()
 
     val track get() = if (isLight) blend(outline, text, 0.14f) else blend(outline, text, 0.06f)
 
@@ -85,7 +85,7 @@ data class Palette(
      * Material style: a card's tonal surface (M3 surface container), the card tinted by the accent.
      * A black card (OLED Black) is also lifted toward the text, or the cards vanish into the page.
      */
-    val container get() = if (glass) (if (glassLight) 0x80FFFFFF.toInt() else GLASS_FILL) else blend(blend(card, text, if (!isLight && luminance(card) < 0.005) 0.09f else 0f), accent, if (isLight) 0.05f else 0.08f)
+    val container get() = if (glass) (if (glassLight) 0xE6FFFFFF.toInt() else 0x26FFFFFF) else blend(blend(card, text, if (!isLight && luminance(card) < 0.005) 0.09f else 0f), accent, if (isLight) 0.05f else 0.08f)
 
     /** Material style: a selected element's fill (M3 secondary container); its label is [text]. */
     val tonal get() = if (glass) withAlpha(accent, 0.4f) else blend(container, accent, if (isLight) 0.18f else 0.28f)

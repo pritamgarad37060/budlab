@@ -402,8 +402,8 @@
     <string name="widget_mode_anc_high">ANC hoog</string>
     <string name="widget_mode_anc_smart">ANC slim</string>
     <string name="widget_low_latency">Lage latentie</string>
-    <string name="widget_battery_name">QuickBuds batterij</string>
-    <string name="widget_strip_name">QuickBuds batterijstrook</string>
+    <string name="widget_battery_name">BudLab batterij</string>
+    <string name="widget_strip_name">BudLab batterijstrook</string>
     <string name="settings_language_title">Taal</string>
     <string name="language_system">Systeemstandaard</string>
 
@@ -412,7 +412,7 @@
     <string name="model_auto">Automatisch</string>
     <string name="model_detected">Herkend: %1$s</string>
     <string name="model_not_detected">Nog niet herkend</string>
-    <string name="model_soundcore_auto">QuickBuds herkent het Soundcore-model zelf.</string>
+    <string name="model_soundcore_auto">BudLab herkent het Soundcore-model zelf.</string>
     <string name="no_buds_paired">Geen gekoppelde OPPO-, OnePlus-, realme- of Soundcore-oordopjes gevonden. Koppel ze eerst in de Bluetooth-instellingen.</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">Gehoorprofiel</string>
@@ -491,8 +491,8 @@
     <string name="dual_preferred">Voorkeursapparaat</string>
     <string name="dual_preferred_auto">Automatisch</string>
     <string name="dual_preferred_sub">Als het binnen bereik is, verbinden de oordopjes er eerst mee.</string>
-    <string name="widget_pages_name">QuickBuds batterij en bediening</string>
-    <string name="widget_controls_name">QuickBuds bediening</string>
+    <string name="widget_pages_name">BudLab batterij en bediening</string>
+    <string name="widget_controls_name">BudLab bediening</string>
     <string name="widget_settings_title">Widgetinstellingen</string>
     <string name="widget_setup_title">Widgetknoppen</string>
     <string name="widget_setup_hint">Kies maximaal 4 knoppen. De widget toont ze in deze volgorde.</string>
@@ -516,7 +516,7 @@
     <string name="problem_sending">Versturen…</string>
     <string name="problem_sent">Feedback verzonden. Bedankt!</string>
     <string name="problem_failed">De feedback kon niet worden verzonden. Controleer de internetverbinding en probeer het opnieuw.</string>
-    <string name="problem_unsupported">QuickBuds ondersteunt alleen oordopjes van OnePlus, OPPO, realme en Soundcore. Kies je model uit de lijst.</string>
+    <string name="problem_unsupported">BudLab ondersteunt alleen oordopjes van OnePlus, OPPO, realme en Soundcore. Kies je model uit de lijst.</string>
     <string name="problem_supported_list">Bekijk alle ondersteunde oordopjes</string>
     <string name="problem_log_empty">Het logboek is leeg: je oordopjes zijn nog niet verbonden. Verbind ze eerst en stuur dan je feedback.</string>
     <string name="problem_capture_hint">Werkt een functie niet of ontbreekt hij? Het app-log is niet genoeg. Open een GitHub-issue met een Bluetooth-snooplog van HeyMelody of realme Link en een schermopname.</string>
@@ -526,9 +526,9 @@
     <string name="capture_ask_open">GitHub-issue openen</string>
     <string name="test_title">Mijn oordopjes testen</string>
     <string name="test_sub">Probeer elke functie en verstuur het resultaat</string>
-    <string name="test_ask_body">QuickBuds is nog niet bevestigd op deze oordopjes. Een korte test laat zien wat werkt. Er wordt niets verstuurd tot je op Versturen tikt.</string>
+    <string name="test_ask_body">BudLab is nog niet bevestigd op deze oordopjes. Een korte test laat zien wat werkt. Er wordt niets verstuurd tot je op Versturen tikt.</string>
     <string name="test_ask_later">Niet nu</string>
-    <string name="test_intro">Start verbindt de oordopjes opnieuw en wist het logboek. Open daarna elke functie met Nu proberen, probeer hem, kom hier terug en markeer hem. Deze test controleert alleen wat QuickBuds al doet. Stuur een Bluetooth-snooplog van HeyMelody of realme Link om een functie toe te voegen of te repareren.</string>
+    <string name="test_intro">Start verbindt de oordopjes opnieuw en wist het logboek. Open daarna elke functie met Nu proberen, probeer hem, kom hier terug en markeer hem. Deze test controleert alleen wat BudLab al doet. Stuur een Bluetooth-snooplog van HeyMelody of realme Link om een functie toe te voegen of te repareren.</string>
     <string name="test_start">Start</string>
     <string name="test_restart">Opnieuw beginnen</string>
     <string name="test_reconnecting">Opnieuw verbinden…</string>
@@ -565,10 +565,9 @@
     <string name="test_broken_hint">Wat gebeurde er? Eén regel is genoeg.</string>
     <string name="test_mark_all">Markeer elke functie om het resultaat te versturen.</string>
     <string name="about_privacy_title">Privacy</string>
-    <string name="about_privacy_body">QuickBuds stuurt één keer per dag zijn platform, versienummer (bijvoorbeeld „Android 5.2.1”) en een willekeurig installatie-ID om actieve gebruikers te tellen. Het ID is aan geen enkel apparaat, account of adres gekoppeld en de app stuurt geen oordopjesgegevens. Meldingen dragen hetzelfde ID en gaan alleen weg als jij ze verstuurt.</string>
     <string name="about_privacy_reset">Installatie-ID resetten</string>
     <string name="welcome_title">Welkom bij BudLab</string>
-    <string name="welcome_body">Een paar stappen stellen QuickBuds in. Je kunt elke keuze later wijzigen in Instellingen.</string>
+    <string name="welcome_body">Een paar stappen stellen BudLab in. Je kunt elke keuze later wijzigen in Instellingen.</string>
     <string name="welcome_done">Klaar</string>
     <string name="setup_perm_title">Machtigingen</string>
     <string name="setup_perm_body">BudLab heeft Bluetooth nodig om met je oordopjes te praten. Android eist een melding voor de achtergrondservice, dus sta ook Meldingen toe.</string>
@@ -594,7 +593,7 @@
     <string name="setup_battery_title">Batterijoptimalisatie</string>
     <string name="setup_battery_sub">Laat de achtergrondservice doorlopen</string>
     <string name="setup_widgets_title">Widgets</string>
-    <string name="setup_widgets_body">Zet QuickBuds op je startscherm. Doet een knop niets, houd dan het startscherm ingedrukt en open Widgets.</string>
+    <string name="setup_widgets_body">Zet BudLab op je startscherm. Doet een knop niets, houd dan het startscherm ingedrukt en open Widgets.</string>
     <string name="setup_widgets_add">Toevoegen</string>
     <string name="widget_placed_section">Op je startscherm</string>
     <string name="setup_feedback_title">Feedback en tests</string>
@@ -604,7 +603,7 @@
     <string name="setup_earbuds_connected">Verbonden</string>
     <string name="setup_earbuds_disconnected">Niet verbonden</string>
     <string name="setup_ready_title">Klaar</string>
-    <string name="setup_ready_body">Verbind je oortjes en open QuickBuds. Elke keuze blijft in Instellingen.</string>
+    <string name="setup_ready_body">Verbind je oortjes en open BudLab. Elke keuze blijft in Instellingen.</string>
     <string name="settings_issues_title">Bekende problemen</string>
     <string name="settings_issues_sub">Beperkingen van je oordopjes en telefoon</string>
     <string name="issues_none">Geen bekende problemen voor je oordopjes en telefoon.</string>
@@ -623,16 +622,16 @@
     <string name="issue_samsung_codec_body">Samsung-telefoons tonen de codec-keuze niet in de Bluetooth-instellingen. Audio van hoge kwaliteit doet mogelijk niets.</string>
     <string name="issue_hires_spatial_title">Audio van hoge kwaliteit en 3D-audio</string>
     <string name="issue_hires_spatial_body">De oordopjes gebruiken maar één van beide. Als je er één aanzet, gaat de ander uit.</string>
-    <string name="setup_issues_body">Instellingen toont de beperkingen van je oordopjes en telefoon. QuickBuds meldt het ook één keer als je model ze heeft.</string>
+    <string name="setup_issues_body">Instellingen toont de beperkingen van je oordopjes en telefoon. BudLab meldt het ook één keer als je model ze heeft.</string>
     <string name="reply_title">Antwoord van de ontwikkelaar</string>
     <string name="about_discord_desc">Chat met de ontwikkelaar op Discord</string>
     <string name="about_privacy_reply">Met de ID kan de ontwikkelaar ook antwoorden op een rapport dat je stuurde. Het antwoord komt met de dagelijkse telling.</string>
     <string name="issue_oneplus_title">Het systeem kan de verbinding blokkeren</string>
-    <string name="oneplus_hint">Op OnePlus-, OPPO- en realme-telefoons kunnen de oordopjesinstellingen van het systeem de verbinding van de oordopjes vasthouden en QuickBuds blokkeren. Als QuickBuds geen verbinding maakt, gebruik de oordopjesinstellingen in Instellingen › Bluetooth › je oordopjes.</string>
+    <string name="oneplus_hint">Op OnePlus-, OPPO- en realme-telefoons kunnen de oordopjesinstellingen van het systeem de verbinding van de oordopjes vasthouden en BudLab blokkeren. Als BudLab geen verbinding maakt, gebruik de oordopjesinstellingen in Instellingen › Bluetooth › je oordopjes.</string>
     <string name="connect_try_failed">Verbinden mislukt (poging %1$d van %2$d)</string>
     <string name="connect_gave_up">Verbinden mislukt na %1$d pogingen. Tik op Verbinden om het opnieuw te proberen.</string>
     <string name="connect_held_by_other">Een ander apparaat of een andere app gebruikt de oordopjes. Verbreek de verbinding daar of sluit die app en tik dan op Verbinden.</string>
-    <string name="tray_open">QuickBuds openen</string>
+    <string name="tray_open">BudLab openen</string>
     <string name="tray_quit">Afsluiten</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">Helder</string>
@@ -661,10 +660,10 @@
     <string name="notif_buttons_sub">Tot 3 knoppen in de melding</string>
     <string name="notif_buttons_hint">Kies tot 3 knoppen. De melding toont ze in deze volgorde.</string>
     <string name="setup_notif_title">De melding</string>
-    <string name="setup_notif_body">Android heeft deze melding nodig zolang QuickBuds de verbinding houdt. Ze kan de batterij, een chip in de statusbalk en tot 3 knoppen tonen.</string>
+    <string name="setup_notif_body">Android heeft deze melding nodig zolang BudLab de verbinding houdt. Ze kan de batterij, een chip in de statusbalk en tot 3 knoppen tonen.</string>
     <string name="setup_tiles_title">Snelle-instellingentegels</string>
-    <string name="setup_tiles_body">Voeg QuickBuds-tegels toe aan het snelle paneel. Een tik schakelt de instelling. Houd Ruisregeling ingedrukt om een modus te kiezen.</string>
-    <string name="setup_tiles_old">Veeg twee keer omlaag, tik op het potlood en sleep de QuickBuds-tegels naar het paneel.</string>
+    <string name="setup_tiles_body">Voeg BudLab-tegels toe aan het snelle paneel. Een tik schakelt de instelling. Houd Ruisregeling ingedrukt om een modus te kiezen.</string>
+    <string name="setup_tiles_old">Veeg twee keer omlaag, tik op het potlood en sleep de BudLab-tegels naar het paneel.</string>
     <string name="setup_tiles_added">Toegevoegd</string>
     <string name="setup_tiles_remove">Om een tegel te verwijderen: veeg twee keer omlaag, tik op het potlood en sleep de tegel uit het paneel.</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -909,4 +908,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>

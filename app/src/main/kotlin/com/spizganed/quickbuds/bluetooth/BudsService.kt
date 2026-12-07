@@ -370,7 +370,7 @@ class BudsService : Service(), BudsConnectionManager.Listener {
             android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)
         val full = fullNotification()
         val b = Notification.Builder(this, if (full) CHANNEL_FULL_ID else CHANNEL_ID)
-            .setContentTitle("QuickBuds")
+            .setContentTitle(getString(R.string.app_name))
             .setContentText("Maintaining connection to earbuds")
             .setSmallIcon(R.drawable.ic_stat_buds)
             .setContentIntent(open)

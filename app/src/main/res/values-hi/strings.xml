@@ -404,8 +404,8 @@
     <string name="widget_mode_anc_high">ANC अधिक</string>
     <string name="widget_mode_anc_smart">ANC स्मार्ट</string>
     <string name="widget_low_latency">लो लेटेंसी</string>
-    <string name="widget_battery_name">QuickBuds बैटरी</string>
-    <string name="widget_strip_name">QuickBuds बैटरी स्ट्रिप</string>
+    <string name="widget_battery_name">BudLab बैटरी</string>
+    <string name="widget_strip_name">BudLab बैटरी स्ट्रिप</string>
     <string name="settings_language_title">भाषा</string>
     <string name="language_system">सिस्टम डिफ़ॉल्ट</string>
 
@@ -414,7 +414,7 @@
     <string name="model_auto">स्वचालित</string>
     <string name="model_detected">पहचाना गया: %1$s</string>
     <string name="model_not_detected">अभी पहचाना नहीं गया</string>
-    <string name="model_soundcore_auto">QuickBuds Soundcore मॉडल खुद पहचान लेता है।</string>
+    <string name="model_soundcore_auto">BudLab Soundcore मॉडल खुद पहचान लेता है।</string>
     <string name="no_buds_paired">कोई पेयर किए गए OPPO, OnePlus, realme या Soundcore बड्स नहीं मिले। पहले ब्लूटूथ सेटिंग्स में पेयर करें।</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">सुनने की प्रोफ़ाइल</string>
@@ -493,8 +493,8 @@
     <string name="dual_preferred">पसंदीदा डिवाइस</string>
     <string name="dual_preferred_auto">अपने आप</string>
     <string name="dual_preferred_sub">रेंज में होने पर ईयरबड पहले इससे कनेक्ट होते हैं।</string>
-    <string name="widget_pages_name">QuickBuds बैटरी और नियंत्रण</string>
-    <string name="widget_controls_name">QuickBuds नियंत्रण</string>
+    <string name="widget_pages_name">BudLab बैटरी और नियंत्रण</string>
+    <string name="widget_controls_name">BudLab नियंत्रण</string>
     <string name="widget_settings_title">विजेट सेटिंग</string>
     <string name="widget_setup_title">विजेट बटन</string>
     <string name="widget_setup_hint">अधिकतम 4 बटन चुनें। विजेट उन्हें इसी क्रम में दिखाता है।</string>
@@ -518,7 +518,7 @@
     <string name="problem_sending">भेजा जा रहा है…</string>
     <string name="problem_sent">फ़ीडबैक भेज दिया गया। धन्यवाद!</string>
     <string name="problem_failed">फ़ीडबैक नहीं भेजा जा सका। इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।</string>
-    <string name="problem_unsupported">QuickBuds केवल OnePlus, OPPO, realme और Soundcore ईयरबड्स को सपोर्ट करता है। सूची से अपना मॉडल चुनें।</string>
+    <string name="problem_unsupported">BudLab केवल OnePlus, OPPO, realme और Soundcore ईयरबड्स को सपोर्ट करता है। सूची से अपना मॉडल चुनें।</string>
     <string name="problem_supported_list">सभी सपोर्टेड ईयरबड्स देखें</string>
     <string name="problem_log_empty">लॉग खाली है: आपके बड्स अभी जुड़े नहीं। पहले बड्स जोड़ें, फिर अपना फ़ीडबैक भेजें।</string>
     <string name="problem_capture_hint">कोई फ़ीचर काम नहीं करता या नहीं है? ऐप का लॉग काफ़ी नहीं है। HeyMelody या realme Link के Bluetooth snoop log और स्क्रीन रिकॉर्डिंग के साथ GitHub issue खोलें।</string>
@@ -528,9 +528,9 @@
     <string name="capture_ask_open">GitHub issue खोलें</string>
     <string name="test_title">मेरे ईयरबड्स जांचें</string>
     <string name="test_sub">हर फ़ीचर आज़माएँ और नतीजा भेजें</string>
-    <string name="test_ask_body">इन ईयरबड्स पर QuickBuds अभी पुष्ट नहीं है। एक छोटा टेस्ट दिखाता है कि क्या काम करता है। भेजें टैप करने तक कुछ नहीं भेजा जाता।</string>
+    <string name="test_ask_body">इन ईयरबड्स पर BudLab अभी पुष्ट नहीं है। एक छोटा टेस्ट दिखाता है कि क्या काम करता है। भेजें टैप करने तक कुछ नहीं भेजा जाता।</string>
     <string name="test_ask_later">अभी नहीं</string>
-    <string name="test_intro">शुरू करें ईयरबड्स को फिर से जोड़ता है और लॉग साफ़ करता है। फिर अभी आज़माएँ दबाकर हर फ़ीचर खोलें, उसे आज़माएँ, यहाँ लौटें और उसे चिह्नित करें। यह टेस्ट सिर्फ़ वही जाँचता है जो QuickBuds पहले से करता है। कोई फ़ीचर जोड़ने या ठीक करने के लिए HeyMelody या realme Link का Bluetooth snoop log भेजें।</string>
+    <string name="test_intro">शुरू करें ईयरबड्स को फिर से जोड़ता है और लॉग साफ़ करता है। फिर अभी आज़माएँ दबाकर हर फ़ीचर खोलें, उसे आज़माएँ, यहाँ लौटें और उसे चिह्नित करें। यह टेस्ट सिर्फ़ वही जाँचता है जो BudLab पहले से करता है। कोई फ़ीचर जोड़ने या ठीक करने के लिए HeyMelody या realme Link का Bluetooth snoop log भेजें।</string>
     <string name="test_start">शुरू करें</string>
     <string name="test_restart">फिर से शुरू करें</string>
     <string name="test_reconnecting">फिर से जोड़ रहे हैं…</string>
@@ -567,10 +567,9 @@
     <string name="test_broken_hint">क्या हुआ? एक पंक्ति काफ़ी है।</string>
     <string name="test_mark_all">नतीजा भेजने के लिए हर फ़ीचर चिह्नित करें।</string>
     <string name="about_privacy_title">गोपनीयता</string>
-    <string name="about_privacy_body">QuickBuds दिन में एक बार अपना प्लेटफ़ॉर्म, संस्करण संख्या (उदाहरण के लिए \"Android 5.2.1\") और एक यादृच्छिक इंस्टॉल आईडी भेजता है, ताकि सक्रिय उपयोगकर्ताओं की गिनती हो सके। यह आईडी किसी डिवाइस, खाते या पते से नहीं जुड़ी है, और ऐप इयरबड्स का कोई डेटा नहीं भेजता। रिपोर्ट में यही आईडी होती है और वे तभी भेजी जाती हैं जब आप उन्हें भेजते हैं।</string>
     <string name="about_privacy_reset">इंस्टॉल आईडी रीसेट करें</string>
     <string name="welcome_title">BudLab में आपका स्वागत है</string>
-    <string name="welcome_body">कुछ चरणों में QuickBuds सेट हो जाता है। हर विकल्प बाद में सेटिंग में बदला जा सकता है।</string>
+    <string name="welcome_body">कुछ चरणों में BudLab सेट हो जाता है। हर विकल्प बाद में सेटिंग में बदला जा सकता है।</string>
     <string name="welcome_done">हो गया</string>
     <string name="setup_perm_title">अनुमतियाँ</string>
     <string name="setup_perm_body">BudLab को आपके इयरबड्स से बात करने के लिए ब्लूटूथ चाहिए। Android बैकग्राउंड सेवा के लिए नोटिफ़िकेशन ज़रूरी मानता है, इसलिए नोटिफ़िकेशन भी अनुमति दें।</string>
@@ -596,7 +595,7 @@
     <string name="setup_battery_title">बैटरी ऑप्टिमाइज़ेशन</string>
     <string name="setup_battery_sub">बैकग्राउंड सेवा को चलने देता है</string>
     <string name="setup_widgets_title">विजेट</string>
-    <string name="setup_widgets_body">QuickBuds को होम स्क्रीन पर रखें। कोई बटन कुछ न करे तो होम स्क्रीन को देर तक दबाएँ और विजेट खोलें।</string>
+    <string name="setup_widgets_body">BudLab को होम स्क्रीन पर रखें। कोई बटन कुछ न करे तो होम स्क्रीन को देर तक दबाएँ और विजेट खोलें।</string>
     <string name="setup_widgets_add">जोड़ें</string>
     <string name="widget_placed_section">आपकी होम स्क्रीन पर</string>
     <string name="setup_feedback_title">फ़ीडबैक और टेस्ट</string>
@@ -606,7 +605,7 @@
     <string name="setup_earbuds_connected">जुड़ा है</string>
     <string name="setup_earbuds_disconnected">जुड़ा नहीं</string>
     <string name="setup_ready_title">आप तैयार हैं</string>
-    <string name="setup_ready_body">अपने ईयरबड जोड़ें और QuickBuds खोलें। यहाँ के सभी विकल्प सेटिंग में रहते हैं।</string>
+    <string name="setup_ready_body">अपने ईयरबड जोड़ें और BudLab खोलें। यहाँ के सभी विकल्प सेटिंग में रहते हैं।</string>
     <string name="settings_issues_title">ज्ञात समस्याएँ</string>
     <string name="settings_issues_sub">आपके इयरबड और फ़ोन की सीमाएँ</string>
     <string name="issues_none">आपके इयरबड और फ़ोन के लिए कोई ज्ञात समस्या नहीं है।</string>
@@ -625,16 +624,16 @@
     <string name="issue_samsung_codec_body">Samsung फ़ोन ब्लूटूथ सेटिंग में कोडेक का विकल्प नहीं दिखाते। हाई-क्वालिटी ऑडियो शायद कुछ न करे।</string>
     <string name="issue_hires_spatial_title">हाई-क्वालिटी ऑडियो और 3D ऑडियो</string>
     <string name="issue_hires_spatial_body">इयरबड इनमें से एक ही चलाते हैं। एक चालू करने पर दूसरा बंद हो जाता है।</string>
-    <string name="setup_issues_body">सेटिंग में आपके इयरबड और फ़ोन की सीमाएँ दी गई हैं। आपके मॉडल में कोई हो तो QuickBuds एक बार बताएगा।</string>
+    <string name="setup_issues_body">सेटिंग में आपके इयरबड और फ़ोन की सीमाएँ दी गई हैं। आपके मॉडल में कोई हो तो BudLab एक बार बताएगा।</string>
     <string name="reply_title">डेवलपर का उत्तर</string>
     <string name="about_discord_desc">Discord पर डेवलपर से चैट करें</string>
     <string name="about_privacy_reply">आईडी से डेवलपर आपकी भेजी रिपोर्ट का उत्तर भी दे सकता है। उत्तर दैनिक गिनती के साथ आता है।</string>
     <string name="issue_oneplus_title">सिस्टम कनेक्शन ब्लॉक कर सकता है</string>
-    <string name="oneplus_hint">OnePlus, OPPO और realme फ़ोन पर, सिस्टम की ईयरबड सेटिंग्स ईयरबड का लिंक पकड़ सकती हैं और QuickBuds को ब्लॉक कर सकती हैं। अगर QuickBuds कनेक्ट नहीं होता, तो सेटिंग्स › Bluetooth › आपके ईयरबड में ईयरबड सेटिंग्स का उपयोग करें।</string>
+    <string name="oneplus_hint">OnePlus, OPPO और realme फ़ोन पर, सिस्टम की ईयरबड सेटिंग्स ईयरबड का लिंक पकड़ सकती हैं और BudLab को ब्लॉक कर सकती हैं। अगर BudLab कनेक्ट नहीं होता, तो सेटिंग्स › Bluetooth › आपके ईयरबड में ईयरबड सेटिंग्स का उपयोग करें।</string>
     <string name="connect_try_failed">कनेक्ट नहीं हो सका (प्रयास %1$d/%2$d)</string>
     <string name="connect_gave_up">%1$d प्रयासों के बाद भी कनेक्ट नहीं हो सका। फिर से कोशिश करने के लिए Connect पर टैप करें।</string>
     <string name="connect_held_by_other">कोई दूसरा डिवाइस या ऐप इयरबड्स का उपयोग कर रहा है। वहाँ उन्हें डिस्कनेक्ट करें या वह ऐप बंद करें, फिर Connect पर टैप करें।</string>
-    <string name="tray_open">QuickBuds खोलें</string>
+    <string name="tray_open">BudLab खोलें</string>
     <string name="tray_quit">बाहर निकलें</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">ब्राइट</string>
@@ -663,10 +662,10 @@
     <string name="notif_buttons_sub">सूचना में 3 बटन तक</string>
     <string name="notif_buttons_hint">3 बटन तक चुनें। सूचना उन्हें इसी क्रम में दिखाती है।</string>
     <string name="setup_notif_title">सूचना</string>
-    <string name="setup_notif_body">QuickBuds कनेक्शन बनाए रखता है तब Android को यह सूचना चाहिए। यह बैटरी, स्टेटस बार चिप और 3 बटन तक दिखा सकती है।</string>
+    <string name="setup_notif_body">BudLab कनेक्शन बनाए रखता है तब Android को यह सूचना चाहिए। यह बैटरी, स्टेटस बार चिप और 3 बटन तक दिखा सकती है।</string>
     <string name="setup_tiles_title">क्विक सेटिंग्स टाइल</string>
-    <string name="setup_tiles_body">क्विक पैनल में QuickBuds टाइल जोड़ें। एक टैप सेटिंग बदलता है। कोई भी मोड चुनने के लिए नॉइज़ कंट्रोल दबाकर रखें।</string>
-    <string name="setup_tiles_old">दो बार नीचे स्वाइप करें, पेंसिल पर टैप करें, फिर QuickBuds टाइल पैनल में खींचें।</string>
+    <string name="setup_tiles_body">क्विक पैनल में BudLab टाइल जोड़ें। एक टैप सेटिंग बदलता है। कोई भी मोड चुनने के लिए नॉइज़ कंट्रोल दबाकर रखें।</string>
+    <string name="setup_tiles_old">दो बार नीचे स्वाइप करें, पेंसिल पर टैप करें, फिर BudLab टाइल पैनल में खींचें।</string>
     <string name="setup_tiles_added">जोड़ा गया</string>
     <string name="setup_tiles_remove">टाइल हटाने के लिए दो बार नीचे स्वाइप करें, पेंसिल पर टैप करें, फिर टाइल को पैनल से बाहर खींचें।</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -911,4 +910,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>

@@ -402,8 +402,8 @@
     <string name="widget_mode_anc_high">ANC vysoké</string>
     <string name="widget_mode_anc_smart">ANC chytré</string>
     <string name="widget_low_latency">Nízká latence</string>
-    <string name="widget_battery_name">QuickBuds baterie</string>
-    <string name="widget_strip_name">Pruh baterie QuickBuds</string>
+    <string name="widget_battery_name">BudLab baterie</string>
+    <string name="widget_strip_name">Pruh baterie BudLab</string>
     <string name="settings_language_title">Jazyk</string>
     <string name="language_system">Výchozí systémový</string>
 
@@ -412,7 +412,7 @@
     <string name="model_auto">Automaticky</string>
     <string name="model_detected">Rozpoznáno: %1$s</string>
     <string name="model_not_detected">Zatím nerozpoznáno</string>
-    <string name="model_soundcore_auto">QuickBuds najde model Soundcore sám.</string>
+    <string name="model_soundcore_auto">BudLab najde model Soundcore sám.</string>
     <string name="no_buds_paired">Nebyla nalezena žádná spárovaná sluchátka OPPO, OnePlus, realme ani Soundcore. Nejprve je spárujte v nastavení Bluetooth.</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">Sluchový profil</string>
@@ -491,8 +491,8 @@
     <string name="dual_preferred">Preferované zařízení</string>
     <string name="dual_preferred_auto">Automaticky</string>
     <string name="dual_preferred_sub">Když je v dosahu, sluchátka se připojí nejdřív k němu.</string>
-    <string name="widget_pages_name">QuickBuds baterie a ovládání</string>
-    <string name="widget_controls_name">QuickBuds ovládání</string>
+    <string name="widget_pages_name">BudLab baterie a ovládání</string>
+    <string name="widget_controls_name">BudLab ovládání</string>
     <string name="widget_settings_title">Nastavení widgetu</string>
     <string name="widget_setup_title">Tlačítka widgetu</string>
     <string name="widget_setup_hint">Vyberte až 4 tlačítka. Widget je zobrazí v tomto pořadí.</string>
@@ -516,7 +516,7 @@
     <string name="problem_sending">Odesílání…</string>
     <string name="problem_sent">Zpětná vazba odeslána. Děkujeme!</string>
     <string name="problem_failed">Zpětnou vazbu se nepodařilo odeslat. Zkontrolujte připojení k internetu a zkuste to znovu.</string>
-    <string name="problem_unsupported">QuickBuds podporuje pouze sluchátka OnePlus, OPPO, realme a Soundcore. Vyberte svůj model ze seznamu.</string>
+    <string name="problem_unsupported">BudLab podporuje pouze sluchátka OnePlus, OPPO, realme a Soundcore. Vyberte svůj model ze seznamu.</string>
     <string name="problem_supported_list">Zobrazit všechna podporovaná sluchátka</string>
     <string name="problem_log_empty">Protokol je prázdný: sluchátka se zatím nepřipojila. Nejdřív sluchátka připojte, pak pošlete zpětnou vazbu.</string>
     <string name="problem_capture_hint">Funkce nefunguje nebo chybí? Log aplikace nestačí. Založte issue na GitHubu s Bluetooth snoop logem z HeyMelody nebo realme Link a se záznamem obrazovky.</string>
@@ -526,9 +526,9 @@
     <string name="capture_ask_open">Založit issue na GitHubu</string>
     <string name="test_title">Otestovat sluchátka</string>
     <string name="test_sub">Vyzkoušejte každou funkci a odešlete výsledek</string>
-    <string name="test_ask_body">QuickBuds zatím není na těchto sluchátkách potvrzen. Krátký test ukáže, co funguje. Nic se neodešle, dokud neklepnete na Odeslat.</string>
+    <string name="test_ask_body">BudLab zatím není na těchto sluchátkách potvrzen. Krátký test ukáže, co funguje. Nic se neodešle, dokud neklepnete na Odeslat.</string>
     <string name="test_ask_later">Teď ne</string>
-    <string name="test_intro">Start znovu připojí sluchátka a vymaže log. Pak klikněte na Vyzkoušet a otevřete každou funkci, vyzkoušejte ji, vraťte se sem a označte ji. Tento test jen ověřuje, co QuickBuds už umí. Chcete-li přidat nebo opravit funkci, pošlete Bluetooth snoop log z HeyMelody nebo realme Link.</string>
+    <string name="test_intro">Start znovu připojí sluchátka a vymaže log. Pak klikněte na Vyzkoušet a otevřete každou funkci, vyzkoušejte ji, vraťte se sem a označte ji. Tento test jen ověřuje, co BudLab už umí. Chcete-li přidat nebo opravit funkci, pošlete Bluetooth snoop log z HeyMelody nebo realme Link.</string>
     <string name="test_start">Start</string>
     <string name="test_restart">Začít znovu</string>
     <string name="test_reconnecting">Opětovné připojování…</string>
@@ -565,10 +565,9 @@
     <string name="test_broken_hint">Co se stalo? Stačí jeden řádek.</string>
     <string name="test_mark_all">Označte každou funkci, abyste mohli odeslat výsledek.</string>
     <string name="about_privacy_title">Soukromí</string>
-    <string name="about_privacy_body">QuickBuds jednou denně odešle svou platformu, číslo verze (například „Android 5.2.1“) a náhodné instalační ID, aby spočítal aktivní uživatele. ID se neváže na zařízení, účet ani adresu a aplikace neodesílá žádná data sluchátek. Hlášení nesou stejné ID a odesílají se jen tehdy, když je odešleš.</string>
     <string name="about_privacy_reset">Obnovit instalační ID</string>
     <string name="welcome_title">Vítejte v BudLab</string>
-    <string name="welcome_body">Pár kroků nastaví QuickBuds. Každou volbu můžete později změnit v Nastavení.</string>
+    <string name="welcome_body">Pár kroků nastaví BudLab. Každou volbu můžete později změnit v Nastavení.</string>
     <string name="welcome_done">Hotovo</string>
     <string name="setup_perm_title">Oprávnění</string>
     <string name="setup_perm_body">BudLab potřebuje Bluetooth ke komunikaci se sluchátky. Android vyžaduje pro službu na pozadí oznámení, proto povolte i Oznámení.</string>
@@ -594,7 +593,7 @@
     <string name="setup_battery_title">Optimalizace baterie</string>
     <string name="setup_battery_sub">Nechá službu na pozadí běžet</string>
     <string name="setup_widgets_title">Widgety</string>
-    <string name="setup_widgets_body">Dejte QuickBuds na domovskou obrazovku. Když tlačítko nic neudělá, dlouze stiskněte domovskou obrazovku a otevřete Widgety.</string>
+    <string name="setup_widgets_body">Dejte BudLab na domovskou obrazovku. Když tlačítko nic neudělá, dlouze stiskněte domovskou obrazovku a otevřete Widgety.</string>
     <string name="setup_widgets_add">Přidat</string>
     <string name="widget_placed_section">Na domovské obrazovce</string>
     <string name="setup_feedback_title">Zpětná vazba a testy</string>
@@ -604,7 +603,7 @@
     <string name="setup_earbuds_connected">Připojeno</string>
     <string name="setup_earbuds_disconnected">Nepřipojeno</string>
     <string name="setup_ready_title">Hotovo</string>
-    <string name="setup_ready_body">Připojte sluchátka a otevřete QuickBuds. Každá volba zůstává v Nastavení.</string>
+    <string name="setup_ready_body">Připojte sluchátka a otevřete BudLab. Každá volba zůstává v Nastavení.</string>
     <string name="settings_issues_title">Známé problémy</string>
     <string name="settings_issues_sub">Omezení vašich sluchátek a telefonu</string>
     <string name="issues_none">Pro vaše sluchátka a telefon nejsou známé žádné problémy.</string>
@@ -623,16 +622,16 @@
     <string name="issue_samsung_codec_body">Telefony Samsung nezobrazují výběr kodeku v nastavení Bluetooth. Vysoce kvalitní zvuk nemusí fungovat.</string>
     <string name="issue_hires_spatial_title">Vysoce kvalitní zvuk a 3D zvuk</string>
     <string name="issue_hires_spatial_body">Sluchátka používají jen jedno z nich. Zapnutím jednoho se druhé vypne.</string>
-    <string name="setup_issues_body">Nastavení uvádí omezení vašich sluchátek a telefonu. QuickBuds vás také jednou upozorní, když je váš model má.</string>
+    <string name="setup_issues_body">Nastavení uvádí omezení vašich sluchátek a telefonu. BudLab vás také jednou upozorní, když je váš model má.</string>
     <string name="reply_title">Odpověď vývojáře</string>
     <string name="about_discord_desc">Chat s vývojářem na Discordu</string>
     <string name="about_privacy_reply">ID také umožní vývojáři odpovědět na vaše hlášení. Odpověď přijde s denním započtením.</string>
     <string name="issue_oneplus_title">Systém může blokovat připojení</string>
-    <string name="oneplus_hint">Na telefonech OnePlus, OPPO a realme mohou systémová nastavení sluchátek držet spojení sluchátek a blokovat QuickBuds. Pokud se QuickBuds nepřipojí, použijte nastavení sluchátek v Nastavení › Bluetooth › vaše sluchátka.</string>
+    <string name="oneplus_hint">Na telefonech OnePlus, OPPO a realme mohou systémová nastavení sluchátek držet spojení sluchátek a blokovat BudLab. Pokud se BudLab nepřipojí, použijte nastavení sluchátek v Nastavení › Bluetooth › vaše sluchátka.</string>
     <string name="connect_try_failed">Nelze připojit (pokus %1$d z %2$d)</string>
     <string name="connect_gave_up">Nelze připojit ani po %1$d pokusech. Klepnutím na Připojit to zkuste znovu.</string>
     <string name="connect_held_by_other">Sluchátka drží jiné zařízení nebo aplikace. Odpojte je tam nebo aplikaci zavřete a pak klepněte na Připojit.</string>
-    <string name="tray_open">Otevřít QuickBuds</string>
+    <string name="tray_open">Otevřít BudLab</string>
     <string name="tray_quit">Ukončit</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">Jasný</string>
@@ -661,10 +660,10 @@
     <string name="notif_buttons_sub">Až 3 tlačítka v oznámení</string>
     <string name="notif_buttons_hint">Vyberte až 3 tlačítka. Oznámení je ukáže v tomto pořadí.</string>
     <string name="setup_notif_title">Oznámení</string>
-    <string name="setup_notif_body">Android vyžaduje toto oznámení, dokud QuickBuds drží spojení. Může ukazovat baterii, čip ve stavovém řádku a až 3 tlačítka.</string>
+    <string name="setup_notif_body">Android vyžaduje toto oznámení, dokud BudLab drží spojení. Může ukazovat baterii, čip ve stavovém řádku a až 3 tlačítka.</string>
     <string name="setup_tiles_title">Dlaždice rychlého nastavení</string>
-    <string name="setup_tiles_body">Přidejte dlaždice QuickBuds do rychlého panelu. Klepnutí přepne nastavení. Podržením Ovládání hluku vyberete libovolný režim.</string>
-    <string name="setup_tiles_old">Dvakrát přejeďte dolů, klepněte na tužku a přetáhněte dlaždice QuickBuds do panelu.</string>
+    <string name="setup_tiles_body">Přidejte dlaždice BudLab do rychlého panelu. Klepnutí přepne nastavení. Podržením Ovládání hluku vyberete libovolný režim.</string>
+    <string name="setup_tiles_old">Dvakrát přejeďte dolů, klepněte na tužku a přetáhněte dlaždice BudLab do panelu.</string>
     <string name="setup_tiles_added">Přidáno</string>
     <string name="setup_tiles_remove">Dlaždici odeberete takto: dvakrát přejeďte dolů, klepněte na tužku a přetáhněte dlaždici z panelu.</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -909,4 +908,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>

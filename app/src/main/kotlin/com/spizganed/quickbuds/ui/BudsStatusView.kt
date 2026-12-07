@@ -181,6 +181,7 @@ class BudsStatusView(context: Context) : View(context) {
 
     override fun onDraw(canvas: Canvas) {
         drawn = true
+        if (glass) { drawBudLabMeters(canvas); return }
         val ring = ringSize
         // Top padding keeps the outer glow of the arc inside the view.
         val top = dp(4f)
@@ -244,6 +245,48 @@ class BudsStatusView(context: Context) : View(context) {
             val w = labelPaint.measureText(label)
             if (w > room) labelPaint.textSize = dp(13f) * room / w
             canvas.drawText(label, cx, top + ring + dp(51f), labelPaint)
+        }
+    }
+
+    private val meterPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val meterBox = RectF()
+
+    private fun drawBudLabMeters(canvas: Canvas) {
+        val col = width / (if (neckband) 1f else 3f)
+        slots.forEachIndexed { i, s ->
+            if (neckband && i != 0) return@forEachIndexed
+            val cx = col * (i + 0.5f)
+            val iw = dp(if (i == 1) 57f else 39f).coerceAtMost(col - dp(12f)).coerceAtLeast(1f)
+            val ih = (iw / s.iconRatio).coerceAtMost(dp(58f))
+            s.icon.setTint(if (connected) p.text else p.textSecondary)
+            val centerY = dp(34f)
+            s.icon.setBounds((cx - iw / 2).toInt(), (centerY - ih / 2).toInt(), (cx + iw / 2).toInt(), (centerY + ih / 2).toInt())
+            s.icon.draw(canvas)
+            val bw = (col - dp(20f)).coerceIn(dp(12f), dp(74f))
+            meterBox.set(cx - bw / 2, dp(71f), cx + bw / 2, dp(77f))
+            meterPaint.color = Palette.withAlpha(p.text, 0.12f)
+            canvas.drawRoundRect(meterBox, dp(3f), dp(3f), meterPaint)
+            if (connected && s.level >= 0) {
+                meterBox.right = meterBox.left + bw * s.shown.coerceIn(0f, 1f)
+                meterPaint.color = if (s.level <= 20) 0xFFFF453A.toInt() else if (p.isLight) 0xFF168744.toInt() else 0xFF30D158.toInt()
+                canvas.drawRoundRect(meterBox, dp(3f), dp(3f), meterPaint)
+            }
+            pctPaint.color = p.text
+            pctPaint.textSize = dp(23f)
+            canvas.drawText(pctText(s.level), cx, dp(106f), pctPaint)
+            labelPaint.color = p.textSecondary
+            labelPaint.textSize = dp(12f)
+            labelPaint.typeface = ThemeRes.regular(context)
+            val label = if (neckband) batteryName else names[i]
+            val avail = col - dp(4f)
+            if (labelPaint.measureText(label) > avail) labelPaint.textSize *= avail / labelPaint.measureText(label)
+            canvas.drawText(label, cx, dp(126f), labelPaint)
+            val wear = if (connected && !neckband && i != 1) wearLabel(s.status) else null
+            wear?.let {
+                labelPaint.textSize = dp(11f)
+                if (labelPaint.measureText(it) > avail) labelPaint.textSize *= avail / labelPaint.measureText(it)
+                canvas.drawText(it, cx, dp(143f), labelPaint)
+            }
         }
     }
 

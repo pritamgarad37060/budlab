@@ -402,8 +402,8 @@
     <string name="widget_mode_anc_high">ANC 強</string>
     <string name="widget_mode_anc_smart">ANC スマート</string>
     <string name="widget_low_latency">低遅延</string>
-    <string name="widget_battery_name">QuickBuds バッテリー</string>
-    <string name="widget_strip_name">QuickBuds バッテリーストリップ</string>
+    <string name="widget_battery_name">BudLab バッテリー</string>
+    <string name="widget_strip_name">BudLab バッテリーストリップ</string>
     <string name="settings_language_title">言語</string>
     <string name="language_system">システムのデフォルト</string>
 
@@ -412,7 +412,7 @@
     <string name="model_auto">自動</string>
     <string name="model_detected">検出: %1$s</string>
     <string name="model_not_detected">まだ検出されていません</string>
-    <string name="model_soundcore_auto">QuickBuds は Soundcore のモデルを自動で検出します。</string>
+    <string name="model_soundcore_auto">BudLab は Soundcore のモデルを自動で検出します。</string>
     <string name="no_buds_paired">ペアリング済みの OPPO、OnePlus、realme、Soundcore のイヤホンが見つかりません。先に Bluetooth 設定でペアリングしてください。</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">聴覚プロファイル</string>
@@ -491,8 +491,8 @@
     <string name="dual_preferred">優先デバイス</string>
     <string name="dual_preferred_auto">自動</string>
     <string name="dual_preferred_sub">範囲内にあるとき、イヤホンはまずこのデバイスに接続します。</string>
-    <string name="widget_pages_name">QuickBuds バッテリーと操作</string>
-    <string name="widget_controls_name">QuickBuds 操作</string>
+    <string name="widget_pages_name">BudLab バッテリーと操作</string>
+    <string name="widget_controls_name">BudLab 操作</string>
     <string name="widget_settings_title">ウィジェットの設定</string>
     <string name="widget_setup_title">ウィジェットのボタン</string>
     <string name="widget_setup_hint">ボタンを4つまで選べます。ウィジェットにはこの順で表示されます。</string>
@@ -516,7 +516,7 @@
     <string name="problem_sending">送信中…</string>
     <string name="problem_sent">フィードバックを送信しました。ありがとうございます。</string>
     <string name="problem_failed">フィードバックを送信できませんでした。インターネット接続を確認して、もう一度お試しください。</string>
-    <string name="problem_unsupported">QuickBuds が対応するのは OnePlus、OPPO、realme、Soundcore のイヤホンのみです。リストからモデルを選んでください。</string>
+    <string name="problem_unsupported">BudLab が対応するのは OnePlus、OPPO、realme、Soundcore のイヤホンのみです。リストからモデルを選んでください。</string>
     <string name="problem_supported_list">対応イヤホンの一覧を見る</string>
     <string name="problem_log_empty">ログが空です。イヤホンがまだ接続されていません。先にイヤホンを接続してから、フィードバックを送ってください。</string>
     <string name="problem_capture_hint">機能が動かない、または無い場合は、アプリのログだけでは足りません。HeyMelody または realme Link の Bluetooth スヌープログと画面録画を添えて GitHub に issue を作成してください。</string>
@@ -526,9 +526,9 @@
     <string name="capture_ask_open">GitHub で issue を作成</string>
     <string name="test_title">イヤホンをテスト</string>
     <string name="test_sub">各機能を試して結果を送信</string>
-    <string name="test_ask_body">QuickBuds はこのイヤホンでまだ確認されていません。短いテストで動く機能がわかります。「送信」をタップするまで何も送信されません。</string>
+    <string name="test_ask_body">BudLab はこのイヤホンでまだ確認されていません。短いテストで動く機能がわかります。「送信」をタップするまで何も送信されません。</string>
     <string name="test_ask_later">今はしない</string>
-    <string name="test_intro">「開始」でイヤホンを再接続し、ログを消去します。その後、「今すぐ試す」で各機能を開いて試し、ここに戻って記録してください。このテストは QuickBuds がすでにできることだけを確認します。機能の追加や修正には、HeyMelody または realme Link の Bluetooth スヌープログを送ってください。</string>
+    <string name="test_intro">「開始」でイヤホンを再接続し、ログを消去します。その後、「今すぐ試す」で各機能を開いて試し、ここに戻って記録してください。このテストは BudLab がすでにできることだけを確認します。機能の追加や修正には、HeyMelody または realme Link の Bluetooth スヌープログを送ってください。</string>
     <string name="test_start">開始</string>
     <string name="test_restart">もう一度開始</string>
     <string name="test_reconnecting">再接続しています…</string>
@@ -565,10 +565,9 @@
     <string name="test_broken_hint">何が起きましたか？1 行で十分です。</string>
     <string name="test_mark_all">結果を送信するには、すべての機能を記録してください。</string>
     <string name="about_privacy_title">プライバシー</string>
-    <string name="about_privacy_body">QuickBuds は 1 日に 1 回、プラットフォーム、バージョン番号（例: 「Android 5.2.1」）、ランダムなインストール ID を送信し、アクティブなユーザー数を数えます。この ID は端末、アカウント、アドレスのいずれにも結び付かず、アプリはイヤホンのデータを送信しません。レポートにも同じ ID が付き、あなたが送信したときだけ送られます。</string>
     <string name="about_privacy_reset">インストール ID をリセット</string>
     <string name="welcome_title">BudLab へようこそ</string>
-    <string name="welcome_body">数ステップで QuickBuds を設定します。選択はあとで設定から変えられます。</string>
+    <string name="welcome_body">数ステップで BudLab を設定します。選択はあとで設定から変えられます。</string>
     <string name="welcome_done">完了</string>
     <string name="setup_perm_title">権限</string>
     <string name="setup_perm_body">BudLab はイヤホンと通信するために Bluetooth が必要です。Android ではバックグラウンドサービスに通知が必須なので、通知も許可してください。</string>
@@ -594,7 +593,7 @@
     <string name="setup_battery_title">電池の最適化</string>
     <string name="setup_battery_sub">バックグラウンドサービスを動かし続けます</string>
     <string name="setup_widgets_title">ウィジェット</string>
-    <string name="setup_widgets_body">QuickBuds をホーム画面に置きます。ボタンが反応しないときは、ホーム画面を長押ししてウィジェットを開いてください。</string>
+    <string name="setup_widgets_body">BudLab をホーム画面に置きます。ボタンが反応しないときは、ホーム画面を長押ししてウィジェットを開いてください。</string>
     <string name="setup_widgets_add">追加</string>
     <string name="widget_placed_section">ホーム画面上</string>
     <string name="setup_feedback_title">フィードバックとテスト</string>
@@ -604,7 +603,7 @@
     <string name="setup_earbuds_connected">接続済み</string>
     <string name="setup_earbuds_disconnected">未接続</string>
     <string name="setup_ready_title">準備完了</string>
-    <string name="setup_ready_body">イヤホンを接続して QuickBuds を開いてください。ここでの選択はすべて設定に残ります。</string>
+    <string name="setup_ready_body">イヤホンを接続して BudLab を開いてください。ここでの選択はすべて設定に残ります。</string>
     <string name="settings_issues_title">既知の問題</string>
     <string name="settings_issues_sub">イヤホンとスマートフォンの制限</string>
     <string name="issues_none">お使いのイヤホンとスマートフォンに既知の問題はありません。</string>
@@ -623,16 +622,16 @@
     <string name="issue_samsung_codec_body">Samsung のスマートフォンは Bluetooth 設定にコーデックの選択を表示しません。高音質オーディオが働かないことがあります。</string>
     <string name="issue_hires_spatial_title">高音質オーディオと3Dオーディオ</string>
     <string name="issue_hires_spatial_body">イヤホンはどちらか一方だけを使います。一方をオンにすると、もう一方はオフになります。</string>
-    <string name="setup_issues_body">設定にイヤホンとスマートフォンの制限を一覧で表示します。お使いのモデルに該当がある場合、QuickBuds は一度だけ知らせます。</string>
+    <string name="setup_issues_body">設定にイヤホンとスマートフォンの制限を一覧で表示します。お使いのモデルに該当がある場合、BudLab は一度だけ知らせます。</string>
     <string name="reply_title">開発者からの返信</string>
     <string name="about_discord_desc">Discordで開発者とチャット</string>
     <string name="about_privacy_reply">このIDにより、開発者は送信されたレポートに返信できます。返信は1日1回の集計と一緒に届きます。</string>
     <string name="issue_oneplus_title">システムが接続をブロックすることがあります</string>
-    <string name="oneplus_hint">OnePlus、OPPO、realme のスマートフォンでは、システムのイヤホン設定がイヤホンのリンクを保持し、QuickBuds をブロックすることがあります。QuickBuds が接続しない場合は、設定 › Bluetooth › イヤホンでイヤホン設定を使用してください。</string>
+    <string name="oneplus_hint">OnePlus、OPPO、realme のスマートフォンでは、システムのイヤホン設定がイヤホンのリンクを保持し、BudLab をブロックすることがあります。BudLab が接続しない場合は、設定 › Bluetooth › イヤホンでイヤホン設定を使用してください。</string>
     <string name="connect_try_failed">接続できませんでした（%1$d/%2$d 回目）</string>
     <string name="connect_gave_up">%1$d 回試しても接続できませんでした。もう一度試すには「接続」をタップしてください。</string>
     <string name="connect_held_by_other">別のデバイスまたはアプリがイヤホンを使用中です。そちらで切断するかアプリを閉じてから、「接続」をタップしてください。</string>
-    <string name="tray_open">QuickBudsを開く</string>
+    <string name="tray_open">BudLabを開く</string>
     <string name="tray_quit">終了</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">ブライト</string>
@@ -661,10 +660,10 @@
     <string name="notif_buttons_sub">通知に最大3つのボタン</string>
     <string name="notif_buttons_hint">ボタンを最大3つ選んでください。通知はこの順に表示します。</string>
     <string name="setup_notif_title">通知</string>
-    <string name="setup_notif_body">QuickBuds が接続を保つ間、Android にはこの通知が必要です。バッテリー、ステータスバーのチップ、最大3つのボタンを表示できます。</string>
+    <string name="setup_notif_body">BudLab が接続を保つ間、Android にはこの通知が必要です。バッテリー、ステータスバーのチップ、最大3つのボタンを表示できます。</string>
     <string name="setup_tiles_title">クイック設定タイル</string>
-    <string name="setup_tiles_body">クイックパネルに QuickBuds のタイルを追加します。タップで設定を切り替えます。ノイズコントロールを長押しすると任意のモードを選べます。</string>
-    <string name="setup_tiles_old">2回下にスワイプし、鉛筆をタップして、QuickBuds のタイルをパネルにドラッグします。</string>
+    <string name="setup_tiles_body">クイックパネルに BudLab のタイルを追加します。タップで設定を切り替えます。ノイズコントロールを長押しすると任意のモードを選べます。</string>
+    <string name="setup_tiles_old">2回下にスワイプし、鉛筆をタップして、BudLab のタイルをパネルにドラッグします。</string>
     <string name="setup_tiles_added">追加済み</string>
     <string name="setup_tiles_remove">タイルを削除するには、2回下にスワイプし、鉛筆をタップして、タイルをパネルの外にドラッグします。</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -909,4 +908,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>

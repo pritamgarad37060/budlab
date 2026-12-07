@@ -402,8 +402,8 @@
     <string name="widget_mode_anc_high">ANC ridicat</string>
     <string name="widget_mode_anc_smart">ANC inteligent</string>
     <string name="widget_low_latency">Latență redusă</string>
-    <string name="widget_battery_name">QuickBuds baterie</string>
-    <string name="widget_strip_name">Bandă baterie QuickBuds</string>
+    <string name="widget_battery_name">BudLab baterie</string>
+    <string name="widget_strip_name">Bandă baterie BudLab</string>
     <string name="settings_language_title">Limbă</string>
     <string name="language_system">Implicit sistem</string>
 
@@ -412,7 +412,7 @@
     <string name="model_auto">Automat</string>
     <string name="model_detected">Detectat: %1$s</string>
     <string name="model_not_detected">Nedetectat încă</string>
-    <string name="model_soundcore_auto">QuickBuds găsește singur modelul Soundcore.</string>
+    <string name="model_soundcore_auto">BudLab găsește singur modelul Soundcore.</string>
     <string name="no_buds_paired">Nu s-au găsit căști OPPO, OnePlus, realme sau Soundcore asociate. Asociază-le mai întâi din setările Bluetooth.</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">Profil auditiv</string>
@@ -491,8 +491,8 @@
     <string name="dual_preferred">Dispozitiv preferat</string>
     <string name="dual_preferred_auto">Automat</string>
     <string name="dual_preferred_sub">Când este în raza de acțiune, căștile se conectează mai întâi la el.</string>
-    <string name="widget_pages_name">QuickBuds baterie și comenzi</string>
-    <string name="widget_controls_name">QuickBuds comenzi</string>
+    <string name="widget_pages_name">BudLab baterie și comenzi</string>
+    <string name="widget_controls_name">BudLab comenzi</string>
     <string name="widget_settings_title">Setările widgetului</string>
     <string name="widget_setup_title">Butoanele widgetului</string>
     <string name="widget_setup_hint">Alege până la 4 butoane. Widgetul le arată în această ordine.</string>
@@ -516,7 +516,7 @@
     <string name="problem_sending">Se trimite…</string>
     <string name="problem_sent">Feedback trimis. Mulțumim!</string>
     <string name="problem_failed">Feedbackul nu a putut fi trimis. Verifică conexiunea la internet și încearcă din nou.</string>
-    <string name="problem_unsupported">QuickBuds acceptă doar căștile OnePlus, OPPO, realme și Soundcore. Alege modelul tău din listă.</string>
+    <string name="problem_unsupported">BudLab acceptă doar căștile OnePlus, OPPO, realme și Soundcore. Alege modelul tău din listă.</string>
     <string name="problem_supported_list">Vezi toate căștile acceptate</string>
     <string name="problem_log_empty">Jurnalul e gol: căștile nu s-au conectat încă. Conectează-le mai întâi, apoi trimite feedback.</string>
     <string name="problem_capture_hint">O funcție nu merge sau lipsește? Jurnalul aplicației nu ajunge. Deschide un issue pe GitHub cu un jurnal snoop Bluetooth din HeyMelody sau realme Link și o înregistrare a ecranului.</string>
@@ -526,9 +526,9 @@
     <string name="capture_ask_open">Deschide un issue pe GitHub</string>
     <string name="test_title">Testează căștile</string>
     <string name="test_sub">Încearcă fiecare funcție și trimite rezultatul</string>
-    <string name="test_ask_body">QuickBuds nu este încă confirmat pe aceste căști. Un test scurt arată ce funcționează. Nu se trimite nimic până nu atingi Trimite.</string>
+    <string name="test_ask_body">BudLab nu este încă confirmat pe aceste căști. Un test scurt arată ce funcționează. Nu se trimite nimic până nu atingi Trimite.</string>
     <string name="test_ask_later">Nu acum</string>
-    <string name="test_intro">Start reconectează căștile și golește jurnalul. Apoi apasă Încearcă acum pentru a deschide fiecare funcție, încearcă-o, revino aici și marcheaz-o. Acest test verifică doar ce face deja QuickBuds. Pentru a adăuga sau repara o funcție, trimite un jurnal snoop Bluetooth din HeyMelody sau realme Link.</string>
+    <string name="test_intro">Start reconectează căștile și golește jurnalul. Apoi apasă Încearcă acum pentru a deschide fiecare funcție, încearcă-o, revino aici și marcheaz-o. Acest test verifică doar ce face deja BudLab. Pentru a adăuga sau repara o funcție, trimite un jurnal snoop Bluetooth din HeyMelody sau realme Link.</string>
     <string name="test_start">Start</string>
     <string name="test_restart">Începe din nou</string>
     <string name="test_reconnecting">Se reconectează…</string>
@@ -565,10 +565,9 @@
     <string name="test_broken_hint">Ce s-a întâmplat? Un rând este suficient.</string>
     <string name="test_mark_all">Marchează fiecare funcție ca să trimiți rezultatul.</string>
     <string name="about_privacy_title">Confidențialitate</string>
-    <string name="about_privacy_body">O dată pe zi QuickBuds trimite platforma, numărul versiunii (de exemplu „Android 5.2.1”) și un ID de instalare aleatoriu pentru a număra utilizatorii activi. ID-ul nu este legat de niciun dispozitiv, cont sau adresă, iar aplicația nu trimite date despre căști. Rapoartele poartă același ID și se trimit doar când le trimiți tu.</string>
     <string name="about_privacy_reset">Resetează ID-ul de instalare</string>
     <string name="welcome_title">Bun venit în BudLab</string>
-    <string name="welcome_body">Câțiva pași configurează QuickBuds. Poți schimba fiecare alegere mai târziu în Setări.</string>
+    <string name="welcome_body">Câțiva pași configurează BudLab. Poți schimba fiecare alegere mai târziu în Setări.</string>
     <string name="welcome_done">Gata</string>
     <string name="setup_perm_title">Permisiuni</string>
     <string name="setup_perm_body">BudLab are nevoie de Bluetooth ca să comunice cu căștile tale. Android cere o notificare pentru serviciul din fundal, așa că permite și Notificările.</string>
@@ -594,7 +593,7 @@
     <string name="setup_battery_title">Optimizarea bateriei</string>
     <string name="setup_battery_sub">Lasă serviciul din fundal să ruleze în continuare</string>
     <string name="setup_widgets_title">Widgeturi</string>
-    <string name="setup_widgets_body">Pune QuickBuds pe ecranul principal. Dacă un buton nu face nimic, ține apăsat pe ecranul principal și deschide Widgeturi.</string>
+    <string name="setup_widgets_body">Pune BudLab pe ecranul principal. Dacă un buton nu face nimic, ține apăsat pe ecranul principal și deschide Widgeturi.</string>
     <string name="setup_widgets_add">Adaugă</string>
     <string name="widget_placed_section">Pe ecranul de pornire</string>
     <string name="setup_feedback_title">Feedback și teste</string>
@@ -604,7 +603,7 @@
     <string name="setup_earbuds_connected">Conectat</string>
     <string name="setup_earbuds_disconnected">Neconectat</string>
     <string name="setup_ready_title">Totul e gata</string>
-    <string name="setup_ready_body">Conectează căștile și deschide QuickBuds. Fiecare alegere rămâne în Setări.</string>
+    <string name="setup_ready_body">Conectează căștile și deschide BudLab. Fiecare alegere rămâne în Setări.</string>
     <string name="settings_issues_title">Probleme cunoscute</string>
     <string name="settings_issues_sub">Limitele căștilor și ale telefonului tău</string>
     <string name="issues_none">Nu există probleme cunoscute pentru căștile și telefonul tău.</string>
@@ -623,16 +622,16 @@
     <string name="issue_samsung_codec_body">Telefoanele Samsung nu arată alegerea codecului în setările Bluetooth. Sunetul de înaltă calitate poate să nu facă nimic.</string>
     <string name="issue_hires_spatial_title">Sunet de înaltă calitate și sunet 3D</string>
     <string name="issue_hires_spatial_body">Căștile folosesc doar unul dintre ele. Pornirea unuia îl oprește pe celălalt.</string>
-    <string name="setup_issues_body">Setările enumeră limitele căștilor și ale telefonului tău. QuickBuds te anunță și o dată dacă modelul tău are vreuna.</string>
+    <string name="setup_issues_body">Setările enumeră limitele căștilor și ale telefonului tău. BudLab te anunță și o dată dacă modelul tău are vreuna.</string>
     <string name="reply_title">Răspunsul dezvoltatorului</string>
     <string name="about_discord_desc">Discută cu dezvoltatorul pe Discord</string>
     <string name="about_privacy_reply">ID-ul permite dezvoltatorului să răspundă și la un raport trimis de tine. Răspunsul vine odată cu numărătoarea zilnică.</string>
     <string name="issue_oneplus_title">Sistemul poate bloca conexiunea</string>
-    <string name="oneplus_hint">Pe telefoanele OnePlus, OPPO și realme, setările earbuds ale sistemului pot ține legătura earbuds-urilor și pot bloca QuickBuds. Dacă QuickBuds nu se conectează, folosește setările earbuds în Setări › Bluetooth › earbuds-urile tale.</string>
+    <string name="oneplus_hint">Pe telefoanele OnePlus, OPPO și realme, setările earbuds ale sistemului pot ține legătura earbuds-urilor și pot bloca BudLab. Dacă BudLab nu se conectează, folosește setările earbuds în Setări › Bluetooth › earbuds-urile tale.</string>
     <string name="connect_try_failed">Conectarea a eșuat (încercarea %1$d din %2$d)</string>
     <string name="connect_gave_up">Conectarea a eșuat după %1$d încercări. Atinge Conectare pentru a încerca din nou.</string>
     <string name="connect_held_by_other">Alt dispozitiv sau altă aplicație folosește căștile. Deconectează-le acolo sau închide aplicația, apoi atinge Conectare.</string>
-    <string name="tray_open">Deschide QuickBuds</string>
+    <string name="tray_open">Deschide BudLab</string>
     <string name="tray_quit">Ieșire</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">Strălucitor</string>
@@ -661,10 +660,10 @@
     <string name="notif_buttons_sub">Până la 3 butoane în notificare</string>
     <string name="notif_buttons_hint">Alege până la 3 butoane. Notificarea le arată în această ordine.</string>
     <string name="setup_notif_title">Notificarea</string>
-    <string name="setup_notif_body">Android cere această notificare cât timp QuickBuds ține conexiunea. Poate arăta bateria, un cip în bara de stare și până la 3 butoane.</string>
+    <string name="setup_notif_body">Android cere această notificare cât timp BudLab ține conexiunea. Poate arăta bateria, un cip în bara de stare și până la 3 butoane.</string>
     <string name="setup_tiles_title">Plăci Setări rapide</string>
-    <string name="setup_tiles_body">Adaugă plăcile QuickBuds în panoul rapid. O atingere schimbă setarea. Ține apăsat Controlul zgomotului pentru a alege un mod.</string>
-    <string name="setup_tiles_old">Glisează în jos de două ori, atinge creionul, apoi trage plăcile QuickBuds în panou.</string>
+    <string name="setup_tiles_body">Adaugă plăcile BudLab în panoul rapid. O atingere schimbă setarea. Ține apăsat Controlul zgomotului pentru a alege un mod.</string>
+    <string name="setup_tiles_old">Glisează în jos de două ori, atinge creionul, apoi trage plăcile BudLab în panou.</string>
     <string name="setup_tiles_added">Adăugat</string>
     <string name="setup_tiles_remove">Pentru a elimina o placă, glisează în jos de două ori, atinge creionul, apoi trage placa în afara panoului.</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -909,4 +908,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>

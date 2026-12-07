@@ -402,8 +402,8 @@
     <string name="widget_mode_anc_high">ANC élevé</string>
     <string name="widget_mode_anc_smart">ANC intelligent</string>
     <string name="widget_low_latency">Faible latence</string>
-    <string name="widget_battery_name">QuickBuds batterie</string>
-    <string name="widget_strip_name">Bandeau batterie QuickBuds</string>
+    <string name="widget_battery_name">BudLab batterie</string>
+    <string name="widget_strip_name">Bandeau batterie BudLab</string>
     <string name="settings_language_title">Langue</string>
     <string name="language_system">Langue du système</string>
 
@@ -412,7 +412,7 @@
     <string name="model_auto">Automatique</string>
     <string name="model_detected">Détecté : %1$s</string>
     <string name="model_not_detected">Pas encore détecté</string>
-    <string name="model_soundcore_auto">QuickBuds trouve seul le modèle Soundcore.</string>
+    <string name="model_soundcore_auto">BudLab trouve seul le modèle Soundcore.</string>
     <string name="no_buds_paired">Aucun écouteur OPPO, OnePlus, realme ou Soundcore associé. Associez-les d\'abord dans les paramètres Bluetooth.</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">Profil auditif</string>
@@ -491,8 +491,8 @@
     <string name="dual_preferred">Appareil préféré</string>
     <string name="dual_preferred_auto">Automatique</string>
     <string name="dual_preferred_sub">Quand il est à portée, les écouteurs s\'y connectent en premier.</string>
-    <string name="widget_pages_name">QuickBuds batterie et commandes</string>
-    <string name="widget_controls_name">QuickBuds commandes</string>
+    <string name="widget_pages_name">BudLab batterie et commandes</string>
+    <string name="widget_controls_name">BudLab commandes</string>
     <string name="widget_settings_title">Paramètres du widget</string>
     <string name="widget_setup_title">Boutons du widget</string>
     <string name="widget_setup_hint">Choisissez jusqu\'à 4 boutons. Le widget les affiche dans cet ordre.</string>
@@ -516,7 +516,7 @@
     <string name="problem_sending">Envoi…</string>
     <string name="problem_sent">Commentaires envoyés. Merci !</string>
     <string name="problem_failed">Impossible d’envoyer les commentaires. Vérifiez la connexion internet et réessayez.</string>
-    <string name="problem_unsupported">QuickBuds prend en charge uniquement les écouteurs OnePlus, OPPO, realme et Soundcore. Choisissez votre modèle dans la liste.</string>
+    <string name="problem_unsupported">BudLab prend en charge uniquement les écouteurs OnePlus, OPPO, realme et Soundcore. Choisissez votre modèle dans la liste.</string>
     <string name="problem_supported_list">Voir tous les écouteurs pris en charge</string>
     <string name="problem_log_empty">Le journal est vide : vos écouteurs ne se sont pas encore connectés. Connectez-les d’abord, puis envoyez vos commentaires.</string>
     <string name="problem_capture_hint">Une fonction ne marche pas ou manque ? Le journal de l\'app ne suffit pas. Ouvrez une issue GitHub avec un journal snoop Bluetooth de HeyMelody ou realme Link et un enregistrement d\'écran.</string>
@@ -526,9 +526,9 @@
     <string name="capture_ask_open">Ouvrir une issue GitHub</string>
     <string name="test_title">Tester mes écouteurs</string>
     <string name="test_sub">Essayez chaque fonction et envoyez le résultat</string>
-    <string name="test_ask_body">QuickBuds n\'est pas encore confirmé sur ces écouteurs. Un court test montre ce qui fonctionne. Rien n\'est envoyé avant que vous touchiez Envoyer.</string>
+    <string name="test_ask_body">BudLab n\'est pas encore confirmé sur ces écouteurs. Un court test montre ce qui fonctionne. Rien n\'est envoyé avant que vous touchiez Envoyer.</string>
     <string name="test_ask_later">Pas maintenant</string>
-    <string name="test_intro">Démarrer reconnecte les écouteurs et efface le journal. Ouvrez ensuite chaque fonction avec « Essayer », essayez-la, revenez ici et notez-la. Ce test vérifie seulement ce que QuickBuds fait déjà. Pour ajouter ou corriger une fonction, envoyez un journal snoop Bluetooth de HeyMelody ou realme Link.</string>
+    <string name="test_intro">Démarrer reconnecte les écouteurs et efface le journal. Ouvrez ensuite chaque fonction avec « Essayer », essayez-la, revenez ici et notez-la. Ce test vérifie seulement ce que BudLab fait déjà. Pour ajouter ou corriger une fonction, envoyez un journal snoop Bluetooth de HeyMelody ou realme Link.</string>
     <string name="test_start">Démarrer</string>
     <string name="test_restart">Recommencer</string>
     <string name="test_reconnecting">Reconnexion…</string>
@@ -565,10 +565,9 @@
     <string name="test_broken_hint">Que s\'est-il passé ? Une ligne suffit.</string>
     <string name="test_mark_all">Notez chaque fonction pour envoyer le résultat.</string>
     <string name="about_privacy_title">Confidentialité</string>
-    <string name="about_privacy_body">Une fois par jour, QuickBuds envoie sa plateforme, son numéro de version (par exemple « Android 5.2.1 ») et un identifiant d’installation aléatoire pour compter les utilisateurs actifs. L’identifiant n’est lié à aucun appareil, compte ni adresse, et l’appli n’envoie aucune donnée des écouteurs. Les rapports portent le même identifiant et ne partent que lorsque vous les envoyez.</string>
     <string name="about_privacy_reset">Réinitialiser l’identifiant d’installation</string>
     <string name="welcome_title">Bienvenue dans BudLab</string>
-    <string name="welcome_body">Quelques étapes configurent QuickBuds. Vous pouvez modifier chaque choix plus tard dans les Réglages.</string>
+    <string name="welcome_body">Quelques étapes configurent BudLab. Vous pouvez modifier chaque choix plus tard dans les Réglages.</string>
     <string name="welcome_done">Terminé</string>
     <string name="setup_perm_title">Autorisations</string>
     <string name="setup_perm_body">BudLab a besoin du Bluetooth pour parler à vos écouteurs. Android exige une notification pour le service en arrière-plan, alors autorisez aussi les Notifications.</string>
@@ -594,7 +593,7 @@
     <string name="setup_battery_title">Optimisation de la batterie</string>
     <string name="setup_battery_sub">Laisse le service en arrière-plan continuer à tourner</string>
     <string name="setup_widgets_title">Widgets</string>
-    <string name="setup_widgets_body">Placez QuickBuds sur votre écran d’accueil. Si un bouton ne fait rien, appuyez longuement sur l’écran d’accueil et ouvrez Widgets.</string>
+    <string name="setup_widgets_body">Placez BudLab sur votre écran d’accueil. Si un bouton ne fait rien, appuyez longuement sur l’écran d’accueil et ouvrez Widgets.</string>
     <string name="setup_widgets_add">Ajouter</string>
     <string name="widget_placed_section">Sur l\'écran d\'accueil</string>
     <string name="setup_feedback_title">Commentaires et tests</string>
@@ -604,7 +603,7 @@
     <string name="setup_earbuds_connected">Connecté</string>
     <string name="setup_earbuds_disconnected">Non connecté</string>
     <string name="setup_ready_title">Tout est prêt</string>
-    <string name="setup_ready_body">Connectez vos écouteurs et ouvrez QuickBuds. Chaque choix reste dans les Réglages.</string>
+    <string name="setup_ready_body">Connectez vos écouteurs et ouvrez BudLab. Chaque choix reste dans les Réglages.</string>
     <string name="settings_issues_title">Problèmes connus</string>
     <string name="settings_issues_sub">Limites de vos écouteurs et de votre téléphone</string>
     <string name="issues_none">Aucun problème connu pour vos écouteurs et votre téléphone.</string>
@@ -623,16 +622,16 @@
     <string name="issue_samsung_codec_body">Les téléphones Samsung n’affichent pas le choix du codec dans les réglages Bluetooth. L’audio haute qualité peut ne rien faire.</string>
     <string name="issue_hires_spatial_title">Audio haute qualité et audio 3D</string>
     <string name="issue_hires_spatial_body">Les écouteurs n’utilisent qu’un des deux. Activer l’un désactive l’autre.</string>
-    <string name="setup_issues_body">Les Réglages listent les limites de vos écouteurs et de votre téléphone. QuickBuds vous prévient aussi une fois si votre modèle en a.</string>
+    <string name="setup_issues_body">Les Réglages listent les limites de vos écouteurs et de votre téléphone. BudLab vous prévient aussi une fois si votre modèle en a.</string>
     <string name="reply_title">Réponse du développeur</string>
     <string name="about_discord_desc">Discuter avec le développeur sur Discord</string>
     <string name="about_privacy_reply">L’ID permet aussi au développeur de répondre à un rapport que vous avez envoyé. La réponse arrive avec le comptage quotidien.</string>
     <string name="issue_oneplus_title">Le système peut bloquer la connexion</string>
-    <string name="oneplus_hint">Sur les téléphones OnePlus, OPPO et realme, les réglages des écouteurs du système peuvent retenir la liaison des écouteurs et bloquer QuickBuds. Si QuickBuds ne se connecte pas, utilisez les réglages des écouteurs dans Paramètres › Bluetooth › vos écouteurs.</string>
+    <string name="oneplus_hint">Sur les téléphones OnePlus, OPPO et realme, les réglages des écouteurs du système peuvent retenir la liaison des écouteurs et bloquer BudLab. Si BudLab ne se connecte pas, utilisez les réglages des écouteurs dans Paramètres › Bluetooth › vos écouteurs.</string>
     <string name="connect_try_failed">Connexion impossible (essai %1$d sur %2$d)</string>
     <string name="connect_gave_up">Connexion impossible après %1$d essais. Touchez Connecter pour réessayer.</string>
     <string name="connect_held_by_other">Un autre appareil ou une autre appli utilise les écouteurs. Déconnectez-les là-bas ou fermez l\'appli, puis touchez Connecter.</string>
-    <string name="tray_open">Ouvrir QuickBuds</string>
+    <string name="tray_open">Ouvrir BudLab</string>
     <string name="tray_quit">Quitter</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">Brillant</string>
@@ -661,10 +660,10 @@
     <string name="notif_buttons_sub">Jusqu’à 3 boutons dans la notification</string>
     <string name="notif_buttons_hint">Choisissez jusqu’à 3 boutons. La notification les affiche dans cet ordre.</string>
     <string name="setup_notif_title">La notification</string>
-    <string name="setup_notif_body">Android exige cette notification tant que QuickBuds garde la connexion. Elle peut afficher la batterie, une puce dans la barre d’état et jusqu’à 3 boutons.</string>
+    <string name="setup_notif_body">Android exige cette notification tant que BudLab garde la connexion. Elle peut afficher la batterie, une puce dans la barre d’état et jusqu’à 3 boutons.</string>
     <string name="setup_tiles_title">Vignettes des réglages rapides</string>
-    <string name="setup_tiles_body">Ajoutez les vignettes QuickBuds au panneau rapide. Un appui change le réglage. Maintenez Contrôle du bruit pour choisir un mode.</string>
-    <string name="setup_tiles_old">Balayez deux fois vers le bas, touchez le crayon, puis faites glisser les vignettes QuickBuds dans le panneau.</string>
+    <string name="setup_tiles_body">Ajoutez les vignettes BudLab au panneau rapide. Un appui change le réglage. Maintenez Contrôle du bruit pour choisir un mode.</string>
+    <string name="setup_tiles_old">Balayez deux fois vers le bas, touchez le crayon, puis faites glisser les vignettes BudLab dans le panneau.</string>
     <string name="setup_tiles_added">Ajoutée</string>
     <string name="setup_tiles_remove">Pour retirer une vignette, balayez deux fois vers le bas, touchez le crayon, puis faites glisser la vignette hors du panneau.</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -909,4 +908,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>

@@ -402,8 +402,8 @@
     <string name="widget_mode_anc_high">ANC magas</string>
     <string name="widget_mode_anc_smart">ANC intelligens</string>
     <string name="widget_low_latency">Alacsony késleltetés</string>
-    <string name="widget_battery_name">QuickBuds akkumulátor</string>
-    <string name="widget_strip_name">QuickBuds akkumulátorsáv</string>
+    <string name="widget_battery_name">BudLab akkumulátor</string>
+    <string name="widget_strip_name">BudLab akkumulátorsáv</string>
     <string name="settings_language_title">Nyelv</string>
     <string name="language_system">Rendszer alapértelmezése</string>
 
@@ -412,7 +412,7 @@
     <string name="model_auto">Automatikus</string>
     <string name="model_detected">Felismerve: %1$s</string>
     <string name="model_not_detected">Még nincs felismerve</string>
-    <string name="model_soundcore_auto">A QuickBuds magától felismeri a Soundcore modellt.</string>
+    <string name="model_soundcore_auto">A BudLab magától felismeri a Soundcore modellt.</string>
     <string name="no_buds_paired">Nem található párosított OPPO, OnePlus, realme vagy Soundcore fülhallgató. Először párosítsd a Bluetooth-beállításokban.</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">Hallásprofil</string>
@@ -491,8 +491,8 @@
     <string name="dual_preferred">Előnyben részesített eszköz</string>
     <string name="dual_preferred_auto">Automatikus</string>
     <string name="dual_preferred_sub">Ha hatótávon belül van, a fülhallgató először ehhez csatlakozik.</string>
-    <string name="widget_pages_name">QuickBuds akkumulátor és vezérlők</string>
-    <string name="widget_controls_name">QuickBuds vezérlők</string>
+    <string name="widget_pages_name">BudLab akkumulátor és vezérlők</string>
+    <string name="widget_controls_name">BudLab vezérlők</string>
     <string name="widget_settings_title">Modul beállításai</string>
     <string name="widget_setup_title">Widget gombjai</string>
     <string name="widget_setup_hint">Válasszon legfeljebb 4 gombot. A widget ebben a sorrendben mutatja őket.</string>
@@ -516,7 +516,7 @@
     <string name="problem_sending">Küldés…</string>
     <string name="problem_sent">A visszajelzés elment. Köszönjük!</string>
     <string name="problem_failed">A visszajelzést nem sikerült elküldeni. Ellenőrizd az internetkapcsolatot, és próbáld újra.</string>
-    <string name="problem_unsupported">A QuickBuds csak OnePlus, OPPO, realme és Soundcore fülhallgatókat támogat. Válaszd ki a modelledet a listából.</string>
+    <string name="problem_unsupported">A BudLab csak OnePlus, OPPO, realme és Soundcore fülhallgatókat támogat. Válaszd ki a modelledet a listából.</string>
     <string name="problem_supported_list">Az összes támogatott fülhallgató</string>
     <string name="problem_log_empty">A napló üres: a fülhallgatód még nem csatlakozott. Előbb csatlakoztasd, utána küldd el a visszajelzést.</string>
     <string name="problem_capture_hint">Egy funkció nem működik vagy hiányzik? Az alkalmazás naplója nem elég. Nyiss egy GitHub issue-t a HeyMelody vagy a realme Link Bluetooth snoop naplójával és egy képernyőfelvétellel.</string>
@@ -526,9 +526,9 @@
     <string name="capture_ask_open">GitHub issue nyitása</string>
     <string name="test_title">Fülhallgató tesztelése</string>
     <string name="test_sub">Próbálj ki minden funkciót, és küldd el az eredményt</string>
-    <string name="test_ask_body">A QuickBuds még nincs megerősítve ezen a fülhallgatón. Egy rövid teszt megmutatja, mi működik. Semmi nem megy el, amíg nem koppintasz a Küldés gombra.</string>
+    <string name="test_ask_body">A BudLab még nincs megerősítve ezen a fülhallgatón. Egy rövid teszt megmutatja, mi működik. Semmi nem megy el, amíg nem koppintasz a Küldés gombra.</string>
     <string name="test_ask_later">Most nem</string>
-    <string name="test_intro">A Start újracsatlakoztatja a fülhallgatót, és törli a naplót. Ezután nyisd meg az egyes funkciókat a Kipróbálom gombbal, próbáld ki, gyere vissza, és jelöld meg. Ez a teszt csak azt ellenőrzi, amit a QuickBuds már tud. Egy funkció hozzáadásához vagy javításához küldj Bluetooth snoop naplót a HeyMelodyból vagy a realme Linkből.</string>
+    <string name="test_intro">A Start újracsatlakoztatja a fülhallgatót, és törli a naplót. Ezután nyisd meg az egyes funkciókat a Kipróbálom gombbal, próbáld ki, gyere vissza, és jelöld meg. Ez a teszt csak azt ellenőrzi, amit a BudLab már tud. Egy funkció hozzáadásához vagy javításához küldj Bluetooth snoop naplót a HeyMelodyból vagy a realme Linkből.</string>
     <string name="test_start">Start</string>
     <string name="test_restart">Újrakezdés</string>
     <string name="test_reconnecting">Újracsatlakozás…</string>
@@ -565,10 +565,9 @@
     <string name="test_broken_hint">Mi történt? Egy sor elég.</string>
     <string name="test_mark_all">Jelölj meg minden funkciót az eredmény elküldéséhez.</string>
     <string name="about_privacy_title">Adatvédelem</string>
-    <string name="about_privacy_body">A QuickBuds naponta egyszer elküldi a platformját, a verziószámát (például „Android 5.2.1”) és egy véletlenszerű telepítési azonosítót az aktív felhasználók megszámlálásához. Az azonosító nem kötődik eszközhöz, fiókhoz vagy címhez, és az alkalmazás nem küld fülhallgatóadatot. A jelentések ugyanazt az azonosítót viszik, és csak akkor mennek el, ha te elküldöd őket.</string>
     <string name="about_privacy_reset">Telepítési azonosító visszaállítása</string>
     <string name="welcome_title">Üdvözöl a BudLab</string>
-    <string name="welcome_body">Néhány lépésben beállítható a QuickBuds. Minden döntést később módosíthatsz a Beállításokban.</string>
+    <string name="welcome_body">Néhány lépésben beállítható a BudLab. Minden döntést később módosíthatsz a Beállításokban.</string>
     <string name="welcome_done">Kész</string>
     <string name="setup_perm_title">Engedélyek</string>
     <string name="setup_perm_body">A BudLabnak Bluetooth kell a fülhallgatóval való beszélgetéshez. Az Android értesítést követel a háttérszolgáltatáshoz, ezért az Értesítéseket is engedélyezd.</string>
@@ -594,7 +593,7 @@
     <string name="setup_battery_title">Akkumulátor-optimalizálás</string>
     <string name="setup_battery_sub">Engedi, hogy a háttérszolgáltatás tovább fusson</string>
     <string name="setup_widgets_title">Widgetek</string>
-    <string name="setup_widgets_body">Tedd a QuickBudsot a kezdőképernyőre. Ha egy gomb nem csinál semmit, nyomd hosszan a kezdőképernyőt, és nyisd meg a Widgeteket.</string>
+    <string name="setup_widgets_body">Tedd a BudLabot a kezdőképernyőre. Ha egy gomb nem csinál semmit, nyomd hosszan a kezdőképernyőt, és nyisd meg a Widgeteket.</string>
     <string name="setup_widgets_add">Hozzáadás</string>
     <string name="widget_placed_section">A kezdőképernyőn</string>
     <string name="setup_feedback_title">Visszajelzés és tesztek</string>
@@ -604,7 +603,7 @@
     <string name="setup_earbuds_connected">Csatlakoztatva</string>
     <string name="setup_earbuds_disconnected">Nincs csatlakoztatva</string>
     <string name="setup_ready_title">Minden kész</string>
-    <string name="setup_ready_body">Csatlakoztasd a fülhallgatót, és nyisd meg a QuickBudsot. Minden választás a Beállításokban marad.</string>
+    <string name="setup_ready_body">Csatlakoztasd a fülhallgatót, és nyisd meg a BudLabot. Minden választás a Beállításokban marad.</string>
     <string name="settings_issues_title">Ismert problémák</string>
     <string name="settings_issues_sub">A fülhallgató és a telefon korlátai</string>
     <string name="issues_none">Nincs ismert probléma a fülhallgatóval és a telefonnal.</string>
@@ -623,16 +622,16 @@
     <string name="issue_samsung_codec_body">A Samsung telefonok nem mutatják a kodekválasztást a Bluetooth-beállításokban. A kiváló minőségű hang lehet, hogy nem csinál semmit.</string>
     <string name="issue_hires_spatial_title">Kiváló minőségű hang és 3D hang</string>
     <string name="issue_hires_spatial_body">A fülhallgató csak az egyiket használja. Az egyik bekapcsolása kikapcsolja a másikat.</string>
-    <string name="setup_issues_body">A Beállítások felsorolják a fülhallgató és a telefon korlátait. A QuickBuds egyszer szól is, ha a modelledben van ilyen.</string>
+    <string name="setup_issues_body">A Beállítások felsorolják a fülhallgató és a telefon korlátait. A BudLab egyszer szól is, ha a modelledben van ilyen.</string>
     <string name="reply_title">A fejlesztő válasza</string>
     <string name="about_discord_desc">Csevegj a fejlesztővel a Discordon</string>
     <string name="about_privacy_reply">Az azonosító lehetővé teszi, hogy a fejlesztő válaszoljon az elküldött jelentésedre. A válasz a napi számlálással érkezik.</string>
     <string name="issue_oneplus_title">A rendszer blokkolhatja a kapcsolatot</string>
-    <string name="oneplus_hint">OnePlus, OPPO és realme telefonokon a rendszer fülhallgató-beállításai tarthatják a fülhallgató kapcsolatát, és blokkolhatják a QuickBudsot. Ha a QuickBuds nem csatlakozik, használja a fülhallgató-beállításokat a Beállítások › Bluetooth › fülhallgatók menüben.</string>
+    <string name="oneplus_hint">OnePlus, OPPO és realme telefonokon a rendszer fülhallgató-beállításai tarthatják a fülhallgató kapcsolatát, és blokkolhatják a BudLabot. Ha a BudLab nem csatlakozik, használja a fülhallgató-beállításokat a Beállítások › Bluetooth › fülhallgatók menüben.</string>
     <string name="connect_try_failed">Nem sikerült csatlakozni (%1$d./%2$d próbálkozás)</string>
     <string name="connect_gave_up">%1$d próbálkozás után sem sikerült csatlakozni. Koppints a Csatlakozás gombra az újrapróbáláshoz.</string>
     <string name="connect_held_by_other">Egy másik eszköz vagy alkalmazás használja a fülhallgatót. Válassza le ott, vagy zárja be az alkalmazást, majd koppintson a Csatlakozás gombra.</string>
-    <string name="tray_open">QuickBuds megnyitása</string>
+    <string name="tray_open">BudLab megnyitása</string>
     <string name="tray_quit">Kilépés</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">Fényes</string>
@@ -661,10 +660,10 @@
     <string name="notif_buttons_sub">Legfeljebb 3 gomb az értesítésben</string>
     <string name="notif_buttons_hint">Válassz legfeljebb 3 gombot. Az értesítés ebben a sorrendben mutatja őket.</string>
     <string name="setup_notif_title">Az értesítés</string>
-    <string name="setup_notif_body">Az Androidnak szüksége van erre az értesítésre, amíg a QuickBuds tartja a kapcsolatot. Mutathatja az akkut, egy chipet az állapotsorban és legfeljebb 3 gombot.</string>
+    <string name="setup_notif_body">Az Androidnak szüksége van erre az értesítésre, amíg a BudLab tartja a kapcsolatot. Mutathatja az akkut, egy chipet az állapotsorban és legfeljebb 3 gombot.</string>
     <string name="setup_tiles_title">Gyorsbeállítás csempék</string>
-    <string name="setup_tiles_body">Add hozzá a QuickBuds csempéket a gyorspanelhez. Egy koppintás átkapcsolja a beállítást. Tartsd nyomva a Zajszabályzást bármely mód kiválasztásához.</string>
-    <string name="setup_tiles_old">Húzz le kétszer, koppints a ceruzára, majd húzd a QuickBuds csempéket a panelre.</string>
+    <string name="setup_tiles_body">Add hozzá a BudLab csempéket a gyorspanelhez. Egy koppintás átkapcsolja a beállítást. Tartsd nyomva a Zajszabályzást bármely mód kiválasztásához.</string>
+    <string name="setup_tiles_old">Húzz le kétszer, koppints a ceruzára, majd húzd a BudLab csempéket a panelre.</string>
     <string name="setup_tiles_added">Hozzáadva</string>
     <string name="setup_tiles_remove">Csempe eltávolításához húzz le kétszer, koppints a ceruzára, majd húzd ki a csempét a panelből.</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -909,4 +908,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>

@@ -402,8 +402,8 @@
     <string name="widget_mode_anc_high">ANC Tinggi</string>
     <string name="widget_mode_anc_smart">ANC Pintar</string>
     <string name="widget_low_latency">Kependaman rendah</string>
-    <string name="widget_battery_name">Bateri QuickBuds</string>
-    <string name="widget_strip_name">Jalur bateri QuickBuds</string>
+    <string name="widget_battery_name">Bateri BudLab</string>
+    <string name="widget_strip_name">Jalur bateri BudLab</string>
     <string name="settings_language_title">Bahasa</string>
     <string name="language_system">Lalai sistem</string>
 
@@ -412,7 +412,7 @@
     <string name="model_auto">Automatik</string>
     <string name="model_detected">Dikesan: %1$s</string>
     <string name="model_not_detected">Belum dikesan</string>
-    <string name="model_soundcore_auto">QuickBuds mengesan model Soundcore dengan sendiri.</string>
+    <string name="model_soundcore_auto">BudLab mengesan model Soundcore dengan sendiri.</string>
     <string name="no_buds_paired">Tiada earbud OPPO, OnePlus, realme atau Soundcore yang dipasangkan. Pasangkan dahulu dalam tetapan Bluetooth.</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">Profil pendengaran</string>
@@ -491,8 +491,8 @@
     <string name="dual_preferred">Peranti pilihan</string>
     <string name="dual_preferred_auto">Automatik</string>
     <string name="dual_preferred_sub">Apabila dalam julat, fon telinga menyambung kepadanya dahulu.</string>
-    <string name="widget_pages_name">Bateri dan kawalan QuickBuds</string>
-    <string name="widget_controls_name">Kawalan QuickBuds</string>
+    <string name="widget_pages_name">Bateri dan kawalan BudLab</string>
+    <string name="widget_controls_name">Kawalan BudLab</string>
     <string name="widget_settings_title">Tetapan widget</string>
     <string name="widget_setup_title">Butang widget</string>
     <string name="widget_setup_hint">Pilih hingga 4 butang. Widget menunjukkannya dalam susunan ini.</string>
@@ -516,7 +516,7 @@
     <string name="problem_sending">Menghantar…</string>
     <string name="problem_sent">Maklum balas dihantar. Terima kasih!</string>
     <string name="problem_failed">Maklum balas tidak dapat dihantar. Semak sambungan internet dan cuba lagi.</string>
-    <string name="problem_unsupported">QuickBuds hanya menyokong earbud OnePlus, OPPO, realme dan Soundcore. Pilih model anda daripada senarai.</string>
+    <string name="problem_unsupported">BudLab hanya menyokong earbud OnePlus, OPPO, realme dan Soundcore. Pilih model anda daripada senarai.</string>
     <string name="problem_supported_list">Lihat semua earbud yang disokong</string>
     <string name="problem_log_empty">Log kosong: fon telinga anda belum bersambung. Sambungkan fon telinga dahulu, kemudian hantar maklum balas.</string>
     <string name="problem_capture_hint">Ciri tidak berfungsi atau tiada? Log apl tidak mencukupi. Buka isu GitHub dengan log snoop Bluetooth daripada HeyMelody atau realme Link dan rakaman skrin.</string>
@@ -526,9 +526,9 @@
     <string name="capture_ask_open">Buka isu GitHub</string>
     <string name="test_title">Uji fon telinga saya</string>
     <string name="test_sub">Cuba setiap ciri dan hantar hasilnya</string>
-    <string name="test_ask_body">QuickBuds belum disahkan pada fon telinga ini. Ujian ringkas menunjukkan apa yang berfungsi. Tiada apa-apa dihantar sehingga anda mengetik Hantar.</string>
+    <string name="test_ask_body">BudLab belum disahkan pada fon telinga ini. Ujian ringkas menunjukkan apa yang berfungsi. Tiada apa-apa dihantar sehingga anda mengetik Hantar.</string>
     <string name="test_ask_later">Bukan sekarang</string>
-    <string name="test_intro">Mula menyambung semula fon telinga dan mengosongkan log. Kemudian buka setiap ciri dengan Cuba sekarang, cuba, kembali ke sini dan tandakannya. Ujian ini hanya menyemak apa yang QuickBuds sudah lakukan. Untuk menambah atau membaiki ciri, hantar log snoop Bluetooth daripada HeyMelody atau realme Link.</string>
+    <string name="test_intro">Mula menyambung semula fon telinga dan mengosongkan log. Kemudian buka setiap ciri dengan Cuba sekarang, cuba, kembali ke sini dan tandakannya. Ujian ini hanya menyemak apa yang BudLab sudah lakukan. Untuk menambah atau membaiki ciri, hantar log snoop Bluetooth daripada HeyMelody atau realme Link.</string>
     <string name="test_start">Mula</string>
     <string name="test_restart">Mula semula</string>
     <string name="test_reconnecting">Menyambung semula…</string>
@@ -565,10 +565,9 @@
     <string name="test_broken_hint">Apa yang berlaku? Satu baris sudah cukup.</string>
     <string name="test_mark_all">Tandakan setiap ciri untuk menghantar hasilnya.</string>
     <string name="about_privacy_title">Privasi</string>
-    <string name="about_privacy_body">QuickBuds menghantar platform, nombor versi (contohnya \"Android 5.2.1\") dan ID pemasangan rawak sekali sehari untuk mengira pengguna aktif. ID itu tidak dikaitkan dengan peranti, akaun atau alamat, dan apl tidak menghantar data fon telinga. Laporan membawa ID yang sama dan hanya dihantar apabila anda menghantarnya.</string>
     <string name="about_privacy_reset">Tetapkan semula ID pemasangan</string>
     <string name="welcome_title">Selamat datang ke BudLab</string>
-    <string name="welcome_body">Beberapa langkah menyediakan QuickBuds. Setiap pilihan boleh diubah kemudian dalam Tetapan.</string>
+    <string name="welcome_body">Beberapa langkah menyediakan BudLab. Setiap pilihan boleh diubah kemudian dalam Tetapan.</string>
     <string name="welcome_done">Selesai</string>
     <string name="setup_perm_title">Kebenaran</string>
     <string name="setup_perm_body">BudLab memerlukan Bluetooth untuk berhubung dengan fon telinga anda. Android mewajibkan pemberitahuan untuk perkhidmatan latar belakang, jadi benarkan juga Pemberitahuan.</string>
@@ -594,7 +593,7 @@
     <string name="setup_battery_title">Pengoptimuman bateri</string>
     <string name="setup_battery_sub">Membiarkan perkhidmatan latar belakang terus berjalan</string>
     <string name="setup_widgets_title">Widget</string>
-    <string name="setup_widgets_body">Letakkan QuickBuds pada skrin utama. Jika butang tidak berfungsi, tekan lama skrin utama dan buka Widget.</string>
+    <string name="setup_widgets_body">Letakkan BudLab pada skrin utama. Jika butang tidak berfungsi, tekan lama skrin utama dan buka Widget.</string>
     <string name="setup_widgets_add">Tambah</string>
     <string name="widget_placed_section">Pada skrin utama</string>
     <string name="setup_feedback_title">Maklum balas dan ujian</string>
@@ -604,7 +603,7 @@
     <string name="setup_earbuds_connected">Bersambung</string>
     <string name="setup_earbuds_disconnected">Tidak bersambung</string>
     <string name="setup_ready_title">Anda sudah sedia</string>
-    <string name="setup_ready_body">Sambungkan earbud dan buka QuickBuds. Setiap pilihan kekal dalam Tetapan.</string>
+    <string name="setup_ready_body">Sambungkan earbud dan buka BudLab. Setiap pilihan kekal dalam Tetapan.</string>
     <string name="settings_issues_title">Isu diketahui</string>
     <string name="settings_issues_sub">Had earbud dan telefon anda</string>
     <string name="issues_none">Tiada isu diketahui untuk earbud dan telefon anda.</string>
@@ -623,16 +622,16 @@
     <string name="issue_samsung_codec_body">Telefon Samsung tidak menunjukkan pilihan kodek dalam tetapan Bluetooth. Audio berkualiti tinggi mungkin tidak berfungsi.</string>
     <string name="issue_hires_spatial_title">Audio berkualiti tinggi dan audio 3D</string>
     <string name="issue_hires_spatial_body">Earbud hanya menjalankan satu daripadanya. Menghidupkan satu akan mematikan yang lain.</string>
-    <string name="setup_issues_body">Tetapan menyenaraikan had earbud dan telefon anda. QuickBuds juga memberitahu sekali jika model anda mempunyainya.</string>
+    <string name="setup_issues_body">Tetapan menyenaraikan had earbud dan telefon anda. BudLab juga memberitahu sekali jika model anda mempunyainya.</string>
     <string name="reply_title">Balasan daripada pembangun</string>
     <string name="about_discord_desc">Sembang dengan pembangun di Discord</string>
     <string name="about_privacy_reply">ID ini juga membolehkan pembangun membalas laporan yang anda hantar. Balasan datang bersama pengiraan harian.</string>
     <string name="issue_oneplus_title">Sistem boleh menyekat sambungan</string>
-    <string name="oneplus_hint">Pada telefon OnePlus, OPPO dan realme, tetapan earbud sistem boleh menahan pautan earbud dan menyekat QuickBuds. Jika QuickBuds tidak bersambung, gunakan tetapan earbud dalam Tetapan › Bluetooth › earbud anda.</string>
+    <string name="oneplus_hint">Pada telefon OnePlus, OPPO dan realme, tetapan earbud sistem boleh menahan pautan earbud dan menyekat BudLab. Jika BudLab tidak bersambung, gunakan tetapan earbud dalam Tetapan › Bluetooth › earbud anda.</string>
     <string name="connect_try_failed">Tidak dapat bersambung (cubaan %1$d daripada %2$d)</string>
     <string name="connect_gave_up">Tidak dapat bersambung selepas %1$d cubaan. Ketik Sambung untuk mencuba lagi.</string>
     <string name="connect_held_by_other">Peranti atau apl lain sedang menggunakan earbud. Putuskan sambungan di sana atau tutup apl itu, kemudian ketik Sambung.</string>
-    <string name="tray_open">Buka QuickBuds</string>
+    <string name="tray_open">Buka BudLab</string>
     <string name="tray_quit">Keluar</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">Cerah</string>
@@ -661,10 +660,10 @@
     <string name="notif_buttons_sub">Sehingga 3 butang dalam pemberitahuan</string>
     <string name="notif_buttons_hint">Pilih sehingga 3 butang. Pemberitahuan menunjukkannya mengikut susunan ini.</string>
     <string name="setup_notif_title">Pemberitahuan</string>
-    <string name="setup_notif_body">Android memerlukan pemberitahuan ini semasa QuickBuds mengekalkan sambungan. Ia boleh menunjukkan bateri, cip bar status dan sehingga 3 butang.</string>
+    <string name="setup_notif_body">Android memerlukan pemberitahuan ini semasa BudLab mengekalkan sambungan. Ia boleh menunjukkan bateri, cip bar status dan sehingga 3 butang.</string>
     <string name="setup_tiles_title">Jubin Tetapan Pantas</string>
-    <string name="setup_tiles_body">Tambah jubin QuickBuds pada panel pantas. Satu ketikan menukar tetapan. Tahan Kawalan bunyi untuk memilih mana-mana mod.</string>
-    <string name="setup_tiles_old">Leret ke bawah dua kali, ketik pensel, kemudian seret jubin QuickBuds ke panel.</string>
+    <string name="setup_tiles_body">Tambah jubin BudLab pada panel pantas. Satu ketikan menukar tetapan. Tahan Kawalan bunyi untuk memilih mana-mana mod.</string>
+    <string name="setup_tiles_old">Leret ke bawah dua kali, ketik pensel, kemudian seret jubin BudLab ke panel.</string>
     <string name="setup_tiles_added">Ditambah</string>
     <string name="setup_tiles_remove">Untuk membuang jubin, leret ke bawah dua kali, ketik pensel, kemudian seret jubin keluar dari panel.</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -909,4 +908,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>

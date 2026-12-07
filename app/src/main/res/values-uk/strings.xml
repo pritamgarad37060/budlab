@@ -402,8 +402,8 @@
     <string name="widget_mode_anc_high">ANC високий</string>
     <string name="widget_mode_anc_smart">ANC розумний</string>
     <string name="widget_low_latency">Низька затримка</string>
-    <string name="widget_battery_name">QuickBuds батарея</string>
-    <string name="widget_strip_name">Смуга батареї QuickBuds</string>
+    <string name="widget_battery_name">BudLab батарея</string>
+    <string name="widget_strip_name">Смуга батареї BudLab</string>
     <string name="settings_language_title">Мова</string>
     <string name="language_system">Як у системі</string>
 
@@ -412,7 +412,7 @@
     <string name="model_auto">Автоматично</string>
     <string name="model_detected">Визначено: %1$s</string>
     <string name="model_not_detected">Ще не визначено</string>
-    <string name="model_soundcore_auto">QuickBuds сам визначає модель Soundcore.</string>
+    <string name="model_soundcore_auto">BudLab сам визначає модель Soundcore.</string>
     <string name="no_buds_paired">Не знайдено спарених навушників OPPO, OnePlus, realme чи Soundcore. Спершу спаруйте їх у налаштуваннях Bluetooth.</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">Профіль слуху</string>
@@ -491,8 +491,8 @@
     <string name="dual_preferred">Бажаний пристрій</string>
     <string name="dual_preferred_auto">Автоматично</string>
     <string name="dual_preferred_sub">Коли він поруч, навушники підключаються до нього насамперед.</string>
-    <string name="widget_pages_name">QuickBuds батарея та керування</string>
-    <string name="widget_controls_name">QuickBuds керування</string>
+    <string name="widget_pages_name">BudLab батарея та керування</string>
+    <string name="widget_controls_name">BudLab керування</string>
     <string name="widget_settings_title">Налаштування віджета</string>
     <string name="widget_setup_title">Кнопки віджета</string>
     <string name="widget_setup_hint">Виберіть до 4 кнопок. Віджет показує їх у цьому порядку.</string>
@@ -516,7 +516,7 @@
     <string name="problem_sending">Надсилання…</string>
     <string name="problem_sent">Відгук надіслано. Дякуємо!</string>
     <string name="problem_failed">Не вдалося надіслати відгук. Перевірте підключення до інтернету й спробуйте ще раз.</string>
-    <string name="problem_unsupported">QuickBuds підтримує лише навушники OnePlus, OPPO, realme і Soundcore. Виберіть свою модель зі списку.</string>
+    <string name="problem_unsupported">BudLab підтримує лише навушники OnePlus, OPPO, realme і Soundcore. Виберіть свою модель зі списку.</string>
     <string name="problem_supported_list">Усі підтримувані навушники</string>
     <string name="problem_log_empty">Журнал порожній: навушники ще не підключалися. Спершу підключіть їх, потім надішліть відгук.</string>
     <string name="problem_capture_hint">Функція не працює або її немає? Логу застосунку недостатньо. Створіть issue на GitHub з Bluetooth snoop-логом із HeyMelody або realme Link і записом екрана.</string>
@@ -526,9 +526,9 @@
     <string name="capture_ask_open">Створити issue на GitHub</string>
     <string name="test_title">Перевірити навушники</string>
     <string name="test_sub">Спробуйте кожну функцію й надішліть результат</string>
-    <string name="test_ask_body">Роботу QuickBuds із цими навушниками ще не підтверджено. Коротка перевірка покаже, що працює. Нічого не надсилається, доки ви не натиснете «Надіслати».</string>
+    <string name="test_ask_body">Роботу BudLab із цими навушниками ще не підтверджено. Коротка перевірка покаже, що працює. Нічого не надсилається, доки ви не натиснете «Надіслати».</string>
     <string name="test_ask_later">Не зараз</string>
-    <string name="test_intro">«Почати» перепідключає навушники й очищає журнал. Потім відкрийте кожну функцію через «Спробувати», спробуйте її, поверніться сюди й позначте її. Цей тест перевіряє лише те, що QuickBuds уже вміє. Щоб додати або виправити функцію, надішліть Bluetooth snoop log із HeyMelody або realme Link.</string>
+    <string name="test_intro">«Почати» перепідключає навушники й очищає журнал. Потім відкрийте кожну функцію через «Спробувати», спробуйте її, поверніться сюди й позначте її. Цей тест перевіряє лише те, що BudLab уже вміє. Щоб додати або виправити функцію, надішліть Bluetooth snoop log із HeyMelody або realme Link.</string>
     <string name="test_start">Почати</string>
     <string name="test_restart">Почати знову</string>
     <string name="test_reconnecting">Перепідключення…</string>
@@ -565,10 +565,9 @@
     <string name="test_broken_hint">Що сталося? Досить одного рядка.</string>
     <string name="test_mark_all">Позначте кожну функцію, щоб надіслати результат.</string>
     <string name="about_privacy_title">Конфіденційність</string>
-    <string name="about_privacy_body">Раз на день QuickBuds надсилає свою платформу, номер версії (наприклад, «Android 5.2.1») і випадковий ідентифікатор встановлення, щоб рахувати активних користувачів. Ідентифікатор не пов’язаний із пристроєм, обліковим записом чи адресою, а застосунок не надсилає дані навушників. Звіти містять той самий ідентифікатор і надсилаються лише тоді, коли ви їх надсилаєте.</string>
     <string name="about_privacy_reset">Скинути ідентифікатор встановлення</string>
     <string name="welcome_title">Ласкаво просимо до BudLab</string>
-    <string name="welcome_body">Кілька кроків налаштують QuickBuds. Будь-який вибір можна потім змінити в налаштуваннях.</string>
+    <string name="welcome_body">Кілька кроків налаштують BudLab. Будь-який вибір можна потім змінити в налаштуваннях.</string>
     <string name="welcome_done">Готово</string>
     <string name="setup_perm_title">Дозволи</string>
     <string name="setup_perm_body">BudLab потрібен Bluetooth, щоб спілкуватися з навушниками. Android вимагає сповіщення для фонової служби, тож дозвольте й сповіщення.</string>
@@ -594,7 +593,7 @@
     <string name="setup_battery_title">Оптимізація батареї</string>
     <string name="setup_battery_sub">Дозволяє фоновій службі працювати далі</string>
     <string name="setup_widgets_title">Віджети</string>
-    <string name="setup_widgets_body">Додайте QuickBuds на головний екран. Якщо кнопка не працює, утримуйте головний екран і відкрийте «Віджети».</string>
+    <string name="setup_widgets_body">Додайте BudLab на головний екран. Якщо кнопка не працює, утримуйте головний екран і відкрийте «Віджети».</string>
     <string name="setup_widgets_add">Додати</string>
     <string name="widget_placed_section">На головному екрані</string>
     <string name="setup_feedback_title">Відгуки й тести</string>
@@ -604,7 +603,7 @@
     <string name="setup_earbuds_connected">Підключено</string>
     <string name="setup_earbuds_disconnected">Не підключено</string>
     <string name="setup_ready_title">Усе готово</string>
-    <string name="setup_ready_body">Підключіть навушники й відкрийте QuickBuds. Усі вибори залишаються в налаштуваннях.</string>
+    <string name="setup_ready_body">Підключіть навушники й відкрийте BudLab. Усі вибори залишаються в налаштуваннях.</string>
     <string name="settings_issues_title">Відомі проблеми</string>
     <string name="settings_issues_sub">Обмеження ваших навушників і телефона</string>
     <string name="issues_none">Для ваших навушників і телефона немає відомих проблем.</string>
@@ -623,16 +622,16 @@
     <string name="issue_samsung_codec_body">Телефони Samsung не показують вибір кодека в налаштуваннях Bluetooth. Звук високої якості може нічого не змінювати.</string>
     <string name="issue_hires_spatial_title">Звук високої якості та 3D-звук</string>
     <string name="issue_hires_spatial_body">Навушники використовують лише одне з них. Увімкнення одного вимикає інше.</string>
-    <string name="setup_issues_body">У Налаштуваннях перелічено обмеження ваших навушників і телефона. QuickBuds також один раз повідомить, якщо вони є у вашої моделі.</string>
+    <string name="setup_issues_body">У Налаштуваннях перелічено обмеження ваших навушників і телефона. BudLab також один раз повідомить, якщо вони є у вашої моделі.</string>
     <string name="reply_title">Відповідь розробника</string>
     <string name="about_discord_desc">Чат з розробником у Discord</string>
     <string name="about_privacy_reply">ID також дає розробнику змогу відповісти на надісланий вами звіт. Відповідь приходить разом із щоденним підрахунком.</string>
     <string name="issue_oneplus_title">Система може блокувати підключення</string>
-    <string name="oneplus_hint">На телефонах OnePlus, OPPO і realme системні налаштування навушників можуть утримувати зв\'язок навушників і блокувати QuickBuds. Якщо QuickBuds не підключається, відкрийте налаштування навушників у Налаштування › Bluetooth › ваші навушники.</string>
+    <string name="oneplus_hint">На телефонах OnePlus, OPPO і realme системні налаштування навушників можуть утримувати зв\'язок навушників і блокувати BudLab. Якщо BudLab не підключається, відкрийте налаштування навушників у Налаштування › Bluetooth › ваші навушники.</string>
     <string name="connect_try_failed">Не вдалося підключитися (спроба %1$d з %2$d)</string>
     <string name="connect_gave_up">Не вдалося підключитися після %1$d спроб. Натисніть «Підключити», щоб спробувати знову.</string>
     <string name="connect_held_by_other">Навушники використовує інший пристрій або застосунок. Відключіть їх там або закрийте застосунок, потім натисніть «Підключити».</string>
-    <string name="tray_open">Відкрити QuickBuds</string>
+    <string name="tray_open">Відкрити BudLab</string>
     <string name="tray_quit">Вихід</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">Яскравий</string>
@@ -661,10 +660,10 @@
     <string name="notif_buttons_sub">До 3 кнопок у сповіщенні</string>
     <string name="notif_buttons_hint">Виберіть до 3 кнопок. Сповіщення показує їх у цьому порядку.</string>
     <string name="setup_notif_title">Сповіщення</string>
-    <string name="setup_notif_body">Android вимагає це сповіщення, поки QuickBuds тримає з’єднання. Воно може показувати заряд, чип у рядку стану й до 3 кнопок.</string>
+    <string name="setup_notif_body">Android вимагає це сповіщення, поки BudLab тримає з’єднання. Воно може показувати заряд, чип у рядку стану й до 3 кнопок.</string>
     <string name="setup_tiles_title">Плитки швидких налаштувань</string>
-    <string name="setup_tiles_body">Додайте плитки QuickBuds на швидку панель. Дотик перемикає налаштування. Утримуйте «Шумозаглушення», щоб вибрати режим.</string>
-    <string name="setup_tiles_old">Проведіть вниз двічі, торкніться олівця й перетягніть плитки QuickBuds на панель.</string>
+    <string name="setup_tiles_body">Додайте плитки BudLab на швидку панель. Дотик перемикає налаштування. Утримуйте «Шумозаглушення», щоб вибрати режим.</string>
+    <string name="setup_tiles_old">Проведіть вниз двічі, торкніться олівця й перетягніть плитки BudLab на панель.</string>
     <string name="setup_tiles_added">Додано</string>
     <string name="setup_tiles_remove">Щоб видалити плитку, проведіть вниз двічі, торкніться олівця й перетягніть плитку за межі панелі.</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -909,4 +908,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>

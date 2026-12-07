@@ -123,9 +123,9 @@ object ThemeRes {
     private fun glassify(p: Palette): Palette {
         val light = p.isLight
         return p.copy(
-            glass = true, glassLight = light, background = Color.TRANSPARENT, card = if (light) 0x66FFFFFF else Palette.GLASS_FILL,
+            glass = true, glassLight = light, background = Color.TRANSPARENT, card = if (light) 0xD9FFFFFF.toInt() else 0x26FFFFFF.toInt(),
             text = if (light) 0xFF16161A.toInt() else Color.WHITE,
-            textSecondary = if (light) 0xB314152B.toInt() else 0xB8FFFFFF.toInt(),
+            textSecondary = if (light) 0xB316161A.toInt() else 0xB8FFFFFF.toInt(),
             outline = if (light) 0x2914152B else 0x59FFFFFF
         )
     }
@@ -675,10 +675,10 @@ object ThemeRes {
     }
 
     /** Icon button / framed control: `card` fill, `outline` stroke, 14dp radius (SPEC section 2). */
-    fun iconButton(context: Context, radiusDp: Float = 14f): Drawable = if (palette(context).glass && !nothing(context)) GlassDrawable(context, FULL, flat = true) else card(context, if (material(context)) FULL else radiusDp)
+    fun iconButton(context: Context, radiusDp: Float = 14f): Drawable = if (palette(context).glass && !nothing(context)) shape(context, Palette.withAlpha(palette(context).text, 0.07f), null, radiusDp) else card(context, if (material(context)) FULL else radiusDp)
 
     /** Material style: a list's outer and inner corners, and a selected list item's corners (M3 expressive list). */
-    const val LIST_OUTER = 16f
+    const val LIST_OUTER = 24f
     const val LIST_INNER = 4f
 
     /** A radius above half of any control's height: a full pill or circle. */
@@ -742,10 +742,10 @@ object ThemeRes {
     fun sinkOnPress(v: View) {
         v.setOnTouchListener { view, e ->
             when (e.actionMasked) {
-                android.view.MotionEvent.ACTION_DOWN -> view.animate().scaleX(0.92f).scaleY(0.92f)
+                android.view.MotionEvent.ACTION_DOWN -> view.animate().scaleX(0.97f).scaleY(0.97f)
                     .setInterpolator(android.view.animation.DecelerateInterpolator()).setDuration(90).start()
                 android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> view.animate().scaleX(1f).scaleY(1f)
-                    .setInterpolator(android.view.animation.OvershootInterpolator(3f)).setDuration(260).start()
+                    .setInterpolator(android.view.animation.OvershootInterpolator(0.8f)).setDuration(220).start()
             }
             false
         }

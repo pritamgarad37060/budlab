@@ -150,15 +150,23 @@ class BottomSheetDialog(private val activity: Activity) {
         val root = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
             background = if (glass) ThemeRes.floatingSheet(activity) else ThemeRes.card(activity, 28f, solid = true, base = ThemeRes.palette(activity).background)
-            if (glass) setPadding(dp(14f), dp(22f), dp(14f), dp(16f)) else setPadding(dp(6f), dp(22f), dp(6f), dp(14f))
+            if (glass) setPadding(dp(20f), dp(20f), dp(20f), dp(20f)) else setPadding(dp(6f), dp(22f), dp(6f), dp(14f))
         }
 
+        if (glass) root.addView(View(activity).apply {
+            background = ThemeRes.shape(activity, Palette.withAlpha(primary, 0.24f), null, 3f)
+            layoutParams = LinearLayout.LayoutParams(dp(36f), dp(4f)).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                bottomMargin = dp(18f)
+            }
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        })
         titleText?.let {
             root.addView(TextView(activity).apply {
                 titleView = this
                 setText(it)
                 setTextColor(primary)
-                textSize = if (glass) 17f else 16f
+                textSize = if (glass) 22f else 16f
                 typeface = ThemeRes.bold(context)
                 if (glass) gravity = Gravity.CENTER_HORIZONTAL
                 setPadding(dp(14f), 0, dp(14f), dp(4f))

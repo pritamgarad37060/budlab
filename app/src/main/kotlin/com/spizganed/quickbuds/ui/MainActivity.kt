@@ -474,6 +474,9 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
             startActivity(Intent(this, DevToolsActivity::class.java))
         }
 
+        findViewById<View>(R.id.budlabDevicesAction).setOnClickListener { showDevices() }
+        findViewById<View>(R.id.budlabSettingsAction).setOnClickListener { btnSettings.performClick() }
+
         val initial = WidgetStateStore.read(this)
         activeAncMode = initial.ancMode
         gameModeOn = initial.gameMode
@@ -806,14 +809,15 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mainLayout) { v, insets ->
             val bars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars())
             val side = ThemeRes.dp(this, 16f)
-            v.setPadding(side + bars.left, ThemeRes.dp(this, 16f) + bars.top, side + bars.right, 0)
-            scroll.setPadding(0, 0, 0, ThemeRes.dp(this, 20f) + bars.bottom)
+            v.setPadding(side + bars.left, ThemeRes.dp(this, 16f) + bars.top, side + bars.right, ThemeRes.dp(this, 8f) + bars.bottom)
+            scroll.setPadding(0, 0, 0, ThemeRes.dp(this, 12f))
             insets
         }
         connPill.background = ThemeRes.ripple(this, ThemeRes.iconButton(this, 16f))
         btnDevTools.background = ThemeRes.ripple(this, ThemeRes.iconButton(this))
         btnSettings.background = ThemeRes.ripple(this, ThemeRes.iconButton(this))
-        batteryCard.background = ThemeRes.group(this)
+        batteryCard.background = ThemeRes.card(this, 32f)
+        findViewById<LinearLayout>(R.id.budlabActions).background = ThemeRes.card(this, 30f)
         featureList.background = ThemeRes.group(this)
         featureList.clipToOutline = true
         SettingRowFactory.noiseCard(ancRow)

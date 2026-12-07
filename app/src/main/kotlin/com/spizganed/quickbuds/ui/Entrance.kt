@@ -36,14 +36,14 @@ object Entrance : Application.ActivityLifecycleCallbacks {
         if (rebuilt) { ThemeRes.justRecreated = false; staged[a] = true }
         content.post {
             if (staged.put(a, true) == null) stagger(a, content)
-            content.postDelayed({ feel(content) }, 450)
+            // Interactive components own their own gesture listeners.
         }
     }
 
     /** The cards of the first scrolling column fade and rise in turn. */
     private fun stagger(a: Activity, content: ViewGroup) {
         val column = firstColumn(content) ?: return
-        val rise = ThemeRes.dp(a, 28f).toFloat()
+        val rise = ThemeRes.dp(a, 11f).toFloat()
         // Quick: the whole entrance ends in about half a second. Each card rises past its place and settles (the wow), and the first cards lead.
         val kids = (0 until column.childCount).map { column.getChildAt(it) }.filter { it.visibility == View.VISIBLE }.take(10)
         kids.forEachIndexed { i, v ->
@@ -51,9 +51,9 @@ object Entrance : Application.ActivityLifecycleCallbacks {
             val rest = v.alpha
             v.alpha = 0f
             v.translationY = rise
-            v.scaleX = 0.96f; v.scaleY = 0.96f
-            v.animate().alpha(rest).translationY(0f).scaleX(1f).scaleY(1f).setStartDelay(i * 28L).setDuration(300)
-                .setInterpolator(OvershootInterpolator(1.4f)).start()
+            v.scaleX = 0.99f; v.scaleY = 0.99f
+            v.animate().alpha(rest).translationY(0f).scaleX(1f).scaleY(1f).setStartDelay(i * 18L).setDuration(240)
+                .setInterpolator(DecelerateInterpolator(1.6f)).start()
         }
     }
 

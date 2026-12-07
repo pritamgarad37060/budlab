@@ -74,7 +74,7 @@ class SetupActivity : Activity() {
         })
 
         back = TextView(this).apply {
-            textSize = 15f
+            textSize = 16f
             typeface = ThemeRes.medium(context)
             setTextColor(p.textSecondary)
             gravity = Gravity.CENTER
@@ -84,7 +84,7 @@ class SetupActivity : Activity() {
         }
         dots = LinearLayout(this).apply { gravity = Gravity.CENTER }
         next = TextView(this).apply {
-            textSize = 15f
+            textSize = 16f
             typeface = ThemeRes.bold(context)
             gravity = Gravity.CENTER
             setTextColor(ThemeRes.onFill(this@SetupActivity))
@@ -198,7 +198,8 @@ class SetupActivity : Activity() {
     private fun heading(title: Int, text: Int, centered: Boolean = false) {
         body.addView(TextView(this).apply {
             setText(title)
-            textSize = 26f
+            textSize = 32f
+            letterSpacing = -0.035f
             typeface = ThemeRes.headline(context)
             setTextColor(p.text)
             if (centered) gravity = Gravity.CENTER
@@ -206,7 +207,7 @@ class SetupActivity : Activity() {
         })
         if (text != 0) body.addView(TextView(this).apply {
             setText(text)
-            textSize = 15f
+            textSize = 16f
             setTextColor(p.textSecondary)
             if (centered) gravity = Gravity.CENTER
             setLineSpacing(0f, 1.2f)
@@ -342,7 +343,7 @@ class SetupActivity : Activity() {
         if (!granted(bluetoothPermissions())) {
             body.addView(TextView(this).apply {
                 setText(R.string.setup_earbuds_need_bt)
-                textSize = 15f
+                textSize = 16f
                 setTextColor(p.textSecondary)
                 setPadding(dp(4f), 0, dp(4f), dp(16f))
             })
@@ -354,7 +355,7 @@ class SetupActivity : Activity() {
         if (found.isEmpty()) {
             body.addView(TextView(this).apply {
                 setText(R.string.setup_earbuds_none)
-                textSize = 15f
+                textSize = 16f
                 setTextColor(p.text)
                 setPadding(dp(4f), 0, dp(4f), dp(12f))
             })

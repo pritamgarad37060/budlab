@@ -55,7 +55,7 @@ object SettingRowFactory {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
             )
             // Material: the M3 list item heights (56dp two-line rows).
-            minimumHeight = dp(if (ThemeRes.material(context)) minOf(minHeightDp, 56f) else minHeightDp)
+            minimumHeight = dp(if (ThemeRes.glass(context)) maxOf(minHeightDp, 58f) else if (ThemeRes.material(context)) minOf(minHeightDp, 56f) else minHeightDp)
             setPadding(dp(16f), dp(8f), dp(16f), dp(8f))
             if (onClick != null) {
                 background = ThemeRes.ripple(context)
@@ -69,11 +69,15 @@ object SettingRowFactory {
             ?: LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         ).apply { marginEnd = dp(14f) })
         if (iconRes != 0) row.addView(ImageView(context).apply {
-            layoutParams = LinearLayout.LayoutParams(dp(24f), dp(24f)).apply { marginEnd = dp(14f) }
+            layoutParams = LinearLayout.LayoutParams(dp(34f), dp(34f)).apply { marginEnd = dp(12f) }
+            if (ThemeRes.glass(context)) {
+                setPadding(dp(7f), dp(7f), dp(7f), dp(7f))
+                background = ThemeRes.shape(context, Palette.withAlpha(ThemeRes.palette(context).accent, 0.12f), null, 11f)
+            }
             scaleType = ImageView.ScaleType.FIT_CENTER
             // Material: on-surface-variant (secondary text), as Google's lists.
             setImageDrawable(ThemeRes.tint(context, iconRes, ThemeRes.color(context,
-                if (ThemeRes.material(context)) R.attr.appColorTextSecondary else R.attr.appColorAccent)))
+                if (ThemeRes.material(context) && !ThemeRes.glass(context)) R.attr.appColorTextSecondary else R.attr.appColorAccent)))
             contentDescription = ""
             tag = ICON_TAG
         })
@@ -341,6 +345,11 @@ object SettingRowFactory {
 
     /** 1dp `outline` divider between rows inside a card (Nothing: a row of dots). Not drawn after the last row. */
     fun buildDivider(context: Context): View = View(context).apply {
+        if (ThemeRes.glass(context)) {
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1).apply { marginStart = ThemeRes.dp(context, 62f); marginEnd = ThemeRes.dp(context, 16f) }
+            setBackgroundColor(Palette.withAlpha(ThemeRes.palette(context).text, 0.10f))
+            return@apply
+        }
         if (ThemeRes.material(context)) {
             // Material style: no line. A 2dp gap between the row tiles ([ThemeRes.Segments]); Glass: 8dp, every row its own card.
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, ThemeRes.dp(context, if (ThemeRes.glass(context)) 8f else 2f))
@@ -410,20 +419,21 @@ object SettingRowFactory {
         setText(textRes)
         setTextColor(ThemeRes.color(context, R.attr.appColorTextPrimary))
         val material = ThemeRes.material(context)
-        textSize = if (material) 28f else 24f
-        typeface = if (material) android.graphics.Typeface.DEFAULT else ThemeRes.headline(context)
-        setPadding(ThemeRes.dp(context, 4f), 0, 0, ThemeRes.dp(context, 4f))
+        textSize = if (ThemeRes.glass(context)) 33f else if (material) 28f else 24f
+        if (ThemeRes.glass(context)) letterSpacing = -0.035f
+        typeface = if (material && !ThemeRes.glass(context)) android.graphics.Typeface.DEFAULT else ThemeRes.headline(context)
+        setPadding(ThemeRes.dp(context, 4f), 0, 0, ThemeRes.dp(context, 12f))
     }
 
     /** Section label: 14sp, `textSecondary` (Material: accent, medium), 4dp start inset, 8dp above its card. */
     fun sectionLabel(context: Context, textRes: Int): TextView = TextView(context).apply {
         setText(textRes)
         val material = ThemeRes.material(context)
-        setTextColor(ThemeRes.color(context, if (material) R.attr.appColorAccent else R.attr.appColorTextSecondary))
+        setTextColor(ThemeRes.color(context, if (material && !ThemeRes.glass(context)) R.attr.appColorAccent else R.attr.appColorTextSecondary))
         if (material) typeface = ThemeRes.medium(context)
         textSize = 14f
         val dp = { v: Float -> ThemeRes.dp(context, v) }
-        setPadding(dp(4f), dp(14f), 0, dp(8f))
+        setPadding(dp(8f), dp(22f), 0, dp(9f))
     }
 
     /**

@@ -402,8 +402,8 @@
     <string name="widget_mode_anc_high">ANC Yüksek</string>
     <string name="widget_mode_anc_smart">ANC Akıllı</string>
     <string name="widget_low_latency">Düşük gecikme</string>
-    <string name="widget_battery_name">QuickBuds pil</string>
-    <string name="widget_strip_name">QuickBuds pil şeridi</string>
+    <string name="widget_battery_name">BudLab pil</string>
+    <string name="widget_strip_name">BudLab pil şeridi</string>
     <string name="settings_language_title">Dil</string>
     <string name="language_system">Sistem varsayılanı</string>
 
@@ -412,7 +412,7 @@
     <string name="model_auto">Otomatik</string>
     <string name="model_detected">Algılandı: %1$s</string>
     <string name="model_not_detected">Henüz algılanmadı</string>
-    <string name="model_soundcore_auto">QuickBuds, Soundcore modelini kendisi bulur.</string>
+    <string name="model_soundcore_auto">BudLab, Soundcore modelini kendisi bulur.</string>
     <string name="no_buds_paired">Eşlenmiş OPPO, OnePlus, realme veya Soundcore kulaklık bulunamadı. Önce Bluetooth ayarlarından eşleyin.</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">İşitme profili</string>
@@ -491,8 +491,8 @@
     <string name="dual_preferred">Tercih edilen cihaz</string>
     <string name="dual_preferred_auto">Otomatik</string>
     <string name="dual_preferred_sub">Menzildeyken kulaklıklar önce bu cihaza bağlanır.</string>
-    <string name="widget_pages_name">QuickBuds pil ve kontroller</string>
-    <string name="widget_controls_name">QuickBuds kontroller</string>
+    <string name="widget_pages_name">BudLab pil ve kontroller</string>
+    <string name="widget_controls_name">BudLab kontroller</string>
     <string name="widget_settings_title">Widget ayarları</string>
     <string name="widget_setup_title">Widget düğmeleri</string>
     <string name="widget_setup_hint">En fazla 4 düğme seçin. Widget bunları bu sırayla gösterir.</string>
@@ -516,7 +516,7 @@
     <string name="problem_sending">Gönderiliyor…</string>
     <string name="problem_sent">Geri bildirim gönderildi. Teşekkürler!</string>
     <string name="problem_failed">Geri bildirim gönderilemedi. İnternet bağlantısını kontrol edip tekrar dene.</string>
-    <string name="problem_unsupported">QuickBuds yalnızca OnePlus, OPPO, realme ve Soundcore kulaklıkları destekler. Listeden modelinizi seçin.</string>
+    <string name="problem_unsupported">BudLab yalnızca OnePlus, OPPO, realme ve Soundcore kulaklıkları destekler. Listeden modelinizi seçin.</string>
     <string name="problem_supported_list">Desteklenen tüm kulaklıkları gör</string>
     <string name="problem_log_empty">Kayıt boş: kulaklıkların henüz bağlanmadı. Önce kulaklıkları bağla, sonra geri bildirimini gönder.</string>
     <string name="problem_capture_hint">Bir özellik çalışmıyor ya da eksik mi? Uygulama günlüğü yetmez. HeyMelody veya realme Link\'in Bluetooth snoop günlüğü ve bir ekran kaydıyla GitHub\'da bir issue açın.</string>
@@ -526,9 +526,9 @@
     <string name="capture_ask_open">GitHub\'da issue aç</string>
     <string name="test_title">Kulaklıklarımı test et</string>
     <string name="test_sub">Her özelliği deneyin ve sonucu gönderin</string>
-    <string name="test_ask_body">QuickBuds bu kulaklıklarda henüz doğrulanmadı. Kısa bir test neyin çalıştığını gösterir. Gönder\'e dokunana kadar hiçbir şey gönderilmez.</string>
+    <string name="test_ask_body">BudLab bu kulaklıklarda henüz doğrulanmadı. Kısa bir test neyin çalıştığını gösterir. Gönder\'e dokunana kadar hiçbir şey gönderilmez.</string>
     <string name="test_ask_later">Şimdi değil</string>
-    <string name="test_intro">Başlat, kulaklıkları yeniden bağlar ve günlüğü temizler. Ardından Şimdi dene düğmesiyle her özelliği açın, deneyin, buraya dönün ve işaretleyin. Bu test yalnızca QuickBuds uygulamasının zaten yaptıklarını denetler. Bir özellik eklemek veya düzeltmek için HeyMelody ya da realme Link Bluetooth snoop kaydı gönderin.</string>
+    <string name="test_intro">Başlat, kulaklıkları yeniden bağlar ve günlüğü temizler. Ardından Şimdi dene düğmesiyle her özelliği açın, deneyin, buraya dönün ve işaretleyin. Bu test yalnızca BudLab uygulamasının zaten yaptıklarını denetler. Bir özellik eklemek veya düzeltmek için HeyMelody ya da realme Link Bluetooth snoop kaydı gönderin.</string>
     <string name="test_start">Başlat</string>
     <string name="test_restart">Yeniden başlat</string>
     <string name="test_reconnecting">Yeniden bağlanıyor…</string>
@@ -565,10 +565,9 @@
     <string name="test_broken_hint">Ne oldu? Bir satır yeterli.</string>
     <string name="test_mark_all">Sonucu göndermek için her özelliği işaretleyin.</string>
     <string name="about_privacy_title">Gizlilik</string>
-    <string name="about_privacy_body">QuickBuds günde bir kez platformunu, sürüm numarasını (örneğin “Android 5.2.1”) ve rastgele bir kurulum kimliğini gönderir; amaç etkin kullanıcıları saymaktır. Kimlik hiçbir cihaza, hesaba veya adrese bağlı değildir ve uygulama kulaklık verisi göndermez. Raporlar aynı kimliği taşır ve yalnızca sen gönderdiğinde gönderilir.</string>
     <string name="about_privacy_reset">Kurulum kimliğini sıfırla</string>
     <string name="welcome_title">BudLab\'a hoş geldin</string>
-    <string name="welcome_body">Birkaç adım QuickBuds’ı kurar. Her seçimi sonra Ayarlar’dan değiştirebilirsin.</string>
+    <string name="welcome_body">Birkaç adım BudLab’ı kurar. Her seçimi sonra Ayarlar’dan değiştirebilirsin.</string>
     <string name="welcome_done">Tamam</string>
     <string name="setup_perm_title">İzinler</string>
     <string name="setup_perm_body">BudLab’ın kulaklıklarınla konuşması için Bluetooth gerekir. Android arka plan hizmeti için bildirim zorunlu tutar, o yüzden Bildirimlere de izin ver.</string>
@@ -594,7 +593,7 @@
     <string name="setup_battery_title">Pil optimizasyonu</string>
     <string name="setup_battery_sub">Arka plan hizmetinin çalışmaya devam etmesini sağlar</string>
     <string name="setup_widgets_title">Widget’lar</string>
-    <string name="setup_widgets_body">QuickBuds’ı ana ekrana koy. Bir düğme bir şey yapmıyorsa ana ekrana uzun bas ve Widget’ları aç.</string>
+    <string name="setup_widgets_body">BudLab’ı ana ekrana koy. Bir düğme bir şey yapmıyorsa ana ekrana uzun bas ve Widget’ları aç.</string>
     <string name="setup_widgets_add">Ekle</string>
     <string name="widget_placed_section">Ana ekranınızda</string>
     <string name="setup_feedback_title">Geri bildirim ve testler</string>
@@ -604,7 +603,7 @@
     <string name="setup_earbuds_connected">Bağlı</string>
     <string name="setup_earbuds_disconnected">Bağlı değil</string>
     <string name="setup_ready_title">Hazırsın</string>
-    <string name="setup_ready_body">Kulaklıklarını bağla ve QuickBuds\'ı aç. Her seçim Ayarlar\'da kalır.</string>
+    <string name="setup_ready_body">Kulaklıklarını bağla ve BudLab\'ı aç. Her seçim Ayarlar\'da kalır.</string>
     <string name="settings_issues_title">Bilinen sorunlar</string>
     <string name="settings_issues_sub">Kulaklığınızın ve telefonunuzun sınırları</string>
     <string name="issues_none">Kulaklığınız ve telefonunuz için bilinen sorun yok.</string>
@@ -623,16 +622,16 @@
     <string name="issue_samsung_codec_body">Samsung telefonlar Bluetooth ayarlarında codec seçimini göstermez. Yüksek kaliteli ses hiçbir şey yapmayabilir.</string>
     <string name="issue_hires_spatial_title">Yüksek kaliteli ses ve 3D ses</string>
     <string name="issue_hires_spatial_body">Kulaklık ikisinden yalnızca birini kullanır. Birini açmak diğerini kapatır.</string>
-    <string name="setup_issues_body">Ayarlar kulaklığınızın ve telefonunuzun sınırlarını listeler. Modelinizde varsa QuickBuds size bir kez de haber verir.</string>
+    <string name="setup_issues_body">Ayarlar kulaklığınızın ve telefonunuzun sınırlarını listeler. Modelinizde varsa BudLab size bir kez de haber verir.</string>
     <string name="reply_title">Geliştiricinin yanıtı</string>
     <string name="about_discord_desc">Discord’da geliştiriciyle sohbet et</string>
     <string name="about_privacy_reply">Kimlik, geliştiricinin gönderdiğiniz bir rapora yanıt vermesini de sağlar. Yanıt günlük sayımla birlikte gelir.</string>
     <string name="issue_oneplus_title">Sistem bağlantıyı engelleyebilir</string>
-    <string name="oneplus_hint">OnePlus, OPPO ve realme telefonlarda sistemin kulaklık ayarları kulaklıkların bağlantısını tutabilir ve QuickBuds uygulamasını engelleyebilir. QuickBuds bağlanmazsa Ayarlar › Bluetooth › kulaklığınız bölümünde kulaklık ayarlarını kullanın.</string>
+    <string name="oneplus_hint">OnePlus, OPPO ve realme telefonlarda sistemin kulaklık ayarları kulaklıkların bağlantısını tutabilir ve BudLab uygulamasını engelleyebilir. BudLab bağlanmazsa Ayarlar › Bluetooth › kulaklığınız bölümünde kulaklık ayarlarını kullanın.</string>
     <string name="connect_try_failed">Bağlanılamadı (deneme %1$d/%2$d)</string>
     <string name="connect_gave_up">%1$d denemeden sonra bağlanılamadı. Tekrar denemek için Bağlan düğmesine dokunun.</string>
     <string name="connect_held_by_other">Kulaklıkları başka bir cihaz veya uygulama kullanıyor. Orada bağlantıyı kesin veya uygulamayı kapatın, sonra Bağlan düğmesine dokunun.</string>
-    <string name="tray_open">QuickBuds\'ı aç</string>
+    <string name="tray_open">BudLab\'ı aç</string>
     <string name="tray_quit">Çık</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">Parlak</string>
@@ -661,10 +660,10 @@
     <string name="notif_buttons_sub">Bildirimde en fazla 3 düğme</string>
     <string name="notif_buttons_hint">En fazla 3 düğme seçin. Bildirim bunları bu sırayla gösterir.</string>
     <string name="setup_notif_title">Bildirim</string>
-    <string name="setup_notif_body">QuickBuds bağlantıyı korurken Android bu bildirimi ister. Pil, durum çubuğu çipi ve en fazla 3 düğme gösterebilir.</string>
+    <string name="setup_notif_body">BudLab bağlantıyı korurken Android bu bildirimi ister. Pil, durum çubuğu çipi ve en fazla 3 düğme gösterebilir.</string>
     <string name="setup_tiles_title">Hızlı Ayarlar kutucukları</string>
-    <string name="setup_tiles_body">QuickBuds kutucuklarını hızlı panele ekleyin. Bir dokunuş ayarı değiştirir. Bir mod seçmek için Gürültü kontrolüne basılı tutun.</string>
-    <string name="setup_tiles_old">İki kez aşağı kaydırın, kaleme dokunun ve QuickBuds kutucuklarını panele sürükleyin.</string>
+    <string name="setup_tiles_body">BudLab kutucuklarını hızlı panele ekleyin. Bir dokunuş ayarı değiştirir. Bir mod seçmek için Gürültü kontrolüne basılı tutun.</string>
+    <string name="setup_tiles_old">İki kez aşağı kaydırın, kaleme dokunun ve BudLab kutucuklarını panele sürükleyin.</string>
     <string name="setup_tiles_added">Eklendi</string>
     <string name="setup_tiles_remove">Bir kutucuğu kaldırmak için iki kez aşağı kaydırın, kaleme dokunun ve kutucuğu panelin dışına sürükleyin.</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -909,4 +908,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>

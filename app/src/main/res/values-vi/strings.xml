@@ -404,8 +404,8 @@
     <string name="widget_mode_anc_high">ANC Cao</string>
     <string name="widget_mode_anc_smart">ANC Thông minh</string>
     <string name="widget_low_latency">Độ trễ thấp</string>
-    <string name="widget_battery_name">QuickBuds pin</string>
-    <string name="widget_strip_name">Thanh pin QuickBuds</string>
+    <string name="widget_battery_name">BudLab pin</string>
+    <string name="widget_strip_name">Thanh pin BudLab</string>
     <string name="settings_language_title">Ngôn ngữ</string>
     <string name="language_system">Mặc định hệ thống</string>
 
@@ -414,7 +414,7 @@
     <string name="model_auto">Tự động</string>
     <string name="model_detected">Đã nhận diện: %1$s</string>
     <string name="model_not_detected">Chưa nhận diện</string>
-    <string name="model_soundcore_auto">QuickBuds tự tìm ra mẫu Soundcore.</string>
+    <string name="model_soundcore_auto">BudLab tự tìm ra mẫu Soundcore.</string>
     <string name="no_buds_paired">Không tìm thấy tai nghe OPPO, OnePlus, realme hoặc Soundcore đã ghép nối. Hãy ghép nối trong cài đặt Bluetooth trước.</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">Hồ sơ thính lực</string>
@@ -493,8 +493,8 @@
     <string name="dual_preferred">Thiết bị ưu tiên</string>
     <string name="dual_preferred_auto">Tự động</string>
     <string name="dual_preferred_sub">Khi ở trong phạm vi, tai nghe sẽ kết nối với thiết bị này trước.</string>
-    <string name="widget_pages_name">QuickBuds pin và điều khiển</string>
-    <string name="widget_controls_name">QuickBuds điều khiển</string>
+    <string name="widget_pages_name">BudLab pin và điều khiển</string>
+    <string name="widget_controls_name">BudLab điều khiển</string>
     <string name="widget_settings_title">Cài đặt tiện ích</string>
     <string name="widget_setup_title">Nút tiện ích</string>
     <string name="widget_setup_hint">Chọn tối đa 4 nút. Tiện ích hiển thị chúng theo thứ tự này.</string>
@@ -518,7 +518,7 @@
     <string name="problem_sending">Đang gửi…</string>
     <string name="problem_sent">Đã gửi phản hồi. Cảm ơn bạn!</string>
     <string name="problem_failed">Không thể gửi phản hồi. Hãy kiểm tra kết nối internet rồi thử lại.</string>
-    <string name="problem_unsupported">QuickBuds chỉ hỗ trợ tai nghe OnePlus, OPPO, realme và Soundcore. Hãy chọn mẫu của bạn trong danh sách.</string>
+    <string name="problem_unsupported">BudLab chỉ hỗ trợ tai nghe OnePlus, OPPO, realme và Soundcore. Hãy chọn mẫu của bạn trong danh sách.</string>
     <string name="problem_supported_list">Xem tất cả tai nghe được hỗ trợ</string>
     <string name="problem_log_empty">Nhật ký trống: tai nghe của bạn chưa kết nối. Hãy kết nối tai nghe trước, rồi gửi phản hồi.</string>
     <string name="problem_capture_hint">Một tính năng không chạy hoặc bị thiếu? Nhật ký ứng dụng là chưa đủ. Hãy mở issue trên GitHub kèm nhật ký snoop Bluetooth của HeyMelody hoặc realme Link và một video quay màn hình.</string>
@@ -528,9 +528,9 @@
     <string name="capture_ask_open">Mở issue trên GitHub</string>
     <string name="test_title">Kiểm tra tai nghe</string>
     <string name="test_sub">Thử từng tính năng và gửi kết quả</string>
-    <string name="test_ask_body">QuickBuds chưa được xác nhận trên tai nghe này. Một bài kiểm tra ngắn cho thấy tính năng nào hoạt động. Không có gì được gửi cho đến khi bạn nhấn Gửi.</string>
+    <string name="test_ask_body">BudLab chưa được xác nhận trên tai nghe này. Một bài kiểm tra ngắn cho thấy tính năng nào hoạt động. Không có gì được gửi cho đến khi bạn nhấn Gửi.</string>
     <string name="test_ask_later">Để sau</string>
-    <string name="test_intro">Bắt đầu sẽ kết nối lại tai nghe và xóa nhật ký. Sau đó nhấn Thử ngay để mở từng tính năng, thử tính năng đó, quay lại đây và đánh dấu. Bài kiểm tra này chỉ kiểm tra những gì QuickBuds đã làm được. Để thêm hoặc sửa một tính năng, hãy gửi nhật ký snoop Bluetooth của HeyMelody hoặc realme Link.</string>
+    <string name="test_intro">Bắt đầu sẽ kết nối lại tai nghe và xóa nhật ký. Sau đó nhấn Thử ngay để mở từng tính năng, thử tính năng đó, quay lại đây và đánh dấu. Bài kiểm tra này chỉ kiểm tra những gì BudLab đã làm được. Để thêm hoặc sửa một tính năng, hãy gửi nhật ký snoop Bluetooth của HeyMelody hoặc realme Link.</string>
     <string name="test_start">Bắt đầu</string>
     <string name="test_restart">Bắt đầu lại</string>
     <string name="test_reconnecting">Đang kết nối lại…</string>
@@ -567,10 +567,9 @@
     <string name="test_broken_hint">Đã xảy ra chuyện gì? Một dòng là đủ.</string>
     <string name="test_mark_all">Đánh dấu mọi tính năng để gửi kết quả.</string>
     <string name="about_privacy_title">Quyền riêng tư</string>
-    <string name="about_privacy_body">QuickBuds gửi nền tảng, số phiên bản (ví dụ \"Android 5.2.1\") và một ID cài đặt ngẫu nhiên mỗi ngày một lần để đếm người dùng đang hoạt động. ID không gắn với thiết bị, tài khoản hay địa chỉ nào, và ứng dụng không gửi dữ liệu tai nghe. Báo cáo mang cùng ID đó và chỉ được gửi khi bạn gửi.</string>
     <string name="about_privacy_reset">Đặt lại ID cài đặt</string>
     <string name="welcome_title">Chào mừng đến với BudLab</string>
-    <string name="welcome_body">Vài bước sẽ thiết lập QuickBuds. Bạn có thể đổi mọi lựa chọn sau trong Cài đặt.</string>
+    <string name="welcome_body">Vài bước sẽ thiết lập BudLab. Bạn có thể đổi mọi lựa chọn sau trong Cài đặt.</string>
     <string name="welcome_done">Xong</string>
     <string name="setup_perm_title">Quyền</string>
     <string name="setup_perm_body">BudLab cần Bluetooth để trò chuyện với tai nghe của bạn. Android yêu cầu thông báo cho dịch vụ nền, vì vậy hãy cho phép cả Thông báo.</string>
@@ -596,7 +595,7 @@
     <string name="setup_battery_title">Tối ưu hóa pin</string>
     <string name="setup_battery_sub">Cho phép dịch vụ nền tiếp tục chạy</string>
     <string name="setup_widgets_title">Tiện ích</string>
-    <string name="setup_widgets_body">Đặt QuickBuds lên màn hình chính. Nếu nút không phản hồi, hãy nhấn giữ màn hình chính và mở Tiện ích.</string>
+    <string name="setup_widgets_body">Đặt BudLab lên màn hình chính. Nếu nút không phản hồi, hãy nhấn giữ màn hình chính và mở Tiện ích.</string>
     <string name="setup_widgets_add">Thêm</string>
     <string name="widget_placed_section">Trên màn hình chính</string>
     <string name="setup_feedback_title">Phản hồi và kiểm tra</string>
@@ -606,7 +605,7 @@
     <string name="setup_earbuds_connected">Đã kết nối</string>
     <string name="setup_earbuds_disconnected">Chưa kết nối</string>
     <string name="setup_ready_title">Sẵn sàng</string>
-    <string name="setup_ready_body">Kết nối tai nghe và mở QuickBuds. Mọi lựa chọn vẫn nằm trong Cài đặt.</string>
+    <string name="setup_ready_body">Kết nối tai nghe và mở BudLab. Mọi lựa chọn vẫn nằm trong Cài đặt.</string>
     <string name="settings_issues_title">Sự cố đã biết</string>
     <string name="settings_issues_sub">Giới hạn của tai nghe và điện thoại của bạn</string>
     <string name="issues_none">Không có sự cố đã biết với tai nghe và điện thoại của bạn.</string>
@@ -625,16 +624,16 @@
     <string name="issue_samsung_codec_body">Điện thoại Samsung không hiển thị lựa chọn codec trong cài đặt Bluetooth. Âm thanh chất lượng cao có thể không làm gì.</string>
     <string name="issue_hires_spatial_title">Âm thanh chất lượng cao và âm thanh 3D</string>
     <string name="issue_hires_spatial_body">Tai nghe chỉ chạy một trong hai. Bật cái này sẽ tắt cái kia.</string>
-    <string name="setup_issues_body">Cài đặt liệt kê các giới hạn của tai nghe và điện thoại của bạn. QuickBuds cũng báo một lần nếu mẫu của bạn có.</string>
+    <string name="setup_issues_body">Cài đặt liệt kê các giới hạn của tai nghe và điện thoại của bạn. BudLab cũng báo một lần nếu mẫu của bạn có.</string>
     <string name="reply_title">Phản hồi từ nhà phát triển</string>
     <string name="about_discord_desc">Trò chuyện với nhà phát triển trên Discord</string>
     <string name="about_privacy_reply">ID cũng cho phép nhà phát triển trả lời báo cáo bạn đã gửi. Câu trả lời đến cùng lượt đếm hằng ngày.</string>
     <string name="issue_oneplus_title">Hệ thống có thể chặn kết nối</string>
-    <string name="oneplus_hint">Trên điện thoại OnePlus, OPPO và realme, cài đặt tai nghe của hệ thống có thể giữ liên kết tai nghe và chặn QuickBuds. Nếu QuickBuds không kết nối, hãy dùng cài đặt tai nghe trong Cài đặt › Bluetooth › tai nghe của bạn.</string>
+    <string name="oneplus_hint">Trên điện thoại OnePlus, OPPO và realme, cài đặt tai nghe của hệ thống có thể giữ liên kết tai nghe và chặn BudLab. Nếu BudLab không kết nối, hãy dùng cài đặt tai nghe trong Cài đặt › Bluetooth › tai nghe của bạn.</string>
     <string name="connect_try_failed">Không thể kết nối (lần %1$d/%2$d)</string>
     <string name="connect_gave_up">Không thể kết nối sau %1$d lần thử. Nhấn Kết nối để thử lại.</string>
     <string name="connect_held_by_other">Thiết bị hoặc ứng dụng khác đang dùng tai nghe. Hãy ngắt kết nối ở đó hoặc đóng ứng dụng, rồi nhấn Kết nối.</string>
-    <string name="tray_open">Mở QuickBuds</string>
+    <string name="tray_open">Mở BudLab</string>
     <string name="tray_quit">Thoát</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">Sáng</string>
@@ -663,10 +662,10 @@
     <string name="notif_buttons_sub">Tối đa 3 nút trong thông báo</string>
     <string name="notif_buttons_hint">Chọn tối đa 3 nút. Thông báo hiển thị chúng theo thứ tự này.</string>
     <string name="setup_notif_title">Thông báo</string>
-    <string name="setup_notif_body">Android cần thông báo này khi QuickBuds giữ kết nối. Thông báo có thể hiện pin, chip trên thanh trạng thái và tối đa 3 nút.</string>
+    <string name="setup_notif_body">Android cần thông báo này khi BudLab giữ kết nối. Thông báo có thể hiện pin, chip trên thanh trạng thái và tối đa 3 nút.</string>
     <string name="setup_tiles_title">Ô Cài đặt nhanh</string>
-    <string name="setup_tiles_body">Thêm ô QuickBuds vào bảng nhanh. Chạm để chuyển cài đặt. Giữ Kiểm soát tiếng ồn để chọn chế độ bất kỳ.</string>
-    <string name="setup_tiles_old">Vuốt xuống hai lần, chạm vào bút chì, rồi kéo các ô QuickBuds vào bảng.</string>
+    <string name="setup_tiles_body">Thêm ô BudLab vào bảng nhanh. Chạm để chuyển cài đặt. Giữ Kiểm soát tiếng ồn để chọn chế độ bất kỳ.</string>
+    <string name="setup_tiles_old">Vuốt xuống hai lần, chạm vào bút chì, rồi kéo các ô BudLab vào bảng.</string>
     <string name="setup_tiles_added">Đã thêm</string>
     <string name="setup_tiles_remove">Để xóa một ô, vuốt xuống hai lần, chạm vào bút chì, rồi kéo ô ra khỏi bảng.</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -911,4 +910,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>

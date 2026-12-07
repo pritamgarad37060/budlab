@@ -14,13 +14,13 @@ object Motion {
      * A page of a step-by-step flow entering: it fades in and slides a little in from the side it came from ([forward]: the
      * next page comes from the right). One shared value for every flow. Nothing runs when the system removes animations.
      */
-    fun page(v: View, forward: Boolean, ms: Long = 260) {
+    fun page(v: View, forward: Boolean, ms: Long = 240) {
         v.animate().cancel()
         v.alpha = 1f
         v.translationX = 0f
         if (Settings.Global.getFloat(v.context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f) return
         v.alpha = 0f
-        v.translationX = ThemeRes.dp(v.context, 28f) * if (forward) 1f else -1f
+        v.translationX = ThemeRes.dp(v.context, 16f) * if (forward) 1f else -1f
         v.animate().alpha(1f).translationX(0f).setDuration(ms).setInterpolator(DecelerateInterpolator()).start()
     }
 
@@ -29,6 +29,12 @@ object Motion {
      * row, a deleted one, and the Bass boost slider. A shut view ends GONE; [onEnd] runs after.
      */
     fun slide(v: View, open: Boolean, ms: Long = if (open) 280 else 220, onEnd: (() -> Unit)? = null) {
+        if (Settings.Global.getFloat(v.context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f) {
+            v.visibility = if (open) View.VISIBLE else View.GONE
+            v.alpha = 1f
+            onEnd?.invoke()
+            return
+        }
         val lp = v.layoutParams
         // A split row's card has a gap above it: it grows and shrinks with the card, or it snaps at the end.
         val mlp = lp as? ViewGroup.MarginLayoutParams

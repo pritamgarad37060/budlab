@@ -402,8 +402,8 @@
     <string name="widget_mode_anc_high">ANC Υψηλό</string>
     <string name="widget_mode_anc_smart">ANC Έξυπνο</string>
     <string name="widget_low_latency">Χαμηλή καθυστέρηση</string>
-    <string name="widget_battery_name">QuickBuds μπαταρία</string>
-    <string name="widget_strip_name">Λωρίδα μπαταρίας QuickBuds</string>
+    <string name="widget_battery_name">BudLab μπαταρία</string>
+    <string name="widget_strip_name">Λωρίδα μπαταρίας BudLab</string>
     <string name="settings_language_title">Γλώσσα</string>
     <string name="language_system">Προεπιλογή συστήματος</string>
 
@@ -412,7 +412,7 @@
     <string name="model_auto">Αυτόματα</string>
     <string name="model_detected">Εντοπίστηκε: %1$s</string>
     <string name="model_not_detected">Δεν εντοπίστηκε ακόμη</string>
-    <string name="model_soundcore_auto">Το QuickBuds βρίσκει μόνο του το μοντέλο Soundcore.</string>
+    <string name="model_soundcore_auto">Το BudLab βρίσκει μόνο του το μοντέλο Soundcore.</string>
     <string name="no_buds_paired">Δεν βρέθηκαν συζευγμένα ακουστικά OPPO, OnePlus, realme ή Soundcore. Κάντε πρώτα σύζευξη στις ρυθμίσεις Bluetooth.</string>
     <!-- Hearing profile (HeyMelody's "Golden Sound", renamed: not our trademark) and the earbud fit test ([VENDOR] wording where HeyMelody has it) -->
     <string name="row_golden_title">Προφίλ ακοής</string>
@@ -491,8 +491,8 @@
     <string name="dual_preferred">Προτιμώμενη συσκευή</string>
     <string name="dual_preferred_auto">Αυτόματα</string>
     <string name="dual_preferred_sub">Όταν είναι εντός εμβέλειας, τα ακουστικά συνδέονται πρώτα σε αυτήν.</string>
-    <string name="widget_pages_name">QuickBuds μπαταρία και χειριστήρια</string>
-    <string name="widget_controls_name">QuickBuds χειριστήρια</string>
+    <string name="widget_pages_name">BudLab μπαταρία και χειριστήρια</string>
+    <string name="widget_controls_name">BudLab χειριστήρια</string>
     <string name="widget_settings_title">Ρυθμίσεις γραφικού στοιχείου</string>
     <string name="widget_setup_title">Κουμπιά widget</string>
     <string name="widget_setup_hint">Επιλέξτε έως 4 κουμπιά. Το widget τα δείχνει με αυτή τη σειρά.</string>
@@ -516,7 +516,7 @@
     <string name="problem_sending">Αποστολή…</string>
     <string name="problem_sent">Τα σχόλια στάλθηκαν. Ευχαριστούμε!</string>
     <string name="problem_failed">Δεν ήταν δυνατή η αποστολή των σχολίων. Έλεγξε τη σύνδεση στο διαδίκτυο και δοκίμασε ξανά.</string>
-    <string name="problem_unsupported">Το QuickBuds υποστηρίζει μόνο ακουστικά OnePlus, OPPO, realme και Soundcore. Επιλέξτε το μοντέλο σας από τη λίστα.</string>
+    <string name="problem_unsupported">Το BudLab υποστηρίζει μόνο ακουστικά OnePlus, OPPO, realme και Soundcore. Επιλέξτε το μοντέλο σας από τη λίστα.</string>
     <string name="problem_supported_list">Δείτε όλα τα υποστηριζόμενα ακουστικά</string>
     <string name="problem_log_empty">Το αρχείο καταγραφής είναι κενό: τα ακουστικά δεν συνδέθηκαν ακόμη. Σύνδεσέ τα πρώτα και μετά στείλε τα σχόλιά σου.</string>
     <string name="problem_capture_hint">Μια λειτουργία δεν δουλεύει ή λείπει; Το αρχείο καταγραφής της εφαρμογής δεν αρκεί. Ανοίξτε ένα issue στο GitHub με Bluetooth snoop log από το HeyMelody ή το realme Link και μια εγγραφή οθόνης.</string>
@@ -526,9 +526,9 @@
     <string name="capture_ask_open">Άνοιγμα issue στο GitHub</string>
     <string name="test_title">Δοκιμή ακουστικών</string>
     <string name="test_sub">Δοκιμάστε κάθε λειτουργία και στείλτε το αποτέλεσμα</string>
-    <string name="test_ask_body">Το QuickBuds δεν έχει επιβεβαιωθεί ακόμη σε αυτά τα ακουστικά. Μια σύντομη δοκιμή δείχνει τι λειτουργεί. Τίποτα δεν αποστέλλεται πριν πατήσετε Αποστολή.</string>
+    <string name="test_ask_body">Το BudLab δεν έχει επιβεβαιωθεί ακόμη σε αυτά τα ακουστικά. Μια σύντομη δοκιμή δείχνει τι λειτουργεί. Τίποτα δεν αποστέλλεται πριν πατήσετε Αποστολή.</string>
     <string name="test_ask_later">Όχι τώρα</string>
-    <string name="test_intro">Η Έναρξη επανασυνδέει τα ακουστικά και καθαρίζει το αρχείο καταγραφής. Μετά ανοίξτε κάθε λειτουργία με «Δοκιμάστε τώρα», δοκιμάστε την, επιστρέψτε εδώ και σημειώστε την. Αυτό το τεστ ελέγχει μόνο ό,τι κάνει ήδη το QuickBuds. Για να προστεθεί ή να διορθωθεί μια λειτουργία, στείλτε ένα Bluetooth snoop log από το HeyMelody ή το realme Link.</string>
+    <string name="test_intro">Η Έναρξη επανασυνδέει τα ακουστικά και καθαρίζει το αρχείο καταγραφής. Μετά ανοίξτε κάθε λειτουργία με «Δοκιμάστε τώρα», δοκιμάστε την, επιστρέψτε εδώ και σημειώστε την. Αυτό το τεστ ελέγχει μόνο ό,τι κάνει ήδη το BudLab. Για να προστεθεί ή να διορθωθεί μια λειτουργία, στείλτε ένα Bluetooth snoop log από το HeyMelody ή το realme Link.</string>
     <string name="test_start">Έναρξη</string>
     <string name="test_restart">Ξανά από την αρχή</string>
     <string name="test_reconnecting">Επανασύνδεση…</string>
@@ -565,10 +565,9 @@
     <string name="test_broken_hint">Τι συνέβη; Αρκεί μία γραμμή.</string>
     <string name="test_mark_all">Σημειώστε κάθε λειτουργία για να στείλετε το αποτέλεσμα.</string>
     <string name="about_privacy_title">Απόρρητο</string>
-    <string name="about_privacy_body">Μία φορά την ημέρα το QuickBuds στέλνει την πλατφόρμα του, τον αριθμό έκδοσης (για παράδειγμα «Android 5.2.1») και ένα τυχαίο αναγνωριστικό εγκατάστασης, για να μετρά τους ενεργούς χρήστες. Το αναγνωριστικό δεν συνδέεται με συσκευή, λογαριασμό ή διεύθυνση και η εφαρμογή δεν στέλνει δεδομένα ακουστικών. Οι αναφορές φέρουν το ίδιο αναγνωριστικό και στέλνονται μόνο όταν τις στείλεις.</string>
     <string name="about_privacy_reset">Επαναφορά αναγνωριστικού εγκατάστασης</string>
     <string name="welcome_title">Καλώς ήρθατε στο BudLab</string>
-    <string name="welcome_body">Λίγα βήματα ρυθμίζουν το QuickBuds. Κάθε επιλογή αλλάζει αργότερα στις Ρυθμίσεις.</string>
+    <string name="welcome_body">Λίγα βήματα ρυθμίζουν το BudLab. Κάθε επιλογή αλλάζει αργότερα στις Ρυθμίσεις.</string>
     <string name="welcome_done">Τέλος</string>
     <string name="setup_perm_title">Άδειες</string>
     <string name="setup_perm_body">Το BudLab χρειάζεται Bluetooth για να μιλά με τα ακουστικά σου. Το Android απαιτεί ειδοποίηση για την υπηρεσία παρασκηνίου, γι’ αυτό επίτρεψε και τις Ειδοποιήσεις.</string>
@@ -594,7 +593,7 @@
     <string name="setup_battery_title">Βελτιστοποίηση μπαταρίας</string>
     <string name="setup_battery_sub">Αφήνει την υπηρεσία παρασκηνίου να τρέχει</string>
     <string name="setup_widgets_title">Widget</string>
-    <string name="setup_widgets_body">Βάλε το QuickBuds στην αρχική οθόνη. Αν ένα κουμπί δεν κάνει τίποτα, πάτα παρατεταμένα την αρχική οθόνη και άνοιξε τα Widget.</string>
+    <string name="setup_widgets_body">Βάλε το BudLab στην αρχική οθόνη. Αν ένα κουμπί δεν κάνει τίποτα, πάτα παρατεταμένα την αρχική οθόνη και άνοιξε τα Widget.</string>
     <string name="setup_widgets_add">Προσθήκη</string>
     <string name="widget_placed_section">Στην αρχική οθόνη</string>
     <string name="setup_feedback_title">Σχόλια και δοκιμές</string>
@@ -604,7 +603,7 @@
     <string name="setup_earbuds_connected">Συνδεδεμένο</string>
     <string name="setup_earbuds_disconnected">Μη συνδεδεμένο</string>
     <string name="setup_ready_title">Είστε έτοιμοι</string>
-    <string name="setup_ready_body">Συνδέστε τα ακουστικά και ανοίξτε το QuickBuds. Κάθε επιλογή μένει στις Ρυθμίσεις.</string>
+    <string name="setup_ready_body">Συνδέστε τα ακουστικά και ανοίξτε το BudLab. Κάθε επιλογή μένει στις Ρυθμίσεις.</string>
     <string name="settings_issues_title">Γνωστά προβλήματα</string>
     <string name="settings_issues_sub">Περιορισμοί των ακουστικών και του τηλεφώνου σας</string>
     <string name="issues_none">Δεν υπάρχουν γνωστά προβλήματα για τα ακουστικά και το τηλέφωνό σας.</string>
@@ -623,16 +622,16 @@
     <string name="issue_samsung_codec_body">Τα τηλέφωνα Samsung δεν δείχνουν την επιλογή κωδικοποιητή στις ρυθμίσεις Bluetooth. Ο ήχος υψηλής ποιότητας μπορεί να μην κάνει τίποτα.</string>
     <string name="issue_hires_spatial_title">Ήχος υψηλής ποιότητας και ήχος 3D</string>
     <string name="issue_hires_spatial_body">Τα ακουστικά χρησιμοποιούν μόνο το ένα. Όταν ενεργοποιείτε το ένα, απενεργοποιείται το άλλο.</string>
-    <string name="setup_issues_body">Οι Ρυθμίσεις απαριθμούν τους περιορισμούς των ακουστικών και του τηλεφώνου σας. Το QuickBuds σας ειδοποιεί μία φορά αν το μοντέλο σας έχει.</string>
+    <string name="setup_issues_body">Οι Ρυθμίσεις απαριθμούν τους περιορισμούς των ακουστικών και του τηλεφώνου σας. Το BudLab σας ειδοποιεί μία φορά αν το μοντέλο σας έχει.</string>
     <string name="reply_title">Απάντηση του προγραμματιστή</string>
     <string name="about_discord_desc">Συνομιλήστε με τον προγραμματιστή στο Discord</string>
     <string name="about_privacy_reply">Το αναγνωριστικό επιτρέπει στον προγραμματιστή να απαντήσει σε μια αναφορά που στείλατε. Η απάντηση έρχεται με την ημερήσια καταμέτρηση.</string>
     <string name="issue_oneplus_title">Το σύστημα μπορεί να μπλοκάρει τη σύνδεση</string>
-    <string name="oneplus_hint">Σε τηλέφωνα OnePlus, OPPO και realme, οι ρυθμίσεις ακουστικών του συστήματος μπορούν να κρατήσουν τη σύνδεση των ακουστικών και να μπλοκάρουν το QuickBuds. Αν το QuickBuds δεν συνδεθεί, χρησιμοποιήστε τις ρυθμίσεις ακουστικών στις Ρυθμίσεις › Bluetooth › τα ακουστικά σας.</string>
+    <string name="oneplus_hint">Σε τηλέφωνα OnePlus, OPPO και realme, οι ρυθμίσεις ακουστικών του συστήματος μπορούν να κρατήσουν τη σύνδεση των ακουστικών και να μπλοκάρουν το BudLab. Αν το BudLab δεν συνδεθεί, χρησιμοποιήστε τις ρυθμίσεις ακουστικών στις Ρυθμίσεις › Bluetooth › τα ακουστικά σας.</string>
     <string name="connect_try_failed">Αποτυχία σύνδεσης (προσπάθεια %1$d από %2$d)</string>
     <string name="connect_gave_up">Αποτυχία σύνδεσης μετά από %1$d προσπάθειες. Πατήστε Σύνδεση για νέα προσπάθεια.</string>
     <string name="connect_held_by_other">Μια άλλη συσκευή ή εφαρμογή κρατά τα ακουστικά. Αποσυνδέστε τα εκεί ή κλείστε την εφαρμογή και μετά πατήστε Σύνδεση.</string>
-    <string name="tray_open">Άνοιγμα QuickBuds</string>
+    <string name="tray_open">Άνοιγμα BudLab</string>
     <string name="tray_quit">Έξοδος</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">Φωτεινό</string>
@@ -661,10 +660,10 @@
     <string name="notif_buttons_sub">Έως 3 κουμπιά στην ειδοποίηση</string>
     <string name="notif_buttons_hint">Επιλέξτε έως 3 κουμπιά. Η ειδοποίηση τα δείχνει με αυτή τη σειρά.</string>
     <string name="setup_notif_title">Η ειδοποίηση</string>
-    <string name="setup_notif_body">Το Android χρειάζεται αυτή την ειδοποίηση όσο το QuickBuds κρατά τη σύνδεση. Μπορεί να δείχνει την μπαταρία, ένα chip στη γραμμή κατάστασης και έως 3 κουμπιά.</string>
+    <string name="setup_notif_body">Το Android χρειάζεται αυτή την ειδοποίηση όσο το BudLab κρατά τη σύνδεση. Μπορεί να δείχνει την μπαταρία, ένα chip στη γραμμή κατάστασης και έως 3 κουμπιά.</string>
     <string name="setup_tiles_title">Πλακίδια Γρήγορων ρυθμίσεων</string>
-    <string name="setup_tiles_body">Προσθέστε πλακίδια QuickBuds στο γρήγορο πάνελ. Ένα πάτημα αλλάζει τη ρύθμιση. Κρατήστε τον Έλεγχο θορύβου για να επιλέξετε λειτουργία.</string>
-    <string name="setup_tiles_old">Σύρετε δύο φορές προς τα κάτω, πατήστε το μολύβι και σύρετε τα πλακίδια QuickBuds στο πάνελ.</string>
+    <string name="setup_tiles_body">Προσθέστε πλακίδια BudLab στο γρήγορο πάνελ. Ένα πάτημα αλλάζει τη ρύθμιση. Κρατήστε τον Έλεγχο θορύβου για να επιλέξετε λειτουργία.</string>
+    <string name="setup_tiles_old">Σύρετε δύο φορές προς τα κάτω, πατήστε το μολύβι και σύρετε τα πλακίδια BudLab στο πάνελ.</string>
     <string name="setup_tiles_added">Προστέθηκε</string>
     <string name="setup_tiles_remove">Για να αφαιρέσετε ένα πλακίδιο, σύρετε δύο φορές προς τα κάτω, πατήστε το μολύβι και σύρετε το πλακίδιο έξω από το πάνελ.</string>
     <!-- Soundcore screens (SoundcoreSettingsActivity and the other Soundcore screens). -->
@@ -909,4 +908,5 @@
     <string name="budlab_output_verified">Test audio routed to %1$s</string>
     <string name="budlab_output_other_bt">Bluetooth output: %1$s · Device not verified</string>
     <string name="budlab_output_other">Test audio routed to %1$s · Not Bluetooth</string>
+    <string name="about_privacy_body">Optional usage analytics are off by default. If enabled, they send an anonymous install ID, platform and version to the upstream QuickBuds service. Reports are sent only when you submit them.</string>
 </resources>
