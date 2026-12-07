@@ -1379,7 +1379,16 @@ class MainActivity : Activity(), BudsConnectionManager.Listener {
 
     /** The model's name from the model list; its Bluetooth name if the list has no match. */
     private fun showModelName() {
-        val actual = runCatching { BudsDevice.find(this)?.name }.getOrNull()
+        val actual = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+            null
+        } else {
+            try {
+                BudsDevice.find(this)?.name
+            } catch (_: SecurityException) {
+                null
+            }
+        }
         deviceNameText.text = actual ?: if (WidgetStateStore.read(this).connected) ModelCatalog.current(this)?.name ?: com.spizganed.quickbuds.protocol.Soundcore.name(this)
             ?: getSharedPreferences(ThemeRes.PREFS_NAME, MODE_PRIVATE).getString(ModelCatalog.KEY_DEVICE_NAME, null)
             ?: getString(R.string.default_device_name) else getString(R.string.default_device_name)
